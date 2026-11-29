@@ -100,7 +100,7 @@ export function SignatureModal({ isOpen, onClose, isInitials = false, onSelect }
   ].filter((t) => t.show);
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50" data-testid="signature-modal">
       <div className="mx-4 max-h-[90vh] w-full max-w-lg overflow-hidden rounded-xl bg-white shadow-2xl dark:bg-gray-800">
         {/* Header */}
         <div className="flex items-center justify-between border-b border-gray-200 px-6 py-4 dark:border-gray-700">
@@ -173,7 +173,7 @@ export function SignatureModal({ isOpen, onClose, isInitials = false, onSelect }
             <Button variant="ghost" onClick={onClose}>
               Cancel
             </Button>
-            <Button onClick={handleSave} disabled={!signatureData}>
+            <Button onClick={handleSave} disabled={!signatureData} data-testid="apply-signature-btn">
               <Check size={16} className="mr-1" />
               Save & Place
             </Button>
