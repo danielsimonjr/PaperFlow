@@ -219,6 +219,8 @@ export function DrawSignature({
       <div className="relative overflow-hidden rounded-lg border-2 border-dashed border-gray-300 bg-white dark:border-gray-600">
         <canvas
           ref={canvasRef}
+          data-testid="signature-pad"
+          data-empty={hasContent ? 'false' : 'true'}
           className="touch-none cursor-crosshair"
           style={{ width: canvasWidth, height: canvasHeight }}
           onPointerDown={startDrawing}

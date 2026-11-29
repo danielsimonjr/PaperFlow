@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- **The signature web E2E specs can find the signature modal, the drawing pad and the Save & Place button.**
+  Since the toolbar opens `SignatureModal`, the specs reach it, but the modal had no `data-testid`.
+  `SignatureModal` now has `signature-modal` and `apply-signature-btn`. The `DrawSignature` canvas has
+  `signature-pad` and a `data-empty` flag. "should open signature dialog" and "should draw signature" pass.
+  "should place signature on document" still fails at its real cause: no route mounts
+  `SignaturePlacer` and no component renders `placedSignatures`, so Save & Place places nothing.
+
 ### Security
 
 - **Three high advisories cleared by bumping `electron`, `vite`, and transitive `undici`.**
