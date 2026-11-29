@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- **The macOS CI jobs run on `macos-15`.** GitHub retired the `macos-14` image. The required
+  `E2E Tests (macos)` job failed at once with "The configuration 'macos-14-arm64-us-default' is not
+  supported". `cross-platform.yml`, `release-candidate.yml` and `build-macos.yml` now request `macos-15`.
+
 ### Security
 
 - **Three high advisories cleared by bumping `electron`, `vite`, and transitive `undici`.**
