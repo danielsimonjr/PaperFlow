@@ -117,18 +117,33 @@ test.describe('Platform Integration', () => {
     test('should handle window maximize', async () => {
       test.skip(noWindowManager, 'no window manager on this display');
 
-      const wasMaximized = await firstWindowIs('maximized');
+      // The default size is clamped to the work area. On a small display the
+      // window then fills the work area, macOS reports it as maximized, and
+      // unmaximize() has no smaller size to go back to. Start from a window
+      // at half the work area.
+      await electronApp.evaluate(({ BrowserWindow, screen }) => {
+        const win = BrowserWindow.getAllWindows()[0];
+        if (!win) return;
+        if (win.isMaximized()) win.unmaximize();
+        const area = screen.getDisplayMatching(win.getBounds()).workArea;
+        win.setBounds({
+          x: area.x,
+          y: area.y,
+          width: Math.floor(area.width / 2),
+          height: Math.floor(area.height / 2),
+        });
+      });
+      await expectWindow('maximized', false);
 
       await electronApp.evaluate(({ BrowserWindow }) => {
-        const win = BrowserWindow.getAllWindows()[0];
-        if (win?.isMaximized()) {
-          win.unmaximize();
-        } else {
-          win?.maximize();
-        }
+        BrowserWindow.getAllWindows()[0]?.maximize();
       });
+      await expectWindow('maximized', true);
 
-      await expectWindow('maximized', !wasMaximized);
+      await electronApp.evaluate(({ BrowserWindow }) => {
+        BrowserWindow.getAllWindows()[0]?.unmaximize();
+      });
+      await expectWindow('maximized', false);
     });
 
     test('should flash frame for attention', async () => {

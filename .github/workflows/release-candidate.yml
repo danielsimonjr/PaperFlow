@@ -50,7 +50,7 @@ jobs:
             targets: "nsis msi"
 
           # macOS
-          - os: macos-14
+          - os: macos-15
             platform: macos
             targets: "dmg pkg zip"
 

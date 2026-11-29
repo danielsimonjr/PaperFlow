@@ -58,7 +58,7 @@ jobs:
             target: msi
 
           # macOS builds
-          - os: macos-14
+          - os: macos-15
             platform: macos
             arch: universal
             target: dmg
@@ -199,7 +199,7 @@ jobs:
           - os: windows-latest
             platform: windows
 
-          - os: macos-14
+          - os: macos-15
             platform: macos
 
           - os: ubuntu-22.04
