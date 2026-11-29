@@ -283,7 +283,7 @@ jobs:
       # The version is pinned. A new repo-tools release can change a count (2.2.3 did, by reading .tsx files
       # with the TSX grammar), so a bump is a deliberate change that regenerates docs/architecture in the same PR.
       - name: Install repo-tools
-        run: npm install --global @danielsimonjr/repo-tools@2.2.3
+        run: npm install --global @danielsimonjr/repo-tools@2.8.0
 
       - name: Architecture docs gate
         run: repo-tools check . --docs=docs/architecture
