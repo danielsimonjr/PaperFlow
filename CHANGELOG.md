@@ -12,6 +12,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **The macOS CI jobs run on `macos-15`.** GitHub retired the `macos-14` image. The required
   `E2E Tests (macos)` job failed at once with "The configuration 'macos-14-arm64-us-default' is not
   supported". `cross-platform.yml`, `release-candidate.yml` and `build-macos.yml` now request `macos-15`.
+- **The Electron maximize E2E test sets a known window size first.** On the `macos-15` runner the
+  default 1200x800 window is clamped to the small work area. macOS then reports the window as
+  maximized, and `unmaximize()` has no smaller size to restore. The test now sets the window to half
+  the work area, then checks maximize and unmaximize in turn.
 
 ### Security
 
