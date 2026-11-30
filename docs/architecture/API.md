@@ -1646,9 +1646,9 @@ PDF saving and modification using pdf-lib.
 import { savePdf, copyPdf, getPdfInfo } from '@lib/pdf/saver';
 ```
 
-#### `savePdf(originalPdfBytes: ArrayBuffer, options?: SaveOptions): Promise<Uint8Array>`
+#### `savePdf(originalPdfBytes: ArrayBuffer): Promise<Uint8Array>`
 
-Loads the PDF with pdf-lib and saves it again. The function applies no modifications. The `options` argument has no effect.
+Loads the PDF with pdf-lib and saves it again. The function applies no modifications.
 
 ```typescript
 const savedPdf = await savePdf(originalData);
@@ -1659,7 +1659,6 @@ const blob = new Blob([savedPdf], { type: 'application/pdf' });
 
 **Parameters:**
 - `originalPdfBytes` - Original PDF data
-- `options` - Accepted and not used. `SaveOptions` declares `preserveEditHistory`, `flattenAnnotations` and `linearize`.
 
 ---
 
