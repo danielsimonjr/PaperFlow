@@ -9,6 +9,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- **The batch wizard no longer offers operations that cannot run.** Export PDF, Export Images,
+  Header/Footer, Bates Numbering and Flatten have no batch processor and no settings, and the PDF worker
+  rejects them as unknown operations. The operation step now disables them with a "Not available yet" note,
+  and an unavailable initial type falls back to Compress.
+
 - **The Compress PDF dialog offers only the control that works.** `compressPdf` re-saves the PDF structure and
   reads only `removeMetadata`; the Image Quality slider and the "Downsample images" checkbox did nothing.
   They are removed from `CompressDialog`, and `imageQuality` and `subsampleImages` are removed from
