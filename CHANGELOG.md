@@ -9,6 +9,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- **Two options that nothing read are removed.** `savePdf` took a `SaveOptions` argument
+  (`preserveEditHistory`, `flattenAnnotations`, `linearize`) and ignored it; `EmbedOptions.preserveFormatting`
+  had no reader. Both are removed. The only caller of `savePdf` passed no options.
+
 - **The form date format reads its `locale` option.** `formatDate` ignored `DateFormatOptions.locale`.
   The `MMMM D, YYYY` format now names the month in the given locale. The numeric formats do not change,
   and an unset or invalid locale gives the English month name.
