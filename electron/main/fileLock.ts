@@ -29,12 +29,10 @@ export interface FileLockInfo {
  * Options for the retry loops in waitForUnlock, acquireLock and writeFileWithLockCheck.
  *
  * `maxRetries` sets the attempt count and `retryDelayMs` sets the pause between attempts.
- * No code reads `timeout`.
  */
 export interface LockCheckOptions {
   maxRetries?: number;
   retryDelayMs?: number;
-  timeout?: number;
 }
 
 // Store lock status for tracked files
@@ -44,7 +42,6 @@ const lockCheckIntervals: Map<string, NodeJS.Timeout> = new Map();
 const DEFAULT_OPTIONS: Required<LockCheckOptions> = {
   maxRetries: 3,
   retryDelayMs: 1000,
-  timeout: 5000,
 };
 
 /**
