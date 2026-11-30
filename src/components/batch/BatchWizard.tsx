@@ -6,10 +6,22 @@ import React, { useState, useCallback } from 'react';
 import type {
   BatchOperationType,
   BatchJobOptions,
+  CompressJobOptions,
   JobPriority,
 } from '@/types/batch';
 import { useNativeBatchStore } from '@/stores/nativeBatchStore';
 import { Button } from '@/components/ui/Button';
+
+/**
+ * The compress settings that the settings step shows before the user changes anything. A job submitted
+ * without a change carries these, because `processBatchCompress` rejects a job with no compress options.
+ */
+const DEFAULT_COMPRESS_OPTIONS: CompressJobOptions = {
+  quality: 'medium',
+  imageQuality: 0.7,
+  removeMetadata: true,
+  subsampleImages: true,
+};
 
 /** Props of the batch wizard. */
 export interface BatchWizardProps {
@@ -133,7 +145,7 @@ export function BatchWizard({
       errorStrategy: options.errorStrategy || 'skip',
       maxRetries: options.maxRetries || 2,
       parallelism: options.parallelism || 2,
-      compress: operationType === 'compress' ? options.compress : undefined,
+      compress: operationType === 'compress' ? (options.compress ?? DEFAULT_COMPRESS_OPTIONS) : undefined,
       merge: operationType === 'merge' ? options.merge : undefined,
       split: operationType === 'split' ? options.split : undefined,
       watermark: operationType === 'watermark' ? options.watermark : undefined,
