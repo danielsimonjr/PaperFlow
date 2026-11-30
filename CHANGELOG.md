@@ -9,6 +9,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- **`FolderWatcherOptions.maxFilesPerFolder` is removed.** No code read it, so its default of 100 limited
+  nothing. `extensions`, `maxDepth` and `debounceMs` still set the watch.
+
 - **`LockCheckOptions.timeout` is removed.** No lock check read it, so its 5000 ms default did nothing.
   `maxRetries` and `retryDelayMs` set the retry loops.
 
