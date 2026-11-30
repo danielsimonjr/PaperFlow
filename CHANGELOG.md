@@ -9,6 +9,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- **`QueueConfig.retryDelayMs` of the file-watch queue is removed.** No code read it. The queue tries a
+  failed batch again after `batchDelayMs`, as before.
+
 - **`FolderWatcherOptions.maxFilesPerFolder` is removed.** No code read it, so its default of 100 limited
   nothing. `extensions`, `maxDepth` and `debounceMs` still set the watch.
 
