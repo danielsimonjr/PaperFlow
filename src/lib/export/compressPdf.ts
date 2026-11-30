@@ -1,12 +1,10 @@
 import { PDFDocument } from 'pdf-lib';
 
 /**
- * Settings for compressPdf. compressPdf reads only removeMetadata and ignores imageQuality and subsampleImages.
+ * Settings for compressPdf. compressPdf re-saves the PDF structure and does not re-encode images, so the only setting is removeMetadata.
  */
 export interface CompressOptions {
-  imageQuality: number; // 0.1 to 1.0
   removeMetadata: boolean;
-  subsampleImages: boolean;
 }
 
 /**

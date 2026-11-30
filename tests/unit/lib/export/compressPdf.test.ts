@@ -25,9 +25,7 @@ describe('compressPdf', () => {
 
   it('returns compression result with sizes', async () => {
     const result = await compressPdf(mockPdfBytes, {
-      imageQuality: 0.7,
       removeMetadata: false,
-      subsampleImages: false,
     });
 
     expect(result.originalSize).toBe(1000);
@@ -41,9 +39,7 @@ describe('compressPdf', () => {
     const mockDoc = await PDFDocument.load(mockPdfBytes);
 
     await compressPdf(mockPdfBytes, {
-      imageQuality: 0.7,
       removeMetadata: true,
-      subsampleImages: false,
     });
 
     expect(mockDoc.setTitle).toHaveBeenCalledWith('');
@@ -59,9 +55,7 @@ describe('compressPdf', () => {
     vi.mocked(mockDoc.setAuthor).mockClear();
 
     await compressPdf(mockPdfBytes, {
-      imageQuality: 0.7,
       removeMetadata: false,
-      subsampleImages: false,
     });
 
     expect(mockDoc.setTitle).not.toHaveBeenCalled();
@@ -69,9 +63,7 @@ describe('compressPdf', () => {
 
   it('calculates compression ratio correctly', async () => {
     const result = await compressPdf(mockPdfBytes, {
-      imageQuality: 0.5,
       removeMetadata: true,
-      subsampleImages: true,
     });
 
     // (1000 - 5) / 1000 * 100 = 99.5%

@@ -13,13 +13,11 @@ interface CompressDialogProps {
 
 /**
  * The dialog compresses the open PDF and saves the result as a file.
- * The dialog offers a quality slider, a downsampling checkbox and a metadata removal checkbox. `compressPdf` ignores
- * the slider and the downsampling checkbox. Download adds `_compressed` before the `.pdf` extension of the file name.
+ * The dialog offers one option, a metadata removal checkbox. `compressPdf` re-saves the PDF structure and does not
+ * re-encode images, so the dialog has no quality or downsampling control. Download adds `_compressed` before the `.pdf` extension of the file name.
  */
 export function CompressDialog({ isOpen, onClose }: CompressDialogProps) {
-  const [imageQuality, setImageQuality] = useState(0.7);
   const [removeMetadata, setRemoveMetadata] = useState(true);
-  const [subsampleImages, setSubsampleImages] = useState(false);
   const [isCompressing, setIsCompressing] = useState(false);
   const [result, setResult] = useState<CompressionResult | null>(null);
 
@@ -35,9 +33,7 @@ export function CompressDialog({ isOpen, onClose }: CompressDialogProps) {
 
     try {
       const compressed = await compressPdf(fileData, {
-        imageQuality,
         removeMetadata,
-        subsampleImages,
       });
       setResult(compressed);
     } catch (error) {
@@ -81,25 +77,6 @@ export function CompressDialog({ isOpen, onClose }: CompressDialogProps) {
           )}
 
           <div className="space-y-4">
-            {/* Image Quality */}
-            <div>
-              <label className="mb-1 block text-sm font-medium dark:text-gray-300">
-                Image Quality: {Math.round(imageQuality * 100)}%
-              </label>
-              <input
-                type="range"
-                min={10}
-                max={100}
-                value={imageQuality * 100}
-                onChange={(e) => setImageQuality(Number(e.target.value) / 100)}
-                className="w-full"
-              />
-              <div className="flex justify-between text-xs text-gray-500">
-                <span>Smaller file</span>
-                <span>Better quality</span>
-              </div>
-            </div>
-
             {/* Remove Metadata */}
             <label className="flex items-center gap-2">
               <input
@@ -109,17 +86,6 @@ export function CompressDialog({ isOpen, onClose }: CompressDialogProps) {
                 className="rounded border-gray-300"
               />
               <span className="text-sm dark:text-gray-300">Remove metadata (title, author, etc.)</span>
-            </label>
-
-            {/* Subsample Images */}
-            <label className="flex items-center gap-2">
-              <input
-                type="checkbox"
-                checked={subsampleImages}
-                onChange={(e) => setSubsampleImages(e.target.checked)}
-                className="rounded border-gray-300"
-              />
-              <span className="text-sm dark:text-gray-300">Downsample images</span>
             </label>
           </div>
 

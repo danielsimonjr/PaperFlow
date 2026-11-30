@@ -15,6 +15,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   default template is removed, because it differed from "Quick Compress" only in the dead options.
   Saved templates that still carry the old keys load and run: the keys are ignored.
 
+- **The Compress PDF dialog offers only the control that works.** `compressPdf` re-saves the PDF structure and
+  reads only `removeMetadata`; the Image Quality slider and the "Downsample images" checkbox did nothing.
+  They are removed from `CompressDialog`, and `imageQuality` and `subsampleImages` are removed from
+  `CompressOptions`. The batch compress path keeps its own options.
+
 - **The signature web E2E specs can find the signature modal, the drawing pad and the Save & Place button.**
   Since the toolbar opens `SignatureModal`, the specs reach it, but the modal had no `data-testid`.
   `SignatureModal` now has `signature-modal` and `apply-signature-btn`. The `DrawSignature` canvas has
