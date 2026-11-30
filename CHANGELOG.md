@@ -9,6 +9,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- **`useFileSystem.openFromUrl` no longer creates an abort controller that nothing used.** The controller
+  signal never reached `fetchPdfFromUrl` and no function exposed it, so a URL load could not be cancelled.
+  The controller and its dead `AbortError` branch are removed. A cancel control for URL loads stays a product choice.
+
 - **`QueueConfig.retryDelayMs` of the file-watch queue is removed.** No code read it. The queue tries a
   failed batch again after `batchDelayMs`, as before.
 
