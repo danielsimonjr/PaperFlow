@@ -29,20 +29,18 @@ export interface WatchedFolder {
 /**
  * Options for watchFolder, where unset fields take the module defaults.
  *
- * `extensions`, `maxDepth` and `debounceMs` change the watch. No code reads `maxFilesPerFolder`.
+ * `extensions`, `maxDepth` and `debounceMs` change the watch.
  */
 export interface FolderWatcherOptions {
   extensions?: string[];
   maxDepth?: number;
   debounceMs?: number;
-  maxFilesPerFolder?: number;
 }
 
 const DEFAULT_OPTIONS: Required<FolderWatcherOptions> = {
   extensions: ['.pdf'],
   maxDepth: 1,
   debounceMs: 300,
-  maxFilesPerFolder: 100,
 };
 
 // Store of active folder watchers

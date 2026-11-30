@@ -26,14 +26,11 @@ export interface WatcherPerformanceMetrics {
 /**
  * Limits, thresholds and intervals for this module's checks, set by `updateOptimizationSettings`.
  *
- * No code reads `maxWatchersPerFolder` or `batchFlushMs`.
  * No watcher reads `debounceMs`, but `autoOptimize` raises the stored value when CPU is high.
  */
 export interface OptimizationSettings {
   maxWatchers: number;
-  maxWatchersPerFolder: number;
   debounceMs: number;
-  batchFlushMs: number;
   cleanupIntervalMs: number;
   maxInactiveMs: number;
   cpuThresholdPercent: number;
@@ -42,9 +39,7 @@ export interface OptimizationSettings {
 
 const DEFAULT_SETTINGS: OptimizationSettings = {
   maxWatchers: 100,
-  maxWatchersPerFolder: 50,
   debounceMs: 100,
-  batchFlushMs: 50,
   cleanupIntervalMs: 300000, // 5 minutes
   maxInactiveMs: 3600000, // 1 hour
   cpuThresholdPercent: 2,

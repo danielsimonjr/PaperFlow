@@ -4,7 +4,6 @@
 
 import { describe, it, expect } from 'vitest';
 import {
-  estimateCompression,
   isCompressionWorthwhile,
   getCompressionSummary,
 } from '@/lib/batch/operations/batchCompress';
@@ -27,29 +26,6 @@ import {
 import type { OutputFileInfo } from '@/types/batch';
 
 describe('Batch Compress Operations', () => {
-  describe('estimateCompression', () => {
-    it('should estimate compression for low quality', () => {
-      const result = estimateCompression(1000000, 'low');
-
-      expect(result.estimatedSize).toBeLessThan(1000000);
-      expect(result.estimatedRatio).toBeGreaterThan(0);
-    });
-
-    it('should estimate compression for maximum quality', () => {
-      const result = estimateCompression(1000000, 'maximum');
-
-      expect(result.estimatedSize).toBeGreaterThan(800000);
-      expect(result.estimatedRatio).toBeLessThan(20);
-    });
-
-    it('should have higher ratio for lower quality', () => {
-      const lowResult = estimateCompression(1000000, 'low');
-      const highResult = estimateCompression(1000000, 'high');
-
-      expect(lowResult.estimatedRatio).toBeGreaterThan(highResult.estimatedRatio);
-    });
-  });
-
   describe('isCompressionWorthwhile', () => {
     it('should return true for significant compression', () => {
       expect(isCompressionWorthwhile(1000000, 800000)).toBe(true); // 20% savings
