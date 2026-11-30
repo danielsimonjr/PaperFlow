@@ -23,7 +23,7 @@ PaperFlow is a PDF editor. It runs as a Progressive Web Application (PWA) in a b
 
 | Item | Count |
 |------|-------|
-| TypeScript files (file inventory) | 780 |
+| TypeScript files (file inventory) | 781 |
 | Exports (dependency graph) | 3440 |
 | Functions (dependency graph) | 1459 |
 | Classes (dependency graph) | 69 |
@@ -1316,7 +1316,7 @@ Check: `repo-tools check . --docs=docs/architecture`
 
 | Claim | Value | Source |
 |-------|-------|--------|
-| totalFiles | 780 | file-inventory.json |
+| totalFiles | 781 | file-inventory.json |
 | totalExports | 3440 | dependency-graph.json |
 | totalFunctions | 1459 | dependency-graph.json |
 | totalClasses | 69 | dependency-graph.json |
