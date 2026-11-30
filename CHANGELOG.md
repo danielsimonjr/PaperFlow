@@ -9,6 +9,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- **The form date format reads its `locale` option.** `formatDate` ignored `DateFormatOptions.locale`.
+  The `MMMM D, YYYY` format now names the month in the given locale. The numeric formats do not change,
+  and an unset or invalid locale gives the English month name.
+
 - **The batch compress options list only what works.** Batch compress reads only `removeMetadata`. The
   `quality`, `imageQuality` and `subsampleImages` options, the Quality select in `BatchWizard`, the
   discarded `QUALITY_PRESETS` and the made-up `estimateCompression` are removed. The "Maximum Compression"
