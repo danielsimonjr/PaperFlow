@@ -9,6 +9,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- **`LockCheckOptions.timeout` is removed.** No lock check read it, so its 5000 ms default did nothing.
+  `maxRetries` and `retryDelayMs` set the retry loops.
+
 - **Two options that nothing read are removed.** `savePdf` took a `SaveOptions` argument
   (`preserveEditHistory`, `flattenAnnotations`, `linearize`) and ignored it; `EmbedOptions.preserveFormatting`
   had no reader. Both are removed. The only caller of `savePdf` passed no options.
