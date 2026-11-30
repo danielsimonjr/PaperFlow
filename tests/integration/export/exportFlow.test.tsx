@@ -115,9 +115,7 @@ describe('Export Flow Integration', () => {
 
   it('compresses PDF successfully', async () => {
     const result = await compressPdf(mockPdfBytes, {
-      imageQuality: 0.7,
       removeMetadata: true,
-      subsampleImages: false,
     });
 
     expect(result.originalSize).toBe(100);
@@ -133,9 +131,7 @@ describe('Export Flow Integration', () => {
     );
 
     const compressed = await compressPdf(exported.buffer as ArrayBuffer, {
-      imageQuality: 0.7,
       removeMetadata: true,
-      subsampleImages: false,
     });
 
     expect(compressed.compressedBytes).toBeInstanceOf(Uint8Array);
