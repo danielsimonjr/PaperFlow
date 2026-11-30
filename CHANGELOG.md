@@ -9,6 +9,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- **`FolderWatcherOptions.maxFilesPerFolder` is removed.** No code read it, so its default of 100 limited
+  nothing. `extensions`, `maxDepth` and `debounceMs` still set the watch.
+
 - **The batch compress options list only what works.** Batch compress reads only `removeMetadata`. The
   `quality`, `imageQuality` and `subsampleImages` options, the Quality select in `BatchWizard`, the
   discarded `QUALITY_PRESETS` and the made-up `estimateCompression` are removed. The "Maximum Compression"
