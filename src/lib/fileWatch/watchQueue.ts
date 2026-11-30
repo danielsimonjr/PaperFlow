@@ -36,14 +36,13 @@ export interface EventBatch {
 
 /**
  * The watch queue settings include a size limit, batching, a retry limit and a priority boost.
- * Nothing reads `retryDelayMs`: the queue tries a failed batch again after `batchDelayMs`.
+ * The queue tries a failed batch again after `batchDelayMs`. There is no separate retry delay.
  */
 export interface QueueConfig {
   maxQueueSize: number;
   batchDelayMs: number;
   maxBatchSize: number;
   maxRetries: number;
-  retryDelayMs: number;
   priorityBoostAfterMs: number;
 }
 
@@ -52,7 +51,6 @@ const DEFAULT_CONFIG: QueueConfig = {
   batchDelayMs: 100,
   maxBatchSize: 10,
   maxRetries: 3,
-  retryDelayMs: 1000,
   priorityBoostAfterMs: 5000,
 };
 
