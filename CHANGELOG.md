@@ -9,6 +9,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- **Two options that nothing read are removed.** `savePdf` took a `SaveOptions` argument
+  (`preserveEditHistory`, `flattenAnnotations`, `linearize`) and ignored it; `EmbedOptions.preserveFormatting`
+  had no reader. Both are removed. The only caller of `savePdf` passed no options.
+
 - **The batch compress options list only what works.** Batch compress reads only `removeMetadata`. The
   `quality`, `imageQuality` and `subsampleImages` options, the Quality select in `BatchWizard`, the
   discarded `QUALITY_PRESETS` and the made-up `estimateCompression` are removed. The "Maximum Compression"

@@ -7,13 +7,11 @@ import { PDFDocument, rgb, StandardFonts, PDFPage, PDFFont } from 'pdf-lib';
 import type { OCRResult } from './types';
 
 /**
- * Options for embedding an OCR text layer in a PDF. embedTextLayer reads only invisible; no code reads preserveFormatting.
+ * Options for embedding an OCR text layer in a PDF.
  */
 export interface EmbedOptions {
   /** If true, text is invisible (for overlay on scanned images) */
   invisible: boolean;
-  /** If true, try to preserve original formatting */
-  preserveFormatting: boolean;
 }
 
 /**
@@ -37,7 +35,7 @@ export interface EmbedResult {
 export async function embedTextLayer(
   pdfBytes: ArrayBuffer,
   ocrResults: Map<number, OCRResult>,
-  options: EmbedOptions = { invisible: true, preserveFormatting: true }
+  options: EmbedOptions = { invisible: true }
 ): Promise<EmbedResult> {
   const errors: string[] = [];
   let wordsEmbedded = 0;
@@ -178,10 +176,7 @@ export async function createSearchablePDF(
   pdfBytes: ArrayBuffer,
   ocrResults: Map<number, OCRResult>
 ): Promise<EmbedResult> {
-  return embedTextLayer(pdfBytes, ocrResults, {
-    invisible: true,
-    preserveFormatting: true,
-  });
+  return embedTextLayer(pdfBytes, ocrResults, { invisible: true });
 }
 
 /**
