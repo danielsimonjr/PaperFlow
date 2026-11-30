@@ -27,7 +27,8 @@ export interface NumberFormatOptions {
 }
 
 /**
- * Options for formatting a date in a form field. `formatDate` reads only `format`; it ignores `locale`.
+ * Options for formatting a date in a form field. `locale` is a BCP 47 tag that names the month in the
+ * `MMMM D, YYYY` format. The numeric formats ignore it. An invalid tag gives English month names.
  */
 export interface DateFormatOptions {
   format: DateFormat;
@@ -141,6 +142,18 @@ export function parseFormattedNumber(value: string, options: Partial<NumberForma
 }
 
 /**
+ * Returns the full month name of a date in the given locale.
+ * An unset or invalid locale gives the English name.
+ */
+function monthName(date: Date, locale?: string): string {
+  try {
+    return new Intl.DateTimeFormat(locale || 'en-US', { month: 'long' }).format(date);
+  } catch {
+    return new Intl.DateTimeFormat('en-US', { month: 'long' }).format(date);
+  }
+}
+
+/**
  * Format a date according to options
  */
 export function formatDate(date: Date | string, options: Partial<DateFormatOptions> = {}): string {
@@ -162,13 +175,8 @@ export function formatDate(date: Date | string, options: Partial<DateFormatOptio
       return `${pad(day)}/${pad(month)}/${year}`;
     case 'YYYY-MM-DD':
       return `${year}-${pad(month)}-${pad(day)}`;
-    case 'MMMM D, YYYY': {
-      const monthNames = [
-        'January', 'February', 'March', 'April', 'May', 'June',
-        'July', 'August', 'September', 'October', 'November', 'December'
-      ];
-      return `${monthNames[d.getMonth()]} ${day}, ${year}`;
-    }
+    case 'MMMM D, YYYY':
+      return `${monthName(d, options.locale)} ${day}, ${year}`;
     default:
       return `${pad(month)}/${pad(day)}/${year}`;
   }
