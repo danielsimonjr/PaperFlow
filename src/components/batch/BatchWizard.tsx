@@ -19,7 +19,7 @@ const DEFAULT_OPERATION_OPTIONS: Pick<
   BatchJobOptions,
   'compress' | 'merge' | 'split' | 'watermark' | 'ocr'
 > = {
-  compress: { quality: 'medium', imageQuality: 0.7, removeMetadata: true, subsampleImages: true },
+  compress: { removeMetadata: true },
   merge: { strategy: 'append', outputName: 'merged', addBookmarks: true, bookmarkLevel: 1 },
   split: { method: 'page-count', pagesPerFile: 10 },
   watermark: {
@@ -272,30 +272,6 @@ export function BatchWizard({
             {/* Operation-specific settings */}
             {operationType === 'compress' && (
               <div className="space-y-3">
-                <label className="block">
-                  <span className="text-sm font-medium">Quality</span>
-                  <select
-                    value={options.compress?.quality || 'medium'}
-                    onChange={(e) =>
-                      setOptions({
-                        ...options,
-                        compress: {
-                          ...options.compress,
-                          quality: e.target.value as 'low' | 'medium' | 'high' | 'maximum',
-                          imageQuality: options.compress?.imageQuality || 0.7,
-                          removeMetadata: options.compress?.removeMetadata ?? true,
-                          subsampleImages: options.compress?.subsampleImages ?? true,
-                        },
-                      })
-                    }
-                    className="mt-1 block w-full rounded-md border-gray-300 shadow-sm"
-                  >
-                    <option value="low">Low (smallest size)</option>
-                    <option value="medium">Medium (balanced)</option>
-                    <option value="high">High (good quality)</option>
-                    <option value="maximum">Maximum (best quality)</option>
-                  </select>
-                </label>
                 <label className="flex items-center gap-2">
                   <input
                     type="checkbox"

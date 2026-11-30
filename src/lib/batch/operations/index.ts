@@ -7,7 +7,6 @@
 export {
   compressSinglePdf,
   processBatchCompress,
-  estimateCompression,
   isCompressionWorthwhile,
   getCompressionSummary,
   type CompressProgressCallback,

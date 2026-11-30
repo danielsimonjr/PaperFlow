@@ -1,4 +1,4 @@
-import { useState, useCallback, useRef } from 'react';
+import { useState, useCallback } from 'react';
 import { useNavigate } from 'react-router';
 import { useDocumentStore } from '@stores/documentStore';
 import {
@@ -39,7 +39,6 @@ export function useFileSystem(): UseFileSystemReturn {
   const [isSaving, setIsSaving] = useState(false);
   const [loadProgress, setLoadProgress] = useState(0);
   const [error, setError] = useState<string | null>(null);
-  const abortControllerRef = useRef<AbortController | null>(null);
 
   const loadDocument = useDocumentStore((state) => state.loadDocument);
   const loadDocumentFromArrayBuffer = useDocumentStore(
@@ -82,9 +81,6 @@ export function useFileSystem(): UseFileSystemReturn {
         setLoadProgress(0);
         setFileHandle(null); // URL-loaded files can't be saved back
 
-        // Create abort controller for cancellation
-        abortControllerRef.current = new AbortController();
-
         const arrayBuffer = await fetchPdfFromUrl(url, (loaded, total) => {
           if (total > 0) {
             setLoadProgress(Math.round((loaded / total) * 100));
@@ -97,15 +93,11 @@ export function useFileSystem(): UseFileSystemReturn {
         await loadDocumentFromArrayBuffer(arrayBuffer, urlFileName);
         navigate('/editor');
       } catch (err) {
-        if (err instanceof Error && err.name === 'AbortError') {
-          return;
-        }
         const message = err instanceof Error ? err.message : 'Failed to load PDF from URL';
         setError(message);
         console.error('Failed to load PDF from URL:', err);
       } finally {
         setIsLoading(false);
-        abortControllerRef.current = null;
       }
     },
     [loadDocumentFromArrayBuffer, navigate]

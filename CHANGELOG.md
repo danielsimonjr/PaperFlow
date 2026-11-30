@@ -14,6 +14,37 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   processor then threw "<Type> options are required". The wizard now starts with the defaults that the
   settings step shows.
 
+- **`OptimizationSettings.maxWatchersPerFolder` and `batchFlushMs` are removed.** No code read them;
+  the watcher service keeps its own private batch flush constant. `debounceMs` stays a stated limit:
+  `autoOptimize` raises it, but no watcher reads it.
+
+- **`useFileSystem.openFromUrl` no longer creates an abort controller that nothing used.** The controller
+  signal never reached `fetchPdfFromUrl` and no function exposed it, so a URL load could not be cancelled.
+  The controller and its dead `AbortError` branch are removed. A cancel control for URL loads stays a product choice.
+
+- **`QueueConfig.retryDelayMs` of the file-watch queue is removed.** No code read it. The queue tries a
+  failed batch again after `batchDelayMs`, as before.
+
+- **`FolderWatcherOptions.maxFilesPerFolder` is removed.** No code read it, so its default of 100 limited
+  nothing. `extensions`, `maxDepth` and `debounceMs` still set the watch.
+
+- **`LockCheckOptions.timeout` is removed.** No lock check read it, so its 5000 ms default did nothing.
+  `maxRetries` and `retryDelayMs` set the retry loops.
+
+- **Two options that nothing read are removed.** `savePdf` took a `SaveOptions` argument
+  (`preserveEditHistory`, `flattenAnnotations`, `linearize`) and ignored it; `EmbedOptions.preserveFormatting`
+  had no reader. Both are removed. The only caller of `savePdf` passed no options.
+
+- **The form date format reads its `locale` option.** `formatDate` ignored `DateFormatOptions.locale`.
+  The `MMMM D, YYYY` format now names the month in the given locale. The numeric formats do not change,
+  and an unset or invalid locale gives the English month name.
+
+- **The batch compress options list only what works.** Batch compress reads only `removeMetadata`. The
+  `quality`, `imageQuality` and `subsampleImages` options, the Quality select in `BatchWizard`, the
+  discarded `QUALITY_PRESETS` and the made-up `estimateCompression` are removed. The "Maximum Compression"
+  default template is removed, because it differed from "Quick Compress" only in the dead options.
+  Saved templates that still carry the old keys load and run: the keys are ignored.
+
 - **The Compress PDF dialog offers only the control that works.** `compressPdf` re-saves the PDF structure and
   reads only `removeMetadata`; the Image Quality slider and the "Downsample images" checkbox did nothing.
   They are removed from `CompressDialog`, and `imageQuality` and `subsampleImages` are removed from
