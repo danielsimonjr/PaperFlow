@@ -107,6 +107,22 @@ describe('Form Formatting', () => {
       expect(formatDate(date, { format: 'MMMM D, YYYY' })).toBe('January 15, 2024');
     });
 
+    it('should name the month in the given locale for MMMM D, YYYY', () => {
+      const date = new Date(2024, 0, 15);
+      expect(formatDate(date, { format: 'MMMM D, YYYY', locale: 'de-DE' })).toBe('Januar 15, 2024');
+      expect(formatDate(date, { format: 'MMMM D, YYYY', locale: 'fr-FR' })).toBe('janvier 15, 2024');
+    });
+
+    it('should fall back to English for an invalid locale tag', () => {
+      const date = new Date(2024, 0, 15);
+      expect(formatDate(date, { format: 'MMMM D, YYYY', locale: 'not a locale' })).toBe('January 15, 2024');
+    });
+
+    it('should not change the numeric formats when a locale is given', () => {
+      const date = new Date(2024, 0, 15);
+      expect(formatDate(date, { format: 'DD/MM/YYYY', locale: 'de-DE' })).toBe('15/01/2024');
+    });
+
     it('should handle string date input', () => {
       // Use Date object to avoid timezone issues with string parsing
       const date = new Date(2024, 5, 15); // June 15, 2024
