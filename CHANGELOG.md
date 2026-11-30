@@ -12,6 +12,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **`FolderWatcherOptions.maxFilesPerFolder` is removed.** No code read it, so its default of 100 limited
   nothing. `extensions`, `maxDepth` and `debounceMs` still set the watch.
 
+- **`LockCheckOptions.timeout` is removed.** No lock check read it, so its 5000 ms default did nothing.
+  `maxRetries` and `retryDelayMs` set the retry loops.
+
+- **Two options that nothing read are removed.** `savePdf` took a `SaveOptions` argument
+  (`preserveEditHistory`, `flattenAnnotations`, `linearize`) and ignored it; `EmbedOptions.preserveFormatting`
+  had no reader. Both are removed. The only caller of `savePdf` passed no options.
+
+- **The form date format reads its `locale` option.** `formatDate` ignored `DateFormatOptions.locale`.
+  The `MMMM D, YYYY` format now names the month in the given locale. The numeric formats do not change,
+  and an unset or invalid locale gives the English month name.
+
 - **The batch compress options list only what works.** Batch compress reads only `removeMetadata`. The
   `quality`, `imageQuality` and `subsampleImages` options, the Quality select in `BatchWizard`, the
   discarded `QUALITY_PRESETS` and the made-up `estimateCompression` are removed. The "Maximum Compression"

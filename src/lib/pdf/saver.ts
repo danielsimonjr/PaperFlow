@@ -1,27 +1,11 @@
 import { PDFDocument } from 'pdf-lib';
 
 /**
- * Options for savePdf. savePdf does not read any of these fields.
- */
-export interface SaveOptions {
-  preserveEditHistory?: boolean;
-  flattenAnnotations?: boolean;
-  linearize?: boolean;
-}
-
-/**
  * Saves the PDF document with any modifications.
  * Currently returns the original PDF bytes as we don't have annotation/edit systems yet.
  * This will be expanded when we implement annotation and editing features.
  */
-export async function savePdf(
-  originalPdfBytes: ArrayBuffer,
-  // Options will be used in future sprints for annotation embedding, etc.
-  options: SaveOptions = {}
-): Promise<Uint8Array> {
-  // Mark options as intentionally unused for now
-  void options;
-
+export async function savePdf(originalPdfBytes: ArrayBuffer): Promise<Uint8Array> {
   // Load the original PDF
   const pdfDoc = await PDFDocument.load(originalPdfBytes);
 
