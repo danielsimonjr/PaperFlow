@@ -9,9 +9,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
-- **A batch compress job that the user starts without changing the settings runs.** `BatchWizard` showed
-  "Remove metadata" as checked but sent no compress options, and `processBatchCompress` then threw
-  "Compress options are required". The wizard now sends the defaults that the settings step shows.
+- **A batch job that the user starts without changing the settings runs.** `BatchWizard` showed default
+  settings for compress, merge, split, watermark and OCR but sent no options of that type, and each batch
+  processor then threw "<Type> options are required". The wizard now starts with the defaults that the
+  settings step shows.
 
 - **The Compress PDF dialog offers only the control that works.** `compressPdf` re-saves the PDF structure and
   reads only `removeMetadata`; the Image Quality slider and the "Downsample images" checkbox did nothing.
