@@ -11,6 +11,34 @@ import type {
 import { useNativeBatchStore } from '@/stores/nativeBatchStore';
 import { Button } from '@/components/ui/Button';
 
+/**
+ * The settings that the settings step shows before the user changes anything. A job submitted without a
+ * change carries these, because each batch processor rejects a job with no options of its type.
+ */
+const DEFAULT_OPERATION_OPTIONS: Pick<
+  BatchJobOptions,
+  'compress' | 'merge' | 'split' | 'watermark' | 'ocr'
+> = {
+  compress: { removeMetadata: true },
+  merge: { strategy: 'append', outputName: 'merged', addBookmarks: true, bookmarkLevel: 1 },
+  split: { method: 'page-count', pagesPerFile: 10 },
+  watermark: {
+    type: 'text',
+    content: 'DRAFT',
+    position: 'diagonal',
+    opacity: 0.3,
+    rotation: -45,
+    scale: 1,
+    layer: 'over',
+  },
+  ocr: {
+    language: 'eng',
+    outputFormat: 'searchable-pdf',
+    preprocessing: { deskew: true, denoise: false, contrast: true },
+    accuracy: 'balanced',
+  },
+};
+
 /** Props of the batch wizard. */
 export interface BatchWizardProps {
   /** Initial operation type */
@@ -77,6 +105,7 @@ export function BatchWizard({
     errorStrategy: 'skip',
     maxRetries: 2,
     parallelism: 2,
+    ...DEFAULT_OPERATION_OPTIONS,
   });
 
   const currentStepIndex = STEPS.indexOf(currentStep);

@@ -9,6 +9,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- **A batch job that the user starts without changing the settings runs.** `BatchWizard` showed default
+  settings for compress, merge, split, watermark and OCR but sent no options of that type, and each batch
+  processor then threw "<Type> options are required". The wizard now starts with the defaults that the
+  settings step shows.
+
 - **`OptimizationSettings.maxWatchersPerFolder` and `batchFlushMs` are removed.** No code read them;
   the watcher service keeps its own private batch flush constant. `debounceMs` stays a stated limit:
   `autoOptimize` raises it, but no watcher reads it.
