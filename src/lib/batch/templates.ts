@@ -96,15 +96,6 @@ export function validateTemplateOptions(
   // Operation-specific validations
   switch (operationType) {
     case 'compress':
-      if (options.compress) {
-        if (
-          options.compress.imageQuality !== undefined &&
-          (options.compress.imageQuality < 0.1 ||
-            options.compress.imageQuality > 1.0)
-        ) {
-          errors.push('Image quality must be between 0.1 and 1.0');
-        }
-      }
       break;
 
     case 'merge':

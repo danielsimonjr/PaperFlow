@@ -9,6 +9,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- **The batch compress options list only what works.** Batch compress reads only `removeMetadata`. The
+  `quality`, `imageQuality` and `subsampleImages` options, the Quality select in `BatchWizard`, the
+  discarded `QUALITY_PRESETS` and the made-up `estimateCompression` are removed. The "Maximum Compression"
+  default template is removed, because it differed from "Quick Compress" only in the dead options.
+  Saved templates that still carry the old keys load and run: the keys are ignored.
+
 - **The Compress PDF dialog offers only the control that works.** `compressPdf` re-saves the PDF structure and
   reads only `removeMetadata`; the Image Quality slider and the "Downsample images" checkbox did nothing.
   They are removed from `CompressDialog`, and `imageQuality` and `subsampleImages` are removed from
