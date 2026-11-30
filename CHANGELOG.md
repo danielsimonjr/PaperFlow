@@ -9,6 +9,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- **The batch compress options list only what works.** Batch compress reads only `removeMetadata`. The
+  `quality`, `imageQuality` and `subsampleImages` options, the Quality select in `BatchWizard`, the
+  discarded `QUALITY_PRESETS` and the made-up `estimateCompression` are removed. The "Maximum Compression"
+  default template is removed, because it differed from "Quick Compress" only in the dead options.
+  Saved templates that still carry the old keys load and run: the keys are ignored.
+
 - **The signature web E2E specs can find the signature modal, the drawing pad and the Save & Place button.**
   Since the toolbar opens `SignatureModal`, the specs reach it, but the modal had no `data-testid`.
   `SignatureModal` now has `signature-modal` and `apply-signature-btn`. The `DrawSignature` canvas has

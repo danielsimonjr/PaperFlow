@@ -136,10 +136,7 @@ export interface OutputNamingConfig {
  * Compression job options
  */
 export interface CompressJobOptions {
-  quality: 'low' | 'medium' | 'high' | 'maximum';
-  imageQuality: number; // 0.1 to 1.0
   removeMetadata: boolean;
-  subsampleImages: boolean;
   targetSize?: number; // Target file size in bytes
 }
 
@@ -310,28 +307,7 @@ export const DEFAULT_BATCH_TEMPLATES: Omit<BatchTemplate, 'id' | 'createdAt' | '
     operationType: 'compress',
     options: {
       compress: {
-        quality: 'medium',
-        imageQuality: 0.7,
         removeMetadata: true,
-        subsampleImages: true,
-      },
-      errorStrategy: 'skip',
-      maxRetries: 1,
-      parallelism: 2,
-    },
-    isDefault: true,
-    icon: 'compress',
-  },
-  {
-    name: 'Maximum Compression',
-    description: 'Smallest file size, lower quality',
-    operationType: 'compress',
-    options: {
-      compress: {
-        quality: 'low',
-        imageQuality: 0.4,
-        removeMetadata: true,
-        subsampleImages: true,
       },
       errorStrategy: 'skip',
       maxRetries: 1,

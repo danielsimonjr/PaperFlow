@@ -1,6 +1,6 @@
 /**
  * Batch Compression Operation
- * Compress multiple PDF files with configurable quality levels, image optimization, and font subsetting.
+ * Compress multiple PDF files with optional metadata removal.
  */
 
 import { PDFDocument } from 'pdf-lib';
@@ -9,16 +9,6 @@ import type {
   CompressJobOptions,
   OutputFileInfo,
 } from '@/types/batch';
-
-/**
- * Quality presets
- */
-const QUALITY_PRESETS = {
-  low: { imageQuality: 0.4, subsample: true },
-  medium: { imageQuality: 0.6, subsample: true },
-  high: { imageQuality: 0.8, subsample: false },
-  maximum: { imageQuality: 0.95, subsample: false },
-} as const;
 
 /**
  * Progress callback type
@@ -57,11 +47,6 @@ export async function compressSinglePdf(
   });
 
   onProgress?.(30);
-
-  // Get quality settings based on the options
-  // Note: The preset is available for future image re-encoding operations
-  const _qualityPreset = QUALITY_PRESETS[options.quality];
-  void _qualityPreset; // Acknowledge preset for future use
 
   // Remove metadata if requested
   if (options.removeMetadata) {
@@ -184,27 +169,6 @@ export async function processBatchCompress(
   }
 
   return results;
-}
-
-/**
- * Estimate compression result
- */
-export function estimateCompression(
-  fileSize: number,
-  quality: CompressJobOptions['quality']
-): { estimatedSize: number; estimatedRatio: number } {
-  // Rough estimates based on quality
-  const ratios = {
-    low: 0.4,
-    medium: 0.6,
-    high: 0.8,
-    maximum: 0.9,
-  };
-
-  const estimatedSize = Math.round(fileSize * ratios[quality]);
-  const estimatedRatio = (1 - ratios[quality]) * 100;
-
-  return { estimatedSize, estimatedRatio };
 }
 
 /**
