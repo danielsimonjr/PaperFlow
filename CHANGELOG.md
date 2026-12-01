@@ -9,6 +9,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- **The margin preview in the print settings draws the margins at their real size.** It divided the margins
+  in the display unit (inches or millimetres) by the page size in points, so a one-inch margin drew as almost
+  nothing. It now divides points by points.
+
 - **The batch wizard no longer offers operations that cannot run.** Export PDF, Export Images,
   Header/Footer, Bates Numbering and Flatten have no batch processor and no settings, and the PDF worker
   rejects them as unknown operations. The operation step now disables them with a "Not available yet" note,
