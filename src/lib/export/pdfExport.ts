@@ -5,12 +5,10 @@ import type { FormField } from '@/types';
 /**
  * Options for `exportPdf`.
  * `exportPdf` includes annotations and form data by default. `flatten` only adds the note text beside each note icon.
- * `exportPdf` never reads `includeTextEdits`.
  */
 export interface PdfExportOptions {
   includeAnnotations?: boolean;
   includeFormData?: boolean;
-  includeTextEdits?: boolean;
   flatten?: boolean;
 }
 
