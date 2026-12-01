@@ -9,6 +9,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- **The update progress dialog no longer calls a failed download "Update Ready".** In the error state the
+  title read "Update Ready" and the version line said the update "is ready to install". They now read
+  "Update Failed" and "could not be downloaded".
+
 - **The batch wizard no longer offers operations that cannot run.** Export PDF, Export Images,
   Header/Footer, Bates Numbering and Flatten have no batch processor and no settings, and the PDF worker
   rejects them as unknown operations. The operation step now disables them with a "Not available yet" note,
