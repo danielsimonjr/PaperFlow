@@ -64,6 +64,18 @@ const OPERATION_LABELS: Record<BatchOperationType, string> = {
   flatten: 'Flatten',
 };
 
+/**
+ * Operations that the wizard does not offer yet. They have no batch processor and no settings, and the
+ * PDF worker rejects them as unknown operations, so a job of one of these types cannot run.
+ */
+const UNAVAILABLE_OPERATIONS: ReadonlySet<BatchOperationType> = new Set<BatchOperationType>([
+  'export-pdf',
+  'export-images',
+  'header-footer',
+  'bates-number',
+  'flatten',
+]);
+
 const STEPS: WizardStep[] = ['files', 'operation', 'settings', 'output', 'review'];
 
 const STEP_LABELS: Record<WizardStep, string> = {
@@ -97,7 +109,7 @@ export function BatchWizard({
   const [currentStep, setCurrentStep] = useState<WizardStep>('files');
   const [selectedFiles, setSelectedFiles] = useState<FileInfo[]>([]);
   const [operationType, setOperationType] = useState<BatchOperationType>(
-    initialType || 'compress'
+    initialType && !UNAVAILABLE_OPERATIONS.has(initialType) ? initialType : 'compress'
   );
   const [jobName, setJobName] = useState('');
   const [priority, setPriority] = useState<JobPriority>('normal');
@@ -251,13 +263,17 @@ export function BatchWizard({
                 <button
                   key={type}
                   onClick={() => setOperationType(type)}
+                  disabled={UNAVAILABLE_OPERATIONS.has(type)}
                   className={`p-4 rounded-lg border-2 text-left transition-colors ${
                     operationType === type
                       ? 'border-primary-500 bg-primary-50'
                       : 'border-gray-200 hover:border-gray-300'
-                  }`}
+                  } ${UNAVAILABLE_OPERATIONS.has(type) ? 'cursor-not-allowed opacity-50' : ''}`}
                 >
                   <p className="font-medium">{OPERATION_LABELS[type]}</p>
+                  {UNAVAILABLE_OPERATIONS.has(type) && (
+                    <p className="text-xs text-gray-500">Not available yet</p>
+                  )}
                 </button>
               ))}
             </div>
