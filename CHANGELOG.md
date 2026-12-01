@@ -13,6 +13,23 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   result choice were `'success'`, and the `catch` never ran because the store action catches its own
   errors, so a failed check showed "You're up to date". The panel now reads the store status after the check.
 
+- **`MergeOptions.preserveAllLocal` and `preserveAllExternal` are removed.** `createMergeOptions` set them
+  and `executeMerge` never read them.
+
+- **The PDF worker compress options no longer declare `imageQuality`.** The worker never read it. This is
+  the last copy of the image quality option that the Compress PDF dialog and the batch options already dropped.
+
+- **`PdfExportOptions.includeTextEdits` is removed.** `exportPdf` never read it, and no caller set it.
+
+- **`WatchedFileInfo.lastHash` and `debounceTimer` are removed.** Nothing set either field. The watcher
+  service only cleared `debounceTimer`, which was always undefined; it debounces through its own
+  `globalDebounceTimers` map.
+
+- **Dependency advisories cleared within semver ranges.** `cross-spawn` 7.0.6 -> 7.1.0 (critical
+  GHSA-ghv9-86vm-4v8m, transitive through electron-builder) and `react-router` 8.3.0 -> 8.5.1 (high
+  GHSA-2rq8-3rm6-2w8f and GHSA-qhgm-jj2j-75wj). `bun audit fix` also moved `fast-uri`, `postcss-selector-parser`
+  and `serialize-javascript` to patched patch or minor releases. Only `bun.lock` changes; `package.json` ranges stay.
+
 - **`FileLockInfo.lockedBy` and `retryCount` are removed.** Nothing set `lockedBy`, and `retryCount` was
   always 0: the lock monitor only reset it. No reader in the main process or the renderer used either field.
 
