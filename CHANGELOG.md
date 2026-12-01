@@ -12,6 +12,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **The AppLayout comment no longer calls the sidebar resizable.** The sidebar has a fixed collapsed or
   expanded width.
 
+- **`FileLockInfo.lockedBy` and `retryCount` are removed.** Nothing set `lockedBy`, and `retryCount` was
+  always 0: the lock monitor only reset it. No reader in the main process or the renderer used either field.
+
 - **`WindowOptions.filePath` and `ManagedWindow.filePath` are removed.** The window manager stored the path
   and never read it, and no caller passed it.
 
