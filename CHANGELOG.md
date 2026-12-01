@@ -9,6 +9,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- **The AppLayout comment no longer calls the sidebar resizable.** The sidebar has a fixed collapsed or
+  expanded width.
+
 - **`PDFDocumentInfo.creationDate` and `modificationDate` are removed.** `PDFRenderer.loadDocument` never
   set them, and nothing read them from the document info.
 
