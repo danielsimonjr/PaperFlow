@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- **`PdfExportOptions.includeTextEdits` is removed.** `exportPdf` never read it, and no caller set it.
+
 - **`WatchedFileInfo.lastHash` and `debounceTimer` are removed.** Nothing set either field. The watcher
   service only cleared `debounceTimer`, which was always undefined; it debounces through its own
   `globalDebounceTimers` map.
