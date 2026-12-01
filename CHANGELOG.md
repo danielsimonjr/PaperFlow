@@ -9,6 +9,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- **Paste in the form designer puts the field on the page that the designer shows.** The toolbar Paste
+  button always pasted at (300, 400) on the first page. It now pastes at the center of the shown page.
+
 - **`WindowOptions.filePath` and `ManagedWindow.filePath` are removed.** The window manager stored the path
   and never read it, and no caller passed it.
 
