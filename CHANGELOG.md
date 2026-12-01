@@ -9,6 +9,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- **The batch scan "Use document feeder" checkbox can be toggled.** It showed the stored setting but had no
+  change handler. It now updates the scanner setting.
+
 - **The scan enhancement sliders keep their drag.** `SliderControl` was defined inside the render, so each
   value change made a new component type and remounted the slider. It is now defined once at module level.
 

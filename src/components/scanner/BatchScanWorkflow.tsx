@@ -36,6 +36,7 @@ export function BatchScanWorkflow({
     settings,
     startScan,
     clearHistory,
+    updateSettings,
   } = useScannerStore();
 
   const [step, setStep] = useState<WorkflowStep>('setup');
@@ -180,6 +181,7 @@ export function BatchScanWorkflow({
                 <input
                   type="checkbox"
                   checked={settings.useADF}
+                  onChange={(e) => updateSettings({ useADF: e.target.checked })}
                   disabled={!selectedDevice?.capabilities?.hasADF}
                   className="rounded"
                 />
