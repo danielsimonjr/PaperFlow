@@ -162,8 +162,6 @@ interface PDFDocumentInfo {
   keywords?: string;
   creator?: string;
   producer?: string;
-  creationDate?: Date;
-  modificationDate?: Date;
 }
 
 interface PDFPageInfo {
