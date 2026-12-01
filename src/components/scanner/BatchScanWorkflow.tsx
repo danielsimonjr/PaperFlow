@@ -36,6 +36,7 @@ export function BatchScanWorkflow({
     settings,
     startScan,
     clearHistory,
+    clearScanHistory,
     updateSettings,
   } = useScannerStore();
 
@@ -45,10 +46,12 @@ export function BatchScanWorkflow({
   const [scanCount, setScanCount] = useState(0);
 
   const handleStartBatch = useCallback(async () => {
+    // Done Scanning reads scanHistory, so a new batch starts from an empty one.
+    clearScanHistory();
     setStep('scanning');
     setBatchScans([]);
     setScanCount(0);
-  }, []);
+  }, [clearScanHistory]);
 
   const handleScanPage = useCallback(async () => {
     if (!selectedDevice) return;
