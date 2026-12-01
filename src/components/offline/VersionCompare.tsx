@@ -44,8 +44,10 @@ export function VersionCompare({
   const allChanges = useMemo(() => {
     const changes: ChangeItem[] = [];
 
-    // Process local changes
+    // Process local changes. A change that the remote version also holds is listed once, as Both, below.
+    const remoteIds = new Set(remoteVersion.changes.map((c) => c.id));
     for (const entry of localVersion.changes) {
+      if (remoteIds.has(entry.id)) continue;
       changes.push({
         id: `local-${entry.id}`,
         type: entry.type,

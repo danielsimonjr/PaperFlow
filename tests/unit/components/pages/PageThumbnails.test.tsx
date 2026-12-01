@@ -7,7 +7,6 @@ import { RotateMenu } from '@components/pages/RotateMenu';
 describe('DraggableThumbnail', () => {
   const defaultProps = {
     pageNumber: 1,
-    pageIndex: 0,
     width: 100,
     height: 150,
     isCurrentPage: false,

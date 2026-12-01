@@ -12,6 +12,70 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **The batch scan "Use document feeder" checkbox can be toggled.** It showed the stored setting but had no
   change handler. It now updates the scanner setting.
 
+- **The scan enhancement sliders keep their drag.** `SliderControl` was defined inside the render, so each
+  value change made a new component type and remounted the slider. It is now defined once at module level.
+
+- **Compress PDF downloads a file name without a `.pdf` extension as a new name.** The suffix replaced only a
+  `.pdf` ending, so a name such as `scan` was saved unchanged. The download is now `scan_compressed.pdf`.
+
+- **Paste in the form designer puts the field on the page that the designer shows.** The toolbar Paste
+  button always pasted at (300, 400) on the first page. It now pastes at the center of the shown page.
+
+- **The AppLayout comment no longer calls the sidebar resizable.** The sidebar has a fixed collapsed or
+  expanded width.
+
+- **`PDFDocumentInfo.creationDate` and `modificationDate` are removed.** `PDFRenderer.loadDocument` never
+  set them, and nothing read them from the document info.
+
+- **`DocumentStateSnapshot.documentHash` is removed.** It was always an empty string, and nothing read it.
+
+- **`InsertPageDialogProps.pageCount` is removed.** The dialog never read it.
+
+- **`DraggableThumbnailProps.pageIndex` is removed.** The thumbnail never read it.
+
+- **The margin preview in the print settings draws the margins at their real size.** It divided the margins
+  in the display unit (inches or millimetres) by the page size in points, so a one-inch margin drew as almost
+  nothing. It now divides points by points.
+
+- **The batch summary no longer shows an output size and a compression figure it cannot measure.** A file
+  record holds no output size, so "Total Output Size" summed the input sizes and "Compression" always read 0%.
+  Both figures are removed until the batch store records output sizes.
+
+- **Version Compare lists a change that both versions hold once.** A shared change appeared twice, once as
+  Local and once as Both, so the total and the Local Only count included shared changes.
+
+- **A smart reload no longer moves the reader back to the highest changed page.** `adjustPageNumber` capped
+  the current page at the highest affected page, so a reader on page 8 of a file whose page 2 changed was
+  sent to page 2. The cap is removed; the page still moves down for each removed page before it.
+
+- **The release notes dialog no longer spins forever outside the desktop app.** With no notes in the store
+  and no `window.electron`, the loading spinner never cleared. The dialog now says that no release notes are available.
+
+- **The update progress dialog no longer calls a failed download "Update Ready".** In the error state the
+  title read "Update Ready" and the version line said the update "is ready to install". They now read
+  "Update Failed" and "could not be downloaded".
+
+- **A failed update check in Update Settings shows "Failed to check for updates".** Both branches of the
+  result choice were `'success'`, and the `catch` never ran because the store action catches its own
+  errors, so a failed check showed "You're up to date". The panel now reads the store status after the check.
+
+- **`MergeOptions.preserveAllLocal` and `preserveAllExternal` are removed.** `createMergeOptions` set them
+  and `executeMerge` never read them.
+
+- **The PDF worker compress options no longer declare `imageQuality`.** The worker never read it. This is
+  the last copy of the image quality option that the Compress PDF dialog and the batch options already dropped.
+
+- **`PdfExportOptions.includeTextEdits` is removed.** `exportPdf` never read it, and no caller set it.
+
+- **`WatchedFileInfo.lastHash` and `debounceTimer` are removed.** Nothing set either field. The watcher
+  service only cleared `debounceTimer`, which was always undefined; it debounces through its own
+  `globalDebounceTimers` map.
+
+- **Dependency advisories cleared within semver ranges.** `cross-spawn` 7.0.6 -> 7.1.0 (critical
+  GHSA-ghv9-86vm-4v8m, transitive through electron-builder) and `react-router` 8.3.0 -> 8.5.1 (high
+  GHSA-2rq8-3rm6-2w8f and GHSA-qhgm-jj2j-75wj). `bun audit fix` also moved `fast-uri`, `postcss-selector-parser`
+  and `serialize-javascript` to patched patch or minor releases. Only `bun.lock` changes; `package.json` ranges stay.
+
 - **`FileLockInfo.lockedBy` and `retryCount` are removed.** Nothing set `lockedBy`, and `retryCount` was
   always 0: the lock monitor only reset it. No reader in the main process or the renderer used either field.
 
