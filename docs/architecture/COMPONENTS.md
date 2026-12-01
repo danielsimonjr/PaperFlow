@@ -121,7 +121,7 @@ Form designer (`src/components/forms/designer/`):
 | Component | Props | Store hooks |
 |---|---|---|
 | `DesignCanvas` | `pageIndex`, `pageWidth`, `pageHeight`, `scale` | `useFormDesignerStore` |
-| `DesignerToolbar` | `onSave?`, `onClose?` | `useFormDesignerStore` |
+| `DesignerToolbar` | `onSave?`, `onClose?`, `pageIndex?`, `pageWidth?`, `pageHeight?` | `useFormDesignerStore` |
 | `FieldPalette` | None | `useFormDesignerStore` |
 | `FieldPreview` | `field`, `isSelected`, `isPreviewMode`, `onValueChange?` | None |
 | `FieldProperties` | None | `useFormDesignerStore` |
@@ -146,8 +146,8 @@ Form designer (`src/components/forms/designer/`):
 
 | Component | Props | Store hooks |
 |---|---|---|
-| `DraggableThumbnail` | `pageNumber`, `pageIndex`, `thumbnailUrl?`, `width`, `height`, `isCurrentPage`, `isSelected`, `isDragging`, `isDropTarget`, `dropPosition`, `onClick`, `onContextMenu`, `dragProps` | None |
-| `InsertPageDialog` | `open`, `onOpenChange`, `currentPageIndex`, `pageCount`, `position`, `onInsert` | None |
+| `DraggableThumbnail` | `pageNumber`, `thumbnailUrl?`, `width`, `height`, `isCurrentPage`, `isSelected`, `isDragging`, `isDropTarget`, `dropPosition`, `onClick`, `onContextMenu`, `dragProps` | None |
+| `InsertPageDialog` | `open`, `onOpenChange`, `currentPageIndex`, `position`, `onInsert` | None |
 | `MergeDialog` | `open`, `onOpenChange`, `currentDocument?`, `onMerge` | None |
 | `MoveToDialog` | `open`, `onOpenChange`, `currentPageIndex`, `pageCount`, `selectedPages`, `onMove` | None |
 | `PageContextMenu` | `children`, `pageCount`, `isSelected`, `selectedCount`, `onDelete`, `onDeleteSelected`, `onDuplicate`, `onRotateCW`, `onRotateCCW`, `onRotate180`, `onInsertBefore`, `onInsertAfter`, `onMoveTo`, `onExtract` | None |

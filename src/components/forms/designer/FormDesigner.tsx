@@ -78,7 +78,13 @@ export function FormDesigner({
   return (
     <div className="fixed inset-0 z-50 flex flex-col bg-gray-100">
       {/* Toolbar */}
-      <DesignerToolbar onSave={onSave} onClose={handleClose} />
+      <DesignerToolbar
+        onSave={onSave}
+        onClose={handleClose}
+        pageIndex={pageIndex}
+        pageWidth={pageWidth}
+        pageHeight={pageHeight}
+      />
 
       {/* Main Content */}
       <div className="flex-1 flex overflow-hidden">
