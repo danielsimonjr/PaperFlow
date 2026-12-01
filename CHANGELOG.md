@@ -12,6 +12,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Compress PDF downloads a file name without a `.pdf` extension as a new name.** The suffix replaced only a
   `.pdf` ending, so a name such as `scan` was saved unchanged. The download is now `scan_compressed.pdf`.
 
+- **`FileLockInfo.lockedBy` and `retryCount` are removed.** Nothing set `lockedBy`, and `retryCount` was
+  always 0: the lock monitor only reset it. No reader in the main process or the renderer used either field.
+
 - **`WindowOptions.filePath` and `ManagedWindow.filePath` are removed.** The window manager stored the path
   and never read it, and no caller passed it.
 
