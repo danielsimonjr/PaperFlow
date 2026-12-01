@@ -9,6 +9,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- **`PDFDocumentInfo.creationDate` and `modificationDate` are removed.** `PDFRenderer.loadDocument` never
+  set them, and nothing read them from the document info.
+
 - **`DocumentStateSnapshot.documentHash` is removed.** It was always an empty string, and nothing read it.
 
 - **`InsertPageDialogProps.pageCount` is removed.** The dialog never read it.
