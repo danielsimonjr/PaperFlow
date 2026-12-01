@@ -9,6 +9,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- **A failed update check in Update Settings shows "Failed to check for updates".** Both branches of the
+  result choice were `'success'`, and the `catch` never ran because the store action catches its own
+  errors, so a failed check showed "You're up to date". The panel now reads the store status after the check.
+
 - **`MergeOptions.preserveAllLocal` and `preserveAllExternal` are removed.** `createMergeOptions` set them
   and `executeMerge` never read them.
 
