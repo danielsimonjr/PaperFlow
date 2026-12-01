@@ -9,6 +9,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- **The release notes dialog no longer spins forever outside the desktop app.** With no notes in the store
+  and no `window.electron`, the loading spinner never cleared. The dialog now says that no release notes are available.
+
 - **The update progress dialog no longer calls a failed download "Update Ready".** In the error state the
   title read "Update Ready" and the version line said the update "is ready to install". They now read
   "Update Failed" and "could not be downloaded".
