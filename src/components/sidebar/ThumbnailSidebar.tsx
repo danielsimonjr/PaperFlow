@@ -584,7 +584,6 @@ export function ThumbnailSidebar({ className }: ThumbnailSidebarProps) {
         open={insertDialogOpen}
         onOpenChange={setInsertDialogOpen}
         currentPageIndex={contextMenuPageIndex}
-        pageCount={pageCount}
         position={insertPosition}
         onInsert={handleInsertBlankPage}
       />
