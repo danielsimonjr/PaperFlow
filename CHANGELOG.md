@@ -9,6 +9,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- **Compress PDF downloads a file name without a `.pdf` extension as a new name.** The suffix replaced only a
+  `.pdf` ending, so a name such as `scan` was saved unchanged. The download is now `scan_compressed.pdf`.
+
 - **Paste in the form designer puts the field on the page that the designer shows.** The toolbar Paste
   button always pasted at (300, 400) on the first page. It now pastes at the center of the shown page.
 
