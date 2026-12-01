@@ -1,4 +1,4 @@
-import { useEffect, useRef, useCallback } from 'react';
+import { useEffect, useRef, useCallback, useState } from 'react';
 import { storage } from '@lib/storage/indexeddb';
 import { useDocumentStore } from '@stores/documentStore';
 import { useSettingsStore } from '@stores/settingsStore';
@@ -21,7 +21,7 @@ interface UseAutoSaveReturn {
  * Save the open document to IndexedDB on an interval while the document has unsaved changes.
  *
  * The interval runs only with the enabled option, the auto-save setting, and an open file. The returned save time and
- * saving state are ref values, so the ref values change only on a re-render. `triggerAutoSave` saves only when the
+ * saving state are React state, so a consumer re-renders when a save starts and ends. `triggerAutoSave` saves only when the
  * document has unsaved changes and no save is running. `triggerAutoSave` does not check the enabled option or the
  * auto-save setting.
  */
@@ -31,8 +31,9 @@ export function useAutoSave({
   onAutoSave,
   onAutoSaveError,
 }: UseAutoSaveOptions = {}): UseAutoSaveReturn {
-  const lastAutoSaveTimeRef = useRef<Date | null>(null);
   const isAutoSavingRef = useRef(false);
+  const [lastAutoSaveTime, setLastAutoSaveTime] = useState<Date | null>(null);
+  const [isAutoSaving, setIsAutoSaving] = useState(false);
   const intervalRef = useRef<NodeJS.Timeout | null>(null);
 
   const fileName = useDocumentStore((state) => state.fileName);
@@ -53,6 +54,7 @@ export function useAutoSave({
     }
 
     isAutoSavingRef.current = true;
+    setIsAutoSaving(true);
 
     try {
       // Generate PDF bytes
@@ -70,7 +72,7 @@ export function useAutoSave({
         savedAt: new Date(),
       });
 
-      lastAutoSaveTimeRef.current = new Date();
+      setLastAutoSaveTime(new Date());
 
       // Cleanup old auto-saves
       await storage.cleanupOldAutoSaves(5);
@@ -81,6 +83,7 @@ export function useAutoSave({
       onAutoSaveError?.(error instanceof Error ? error : new Error('Auto-save failed'));
     } finally {
       isAutoSavingRef.current = false;
+      setIsAutoSaving(false);
     }
   }, [fileData, fileName, isModified, onAutoSave, onAutoSaveError]);
 
@@ -107,8 +110,8 @@ export function useAutoSave({
   }, [effectiveEnabled, effectiveIntervalMs, fileName, performAutoSave]);
 
   return {
-    lastAutoSaveTime: lastAutoSaveTimeRef.current,
-    isAutoSaving: isAutoSavingRef.current,
+    lastAutoSaveTime,
+    isAutoSaving,
     triggerAutoSave: performAutoSave,
   };
 }

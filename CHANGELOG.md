@@ -9,6 +9,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- **`useAutoSave` re-renders its consumer when a save starts and ends.** The returned save time and saving
+  flag were ref values, which changed without a re-render. They are now React state.
+
 - **The booklet wizard no longer subscribes to the print store it does not use.** It called `usePrintStore()`
   and discarded the result, which only re-rendered the wizard on every print setting change.
 
