@@ -36,6 +36,8 @@ export function BatchScanWorkflow({
     settings,
     startScan,
     clearHistory,
+    clearScanHistory,
+    updateSettings,
   } = useScannerStore();
 
   const [step, setStep] = useState<WorkflowStep>('setup');
@@ -44,10 +46,12 @@ export function BatchScanWorkflow({
   const [scanCount, setScanCount] = useState(0);
 
   const handleStartBatch = useCallback(async () => {
+    // Done Scanning reads scanHistory, so a new batch starts from an empty one.
+    clearScanHistory();
     setStep('scanning');
     setBatchScans([]);
     setScanCount(0);
-  }, []);
+  }, [clearScanHistory]);
 
   const handleScanPage = useCallback(async () => {
     if (!selectedDevice) return;
@@ -180,6 +184,7 @@ export function BatchScanWorkflow({
                 <input
                   type="checkbox"
                   checked={settings.useADF}
+                  onChange={(e) => updateSettings({ useADF: e.target.checked })}
                   disabled={!selectedDevice?.capabilities?.hasADF}
                   className="rounded"
                 />

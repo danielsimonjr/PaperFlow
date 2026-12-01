@@ -28,7 +28,7 @@ export function AppLayout({
 
       {/* Main Content Area */}
       <div className="flex min-h-0 flex-1 overflow-hidden">
-        {/* Resizable Sidebar */}
+        {/* Sidebar (fixed width: collapsed or expanded) */}
         {showSidebar && <Sidebar />}
 
         {/* Scrollable Main Content */}
