@@ -12,6 +12,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **The AppLayout comment no longer calls the sidebar resizable.** The sidebar has a fixed collapsed or
   expanded width.
 
+- **`WindowOptions.filePath` and `ManagedWindow.filePath` are removed.** The window manager stored the path
+  and never read it, and no caller passed it.
+
 - **The batch wizard no longer offers operations that cannot run.** Export PDF, Export Images,
   Header/Footer, Bates Numbering and Flatten have no batch processor and no settings, and the PDF worker
   rejects them as unknown operations. The operation step now disables them with a "Not available yet" note,
