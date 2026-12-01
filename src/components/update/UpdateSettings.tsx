@@ -20,9 +20,8 @@ export interface UpdateSettingsProps {
 
 /**
  * Settings panel for automatic updates, with the version check, channel and check frequency.
- * Check for Updates shows a result line for 5 seconds: the available version, or an up-to-date note.
- * The failure line shows only if checkForUpdates throws. The store action catches its errors,
- * so a failed check also shows the up-to-date note.
+ * Check for Updates shows a result line for 5 seconds: the available version, a failure note when the
+ * store records status 'error', or an up-to-date note.
  * Update channels are stable, beta and alpha. Beta and alpha show a warning.
  * Check frequency is hourly, daily, weekly or never.
  * Allow Downgrade sits in the Advanced Settings section, which starts collapsed.
@@ -55,14 +54,9 @@ export function UpdateSettings({ className = '' }: UpdateSettingsProps): React.R
   }, [checkResult]);
 
   const handleCheckForUpdates = async () => {
-    try {
-      await checkForUpdates();
-      setCheckResult(
-        state.status === 'available' || state.status === 'downloaded' ? 'success' : 'success'
-      );
-    } catch {
-      setCheckResult('error');
-    }
+    // checkForUpdates catches its own errors and records them as status 'error' in the store.
+    await checkForUpdates();
+    setCheckResult(useUpdateStore.getState().state.status === 'error' ? 'error' : 'success');
   };
 
   const formatLastCheckTime = (timestamp?: number): string => {
