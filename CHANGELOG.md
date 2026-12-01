@@ -9,6 +9,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- **The file inventory matches the source again.** `FILE_INVENTORY.md` and `file-inventory.json` are
+  regenerated with `repo-tools map`. The total is now 796 files, and each line count is measured again.
+
 - **`useAutoSave` re-renders its consumer when a save starts and ends.** The returned save time and saving
   flag were ref values, which changed without a re-render. They are now React state.
 
