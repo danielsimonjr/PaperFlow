@@ -9,6 +9,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- **The margin preview in the print settings draws the margins at their real size.** It divided the margins
+  in the display unit (inches or millimetres) by the page size in points, so a one-inch margin drew as almost
+  nothing. It now divides points by points.
+
 - **The batch summary no longer shows an output size and a compression figure it cannot measure.** A file
   record holds no output size, so "Total Output Size" summed the input sizes and "Compression" always read 0%.
   Both figures are removed until the batch store records output sizes.
