@@ -9,6 +9,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- **`MergeOptions.preserveAllLocal` and `preserveAllExternal` are removed.** `createMergeOptions` set them
+  and `executeMerge` never read them.
+
 - **The batch wizard no longer offers operations that cannot run.** Export PDF, Export Images,
   Header/Footer, Bates Numbering and Flatten have no batch processor and no settings, and the PDF worker
   rejects them as unknown operations. The operation step now disables them with a "Not available yet" note,
