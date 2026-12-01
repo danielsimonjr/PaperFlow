@@ -9,6 +9,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- **The PDF worker compress options no longer declare `imageQuality`.** The worker never read it. This is
+  the last copy of the image quality option that the Compress PDF dialog and the batch options already dropped.
+
 - **`PdfExportOptions.includeTextEdits` is removed.** `exportPdf` never read it, and no caller set it.
 
 - **`WatchedFileInfo.lastHash` and `debounceTimer` are removed.** Nothing set either field. The watcher
