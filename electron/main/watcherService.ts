@@ -33,8 +33,6 @@ export interface WatchedFileInfo {
   path: string;
   watcher: FSWatcher;
   lastModified: number;
-  lastHash?: string;
-  debounceTimer?: NodeJS.Timeout;
   isFolder: boolean;
   options: WatcherOptions;
 }
@@ -305,11 +303,6 @@ export class WatcherService {
       return false;
     }
 
-    // Clear any pending debounce timer
-    if (watchedInfo.debounceTimer) {
-      clearTimeout(watchedInfo.debounceTimer);
-    }
-
     const timer = this.globalDebounceTimers.get(normalizedPath);
     if (timer) {
       clearTimeout(timer);
@@ -347,9 +340,6 @@ export class WatcherService {
     // Close all watchers
     const closePromises: Promise<void>[] = [];
     for (const [filePath, info] of this.watchers) {
-      if (info.debounceTimer) {
-        clearTimeout(info.debounceTimer);
-      }
       closePromises.push(
         info.watcher.close().then(() => {
           console.log(`[WatcherService] Stopped watching: ${filePath}`);
