@@ -146,7 +146,7 @@ Form designer (`src/components/forms/designer/`):
 
 | Component | Props | Store hooks |
 |---|---|---|
-| `DraggableThumbnail` | `pageNumber`, `pageIndex`, `thumbnailUrl?`, `width`, `height`, `isCurrentPage`, `isSelected`, `isDragging`, `isDropTarget`, `dropPosition`, `onClick`, `onContextMenu`, `dragProps` | None |
+| `DraggableThumbnail` | `pageNumber`, `thumbnailUrl?`, `width`, `height`, `isCurrentPage`, `isSelected`, `isDragging`, `isDropTarget`, `dropPosition`, `onClick`, `onContextMenu`, `dragProps` | None |
 | `InsertPageDialog` | `open`, `onOpenChange`, `currentPageIndex`, `pageCount`, `position`, `onInsert` | None |
 | `MergeDialog` | `open`, `onOpenChange`, `currentDocument?`, `onMerge` | None |
 | `MoveToDialog` | `open`, `onOpenChange`, `currentPageIndex`, `pageCount`, `selectedPages`, `onMove` | None |
