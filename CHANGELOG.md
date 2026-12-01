@@ -9,6 +9,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- **The batch summary no longer shows an output size and a compression figure it cannot measure.** A file
+  record holds no output size, so "Total Output Size" summed the input sizes and "Compression" always read 0%.
+  Both figures are removed until the batch store records output sizes.
+
 - **Version Compare lists a change that both versions hold once.** A shared change appeared twice, once as
   Local and once as Both, so the total and the Local Only count included shared changes.
 
