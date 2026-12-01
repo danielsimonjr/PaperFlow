@@ -9,7 +9,6 @@ import { cn } from '@utils/cn';
  */
 export interface DraggableThumbnailProps {
   pageNumber: number;
-  pageIndex: number;
   thumbnailUrl?: string;
   width: number;
   height: number;
