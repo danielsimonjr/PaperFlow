@@ -15,14 +15,11 @@ import { IPC_EVENTS } from '../ipc/channels';
  * Lock state of one file that startLockMonitoring tracks.
  *
  * The monitor updates `isLocked` and `timestamp` when the lock status changes.
- * Nothing sets `lockedBy`, and `retryCount` always stays 0.
  */
 export interface FileLockInfo {
   path: string;
   isLocked: boolean;
-  lockedBy?: string;
   timestamp: number;
-  retryCount: number;
 }
 
 /**
@@ -153,7 +150,6 @@ export function startLockMonitoring(
     path: normalizedPath,
     isLocked: false,
     timestamp: Date.now(),
-    retryCount: 0,
   };
   lockStatus.set(normalizedPath, info);
 
@@ -171,7 +167,6 @@ export function startLockMonitoring(
     if (isLocked !== wasLocked) {
       currentInfo.isLocked = isLocked;
       currentInfo.timestamp = Date.now();
-      currentInfo.retryCount = isLocked ? 0 : currentInfo.retryCount;
 
       if (isLocked) {
         sendLockEvent('file-locked', currentInfo);
