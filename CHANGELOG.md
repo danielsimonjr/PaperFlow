@@ -13,6 +13,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   the current page at the highest affected page, so a reader on page 8 of a file whose page 2 changed was
   sent to page 2. The cap is removed; the page still moves down for each removed page before it.
 
+- **`FileLockInfo.lockedBy` and `retryCount` are removed.** Nothing set `lockedBy`, and `retryCount` was
+  always 0: the lock monitor only reset it. No reader in the main process or the renderer used either field.
+
 - **`WindowOptions.filePath` and `ManagedWindow.filePath` are removed.** The window manager stored the path
   and never read it, and no caller passed it.
 
