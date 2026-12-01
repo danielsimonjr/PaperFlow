@@ -29,7 +29,6 @@ function Sidebar({ onInsert }: { onInsert: (position: 'before' | 'after', size: 
         open={open}
         onOpenChange={setOpen}
         currentPageIndex={0}
-        pageCount={3}
         position={position}
         onInsert={onInsert}
       />

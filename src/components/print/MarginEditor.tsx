@@ -176,10 +176,11 @@ export function MarginEditor({ className }: MarginEditorProps) {
           <div
             className="absolute bg-gray-100 dark:bg-gray-700 rounded-sm"
             style={{
-              top: `${(displayMargins.top / 792) * 100}%`,
-              bottom: `${(displayMargins.bottom / 792) * 100}%`,
-              left: `${(displayMargins.left / 612) * 100}%`,
-              right: `${(displayMargins.right / 612) * 100}%`,
+              // Margins and the Letter page size (612 x 792) are both in points.
+              top: `${(settings.margins.top / 792) * 100}%`,
+              bottom: `${(settings.margins.bottom / 792) * 100}%`,
+              left: `${(settings.margins.left / 612) * 100}%`,
+              right: `${(settings.margins.right / 612) * 100}%`,
             }}
           />
 

@@ -551,7 +551,6 @@ export function ThumbnailSidebar({ className }: ThumbnailSidebarProps) {
                 <DraggableThumbnail
                   ref={(el) => handleThumbnailRef(pageNumber, el)}
                   pageNumber={pageNumber}
-                  pageIndex={pageIndex}
                   thumbnailUrl={thumbnails[pageNumber]}
                   width={width}
                   height={height}
@@ -584,7 +583,6 @@ export function ThumbnailSidebar({ className }: ThumbnailSidebarProps) {
         open={insertDialogOpen}
         onOpenChange={setInsertDialogOpen}
         currentPageIndex={contextMenuPageIndex}
-        pageCount={pageCount}
         position={insertPosition}
         onInsert={handleInsertBlankPage}
       />
