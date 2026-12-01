@@ -9,6 +9,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- **The update progress dialog no longer calls a failed download "Update Ready".** In the error state the
+  title read "Update Ready" and the version line said the update "is ready to install". They now read
+  "Update Failed" and "could not be downloaded".
+
 - **A failed update check in Update Settings shows "Failed to check for updates".** Both branches of the
   result choice were `'success'`, and the `catch` never ran because the store action catches its own
   errors, so a failed check showed "You're up to date". The panel now reads the store status after the check.
