@@ -12,17 +12,15 @@ import { WindowState, loadWindowState, saveWindowState, getDefaultWindowState } 
  * The options for WindowManager.createWindow add to the Electron window options.
  *
  * The `id` keys the window in the manager and in the saved state of the window. The saved or default state replaces
- * `x`, `y`, `width` and `height`. The manager stores `filePath` but never reads `filePath`.
+ * `x`, `y`, `width` and `height`.
  */
 export interface WindowOptions extends Partial<BrowserWindowConstructorOptions> {
   id?: string;
-  filePath?: string;
 }
 
 interface ManagedWindow {
   window: BrowserWindow;
   id: string;
-  filePath?: string;
   state: WindowState;
 }
 
@@ -83,7 +81,6 @@ export class WindowManager {
     const managedWindow: ManagedWindow = {
       window,
       id,
-      filePath: options.filePath,
       state: { ...state },
     };
 

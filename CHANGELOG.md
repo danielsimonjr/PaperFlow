@@ -13,6 +13,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   result choice were `'success'`, and the `catch` never ran because the store action catches its own
   errors, so a failed check showed "You're up to date". The panel now reads the store status after the check.
 
+- **`WindowOptions.filePath` and `ManagedWindow.filePath` are removed.** The window manager stored the path
+  and never read it, and no caller passed it.
+
 - **The batch wizard no longer offers operations that cannot run.** Export PDF, Export Images,
   Header/Footer, Bates Numbering and Flatten have no batch processor and no settings, and the PDF worker
   rejects them as unknown operations. The operation step now disables them with a "Not available yet" note,
