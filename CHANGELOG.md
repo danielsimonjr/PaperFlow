@@ -9,6 +9,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- **The scan enhancement sliders keep their drag.** `SliderControl` was defined inside the render, so each
+  value change made a new component type and remounted the slider. It is now defined once at module level.
+
 - **`WindowOptions.filePath` and `ManagedWindow.filePath` are removed.** The window manager stored the path
   and never read it, and no caller passed it.
 
