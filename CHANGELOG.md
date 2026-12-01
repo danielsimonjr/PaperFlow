@@ -9,6 +9,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- **Dependency advisories cleared within semver ranges.** `cross-spawn` 7.0.6 -> 7.1.0 (critical
+  GHSA-ghv9-86vm-4v8m, transitive through electron-builder) and `react-router` 8.3.0 -> 8.5.1 (high
+  GHSA-2rq8-3rm6-2w8f and GHSA-qhgm-jj2j-75wj). `bun audit fix` also moved `fast-uri`, `postcss-selector-parser`
+  and `serialize-javascript` to patched patch or minor releases. Only `bun.lock` changes; `package.json` ranges stay.
+
 - **`FileLockInfo.lockedBy` and `retryCount` are removed.** Nothing set `lockedBy`, and `retryCount` was
   always 0: the lock monitor only reset it. No reader in the main process or the renderer used either field.
 
