@@ -1,11 +1,11 @@
 {
-  "totalFiles": 780,
+  "totalFiles": 796,
   "byDisposition": {
-    "reachable": 0,
-    "build-entry": 0,
-    "test-only": 18,
-    "orphan": 544,
-    "test": 202,
+    "reachable": 40,
+    "build-entry": 3,
+    "test-only": 1,
+    "orphan": 518,
+    "test": 218,
     "tool": 8,
     "config": 8,
     "bench": 0,
@@ -15,10 +15,10 @@
     "src": 562,
     "config": 8,
     "tools": 8,
-    "tests": 202
+    "tests": 218
   },
   "byPackage": {
-    "(root)": 294,
+    "(root)": 310,
     "paperflow": 486
   },
   "files": [
@@ -47,28 +47,28 @@
       "file": "electron/autoSave.ts",
       "package": "(root)",
       "area": "src",
-      "disposition": "test-only",
+      "disposition": "reachable",
       "loc": 315
     },
     {
       "file": "electron/backup.ts",
       "package": "(root)",
       "area": "src",
-      "disposition": "test-only",
+      "disposition": "reachable",
       "loc": 332
     },
     {
       "file": "electron/clipboard.ts",
       "package": "(root)",
       "area": "src",
-      "disposition": "orphan",
+      "disposition": "reachable",
       "loc": 352
     },
     {
       "file": "electron/contextMenu.ts",
       "package": "(root)",
       "area": "src",
-      "disposition": "test-only",
+      "disposition": "reachable",
       "loc": 432
     },
     {
@@ -82,56 +82,56 @@
       "file": "electron/dialogs.ts",
       "package": "(root)",
       "area": "src",
-      "disposition": "orphan",
+      "disposition": "reachable",
       "loc": 489
     },
     {
       "file": "electron/dock.ts",
       "package": "(root)",
       "area": "src",
-      "disposition": "orphan",
+      "disposition": "reachable",
       "loc": 193
     },
     {
       "file": "electron/fileAssociation.ts",
       "package": "(root)",
       "area": "src",
-      "disposition": "orphan",
+      "disposition": "reachable",
       "loc": 224
     },
     {
       "file": "electron/fileWatcher.ts",
       "package": "(root)",
       "area": "src",
-      "disposition": "test-only",
+      "disposition": "reachable",
       "loc": 201
     },
     {
       "file": "electron/ipc/channels.ts",
       "package": "(root)",
       "area": "src",
-      "disposition": "test-only",
+      "disposition": "reachable",
       "loc": 298
     },
     {
       "file": "electron/ipc/clipboardHandlers.ts",
       "package": "(root)",
       "area": "src",
-      "disposition": "orphan",
+      "disposition": "reachable",
       "loc": 219
     },
     {
       "file": "electron/ipc/dialogHandlers.ts",
       "package": "(root)",
       "area": "src",
-      "disposition": "orphan",
+      "disposition": "reachable",
       "loc": 206
     },
     {
       "file": "electron/ipc/fileHandlers.ts",
       "package": "(root)",
       "area": "src",
-      "disposition": "test-only",
+      "disposition": "reachable",
       "loc": 468
     },
     {
@@ -145,63 +145,63 @@
       "file": "electron/ipc/handlers.ts",
       "package": "(root)",
       "area": "src",
-      "disposition": "orphan",
+      "disposition": "reachable",
       "loc": 154
     },
     {
       "file": "electron/ipc/menuHandlers.ts",
       "package": "(root)",
       "area": "src",
-      "disposition": "orphan",
+      "disposition": "reachable",
       "loc": 134
     },
     {
       "file": "electron/ipc/notificationHandlers.ts",
       "package": "(root)",
       "area": "src",
-      "disposition": "orphan",
+      "disposition": "reachable",
       "loc": 238
     },
     {
       "file": "electron/ipc/pathSandbox.ts",
       "package": "(root)",
       "area": "src",
-      "disposition": "test-only",
+      "disposition": "reachable",
       "loc": 146
     },
     {
       "file": "electron/ipc/printHandlers.ts",
       "package": "(root)",
       "area": "src",
-      "disposition": "orphan",
+      "disposition": "reachable",
       "loc": 142
     },
     {
       "file": "electron/ipc/safeStorageHandlers.ts",
       "package": "(root)",
       "area": "src",
-      "disposition": "test-only",
+      "disposition": "reachable",
       "loc": 61
     },
     {
       "file": "electron/ipc/shellHandlers.ts",
       "package": "(root)",
       "area": "src",
-      "disposition": "orphan",
+      "disposition": "reachable",
       "loc": 181
     },
     {
       "file": "electron/ipc/storageHandlers.ts",
       "package": "(root)",
       "area": "src",
-      "disposition": "orphan",
+      "disposition": "reachable",
       "loc": 120
     },
     {
       "file": "electron/ipc/types.ts",
       "package": "(root)",
       "area": "src",
-      "disposition": "test-only",
+      "disposition": "reachable",
       "loc": 648
     },
     {
@@ -223,27 +223,27 @@
       "package": "(root)",
       "area": "src",
       "disposition": "orphan",
-      "loc": 313
+      "loc": 305
     },
     {
       "file": "electron/main/folderWatcher.ts",
       "package": "(root)",
       "area": "src",
       "disposition": "orphan",
-      "loc": 319
+      "loc": 317
     },
     {
       "file": "electron/main/index.ts",
       "package": "(root)",
       "area": "src",
-      "disposition": "orphan",
+      "disposition": "build-entry",
       "loc": 351
     },
     {
       "file": "electron/main/lifecycle.ts",
       "package": "(root)",
       "area": "src",
-      "disposition": "orphan",
+      "disposition": "reachable",
       "loc": 173
     },
     {
@@ -320,7 +320,7 @@
       "file": "electron/main/security.ts",
       "package": "(root)",
       "area": "src",
-      "disposition": "test-only",
+      "disposition": "reachable",
       "loc": 228
     },
     {
@@ -334,7 +334,7 @@
       "file": "electron/main/updater.ts",
       "package": "(root)",
       "area": "src",
-      "disposition": "orphan",
+      "disposition": "reachable",
       "loc": 429
     },
     {
@@ -349,62 +349,62 @@
       "package": "(root)",
       "area": "src",
       "disposition": "orphan",
-      "loc": 309
+      "loc": 304
     },
     {
       "file": "electron/main/watcherService.ts",
       "package": "(root)",
       "area": "src",
       "disposition": "orphan",
-      "loc": 483
+      "loc": 473
     },
     {
       "file": "electron/main/windowManager.ts",
       "package": "(root)",
       "area": "src",
-      "disposition": "test-only",
-      "loc": 293
+      "disposition": "reachable",
+      "loc": 290
     },
     {
       "file": "electron/main/windowState.ts",
       "package": "(root)",
       "area": "src",
-      "disposition": "test-only",
+      "disposition": "reachable",
       "loc": 155
     },
     {
       "file": "electron/menu.ts",
       "package": "(root)",
       "area": "src",
-      "disposition": "orphan",
+      "disposition": "reachable",
       "loc": 233
     },
     {
       "file": "electron/menuTemplate.ts",
       "package": "(root)",
       "area": "src",
-      "disposition": "test-only",
+      "disposition": "reachable",
       "loc": 643
     },
     {
       "file": "electron/notifications.ts",
       "package": "(root)",
       "area": "src",
-      "disposition": "test-only",
+      "disposition": "reachable",
       "loc": 619
     },
     {
       "file": "electron/powerSave.ts",
       "package": "(root)",
       "area": "src",
-      "disposition": "orphan",
+      "disposition": "reachable",
       "loc": 282
     },
     {
       "file": "electron/preload/index.ts",
       "package": "(root)",
       "area": "src",
-      "disposition": "orphan",
+      "disposition": "build-entry",
       "loc": 462
     },
     {
@@ -425,49 +425,49 @@
       "file": "electron/print.ts",
       "package": "(root)",
       "area": "src",
-      "disposition": "orphan",
+      "disposition": "reachable",
       "loc": 458
     },
     {
       "file": "electron/protocol.ts",
       "package": "(root)",
       "area": "src",
-      "disposition": "orphan",
+      "disposition": "reachable",
       "loc": 306
     },
     {
       "file": "electron/recentFiles.ts",
       "package": "(root)",
       "area": "src",
-      "disposition": "test-only",
+      "disposition": "reachable",
       "loc": 261
     },
     {
       "file": "electron/secureStorage.ts",
       "package": "(root)",
       "area": "src",
-      "disposition": "orphan",
+      "disposition": "reachable",
       "loc": 305
     },
     {
       "file": "electron/shell.ts",
       "package": "(root)",
       "area": "src",
-      "disposition": "orphan",
+      "disposition": "reachable",
       "loc": 314
     },
     {
       "file": "electron/shortcuts.ts",
       "package": "(root)",
       "area": "src",
-      "disposition": "test-only",
+      "disposition": "reachable",
       "loc": 678
     },
     {
       "file": "electron/startup.ts",
       "package": "(root)",
       "area": "src",
-      "disposition": "orphan",
+      "disposition": "reachable",
       "loc": 215
     },
     {
@@ -502,14 +502,14 @@
       "file": "electron/tray.ts",
       "package": "(root)",
       "area": "src",
-      "disposition": "test-only",
+      "disposition": "reachable",
       "loc": 425
     },
     {
       "file": "electron/trayMenu.ts",
       "package": "(root)",
       "area": "src",
-      "disposition": "orphan",
+      "disposition": "reachable",
       "loc": 307
     },
     {
@@ -524,7 +524,7 @@
       "package": "(root)",
       "area": "src",
       "disposition": "orphan",
-      "loc": 350
+      "loc": 349
     },
     {
       "file": "electron/workers/workerManager.ts",
@@ -614,7 +614,7 @@
       "file": "src/App.tsx",
       "package": "paperflow",
       "area": "src",
-      "disposition": "orphan",
+      "disposition": "reachable",
       "loc": 36
     },
     {
@@ -881,14 +881,14 @@
       "package": "paperflow",
       "area": "src",
       "disposition": "orphan",
-      "loc": 280
+      "loc": 261
     },
     {
       "file": "src/components/batch/BatchWizard.tsx",
       "package": "paperflow",
       "area": "src",
       "disposition": "orphan",
-      "loc": 691
+      "loc": 712
     },
     {
       "file": "src/components/batch/BatesNumberDialog.tsx",
@@ -1091,7 +1091,7 @@
       "package": "paperflow",
       "area": "src",
       "disposition": "orphan",
-      "loc": 162
+      "loc": 128
     },
     {
       "file": "src/components/export/ImageExportDialog.tsx",
@@ -1210,7 +1210,7 @@
       "package": "paperflow",
       "area": "src",
       "disposition": "orphan",
-      "loc": 176
+      "loc": 188
     },
     {
       "file": "src/components/forms/designer/FieldPalette.tsx",
@@ -1238,7 +1238,7 @@
       "package": "paperflow",
       "area": "src",
       "disposition": "orphan",
-      "loc": 128
+      "loc": 134
     },
     {
       "file": "src/components/forms/designer/index.ts",
@@ -1441,21 +1441,21 @@
       "package": "paperflow",
       "area": "src",
       "disposition": "orphan",
-      "loc": 266
+      "loc": 268
     },
     {
       "file": "src/components/pages/DraggableThumbnail.tsx",
       "package": "paperflow",
       "area": "src",
       "disposition": "orphan",
-      "loc": 132
+      "loc": 131
     },
     {
       "file": "src/components/pages/InsertPageDialog.tsx",
       "package": "paperflow",
       "area": "src",
       "disposition": "orphan",
-      "loc": 193
+      "loc": 192
     },
     {
       "file": "src/components/pages/MergeDialog.tsx",
@@ -1525,14 +1525,14 @@
       "package": "paperflow",
       "area": "src",
       "disposition": "orphan",
-      "loc": 486
+      "loc": 484
     },
     {
       "file": "src/components/print/MarginEditor.tsx",
       "package": "paperflow",
       "area": "src",
       "disposition": "orphan",
-      "loc": 272
+      "loc": 273
     },
     {
       "file": "src/components/print/OrientationOptions.tsx",
@@ -1644,7 +1644,7 @@
       "package": "paperflow",
       "area": "src",
       "disposition": "orphan",
-      "loc": 425
+      "loc": 430
     },
     {
       "file": "src/components/scanner/ColorModeSelector.tsx",
@@ -1665,7 +1665,7 @@
       "package": "paperflow",
       "area": "src",
       "disposition": "orphan",
-      "loc": 212
+      "loc": 216
     },
     {
       "file": "src/components/scanner/PageOrganizer.tsx",
@@ -1784,7 +1784,7 @@
       "package": "paperflow",
       "area": "src",
       "disposition": "orphan",
-      "loc": 609
+      "loc": 607
     },
     {
       "file": "src/components/signatures/CameraSignature.tsx",
@@ -1805,7 +1805,7 @@
       "package": "paperflow",
       "area": "src",
       "disposition": "orphan",
-      "loc": 275
+      "loc": 277
     },
     {
       "file": "src/components/signatures/ImageSignature.tsx",
@@ -1980,7 +1980,7 @@
       "package": "paperflow",
       "area": "src",
       "disposition": "orphan",
-      "loc": 243
+      "loc": 246
     },
     {
       "file": "src/components/update/UpdateNotification.tsx",
@@ -1994,14 +1994,14 @@
       "package": "paperflow",
       "area": "src",
       "disposition": "orphan",
-      "loc": 167
+      "loc": 169
     },
     {
       "file": "src/components/update/UpdateSettings.tsx",
       "package": "paperflow",
       "area": "src",
       "disposition": "orphan",
-      "loc": 273
+      "loc": 267
     },
     {
       "file": "src/components/update/index.ts",
@@ -2155,7 +2155,7 @@
       "package": "paperflow",
       "area": "src",
       "disposition": "orphan",
-      "loc": 172
+      "loc": 175
     },
     {
       "file": "src/hooks/useBeforeUnload.ts",
@@ -2190,7 +2190,7 @@
       "package": "paperflow",
       "area": "src",
       "disposition": "orphan",
-      "loc": 231
+      "loc": 223
     },
     {
       "file": "src/hooks/useFormFields.ts",
@@ -2428,7 +2428,7 @@
       "package": "paperflow",
       "area": "src",
       "disposition": "orphan",
-      "loc": 275
+      "loc": 239
     },
     {
       "file": "src/lib/batch/operations/batchMerge.ts",
@@ -2463,14 +2463,14 @@
       "package": "paperflow",
       "area": "src",
       "disposition": "orphan",
-      "loc": 59
+      "loc": 58
     },
     {
       "file": "src/lib/batch/templates.ts",
       "package": "paperflow",
       "area": "src",
       "disposition": "orphan",
-      "loc": 438
+      "loc": 429
     },
     {
       "file": "src/lib/batch/types.ts",
@@ -2708,7 +2708,7 @@
       "package": "paperflow",
       "area": "src",
       "disposition": "orphan",
-      "loc": 86
+      "loc": 84
     },
     {
       "file": "src/lib/export/flattenPdf.ts",
@@ -2736,7 +2736,7 @@
       "package": "paperflow",
       "area": "src",
       "disposition": "orphan",
-      "loc": 177
+      "loc": 175
     },
     {
       "file": "src/lib/fileWatch/changeDetector.ts",
@@ -2771,28 +2771,28 @@
       "package": "paperflow",
       "area": "src",
       "disposition": "orphan",
-      "loc": 391
+      "loc": 386
     },
     {
       "file": "src/lib/fileWatch/smartReload.ts",
       "package": "paperflow",
       "area": "src",
       "disposition": "orphan",
-      "loc": 411
+      "loc": 407
     },
     {
       "file": "src/lib/fileWatch/statePreserver.ts",
       "package": "paperflow",
       "area": "src",
       "disposition": "orphan",
-      "loc": 313
+      "loc": 311
     },
     {
       "file": "src/lib/fileWatch/watchQueue.ts",
       "package": "paperflow",
       "area": "src",
       "disposition": "orphan",
-      "loc": 446
+      "loc": 444
     },
     {
       "file": "src/lib/fonts/fontFallback.ts",
@@ -2869,7 +2869,7 @@
       "package": "paperflow",
       "area": "src",
       "disposition": "orphan",
-      "loc": 380
+      "loc": 388
     },
     {
       "file": "src/lib/forms/importData.ts",
@@ -3051,7 +3051,7 @@
       "package": "paperflow",
       "area": "src",
       "disposition": "orphan",
-      "loc": 206
+      "loc": 201
     },
     {
       "file": "src/lib/ocr/types.ts",
@@ -3184,7 +3184,7 @@
       "package": "paperflow",
       "area": "src",
       "disposition": "orphan",
-      "loc": 75
+      "loc": 59
     },
     {
       "file": "src/lib/pdf/signatureEmbed.ts",
@@ -3554,7 +3554,7 @@
       "file": "src/main.tsx",
       "package": "paperflow",
       "area": "src",
-      "disposition": "orphan",
+      "disposition": "build-entry",
       "loc": 20
     },
     {
@@ -3891,7 +3891,7 @@
       "package": "paperflow",
       "area": "src",
       "disposition": "orphan",
-      "loc": 489
+      "loc": 465
     },
     {
       "file": "src/types/electronTypes.ts",
@@ -3947,7 +3947,7 @@
       "package": "paperflow",
       "area": "src",
       "disposition": "orphan",
-      "loc": 58
+      "loc": 56
     },
     {
       "file": "src/types/text.ts",
@@ -4045,7 +4045,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 285
+      "loc": 300
     },
     {
       "file": "tests/e2e-electron/updates.spec.ts",
@@ -4339,7 +4339,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 143
+      "loc": 139
     },
     {
       "file": "tests/integration/fileOpening.test.tsx",
@@ -4559,6 +4559,27 @@
       "loc": 270
     },
     {
+      "file": "tests/unit/components/batch/BatchSummary.test.tsx",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 35
+    },
+    {
+      "file": "tests/unit/components/batch/BatchWizard.test.tsx",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 87
+    },
+    {
+      "file": "tests/unit/components/batch/BatchWizardUnavailable.test.tsx",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 57
+    },
+    {
       "file": "tests/unit/components/editor/TextBoxTransform.test.tsx",
       "package": "(root)",
       "area": "tests",
@@ -4573,6 +4594,13 @@
       "loc": 517
     },
     {
+      "file": "tests/unit/components/export/CompressDialog.test.tsx",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 64
+    },
+    {
       "file": "tests/unit/components/forms/FormActions.test.tsx",
       "package": "(root)",
       "area": "tests",
@@ -4585,6 +4613,13 @@
       "area": "tests",
       "disposition": "test",
       "loc": 389
+    },
+    {
+      "file": "tests/unit/components/forms/designer/DesignerToolbar.test.tsx",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 34
     },
     {
       "file": "tests/unit/components/forms/designer/FieldPalette.test.tsx",
@@ -4622,18 +4657,32 @@
       "loc": 39
     },
     {
+      "file": "tests/unit/components/offline/VersionCompare.test.tsx",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 40
+    },
+    {
       "file": "tests/unit/components/pages/InsertPageDialog.test.tsx",
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 88
+      "loc": 87
     },
     {
       "file": "tests/unit/components/pages/PageThumbnails.test.tsx",
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 261
+      "loc": 260
+    },
+    {
+      "file": "tests/unit/components/print/MarginEditor.test.tsx",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 22
     },
     {
       "file": "tests/unit/components/print/PageRangeSelector.test.tsx",
@@ -4641,6 +4690,27 @@
       "area": "tests",
       "disposition": "test",
       "loc": 50
+    },
+    {
+      "file": "tests/unit/components/scanner/BatchScanWorkflow.test.tsx",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 24
+    },
+    {
+      "file": "tests/unit/components/scanner/BatchScanWorkflowStart.test.tsx",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 26
+    },
+    {
+      "file": "tests/unit/components/scanner/EnhancementTools.test.tsx",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 31
     },
     {
       "file": "tests/unit/components/signatures/CameraSignature.test.tsx",
@@ -4685,6 +4755,27 @@
       "loc": 46
     },
     {
+      "file": "tests/unit/components/update/ReleaseNotes.test.tsx",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 24
+    },
+    {
+      "file": "tests/unit/components/update/UpdateProgress.test.tsx",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 29
+    },
+    {
+      "file": "tests/unit/components/update/UpdateSettings.test.tsx",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 51
+    },
+    {
       "file": "tests/unit/components/viewer/PDFViewer.test.tsx",
       "package": "(root)",
       "area": "tests",
@@ -4725,6 +4816,13 @@
       "area": "tests",
       "disposition": "test",
       "loc": 106
+    },
+    {
+      "file": "tests/unit/hooks/useAutoSave.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 28
     },
     {
       "file": "tests/unit/hooks/useBeforeUnload.test.ts",
@@ -4860,11 +4958,25 @@
       "loc": 400
     },
     {
+      "file": "tests/unit/lib/batch/legacyCompressTemplate.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 42
+    },
+    {
       "file": "tests/unit/lib/batch/operations.test.ts",
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 383
+      "loc": 359
+    },
+    {
+      "file": "tests/unit/lib/batch/removedDefaultTemplate.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 42
     },
     {
       "file": "tests/unit/lib/batch/watermark.test.ts",
@@ -4906,7 +5018,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 112
+      "loc": 104
     },
     {
       "file": "tests/unit/lib/export/flattenPdf.test.ts",
@@ -4941,7 +5053,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 360
+      "loc": 367
     },
     {
       "file": "tests/unit/lib/fonts/fontFallback.test.ts",
@@ -4990,7 +5102,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 232
+      "loc": 248
     },
     {
       "file": "tests/unit/lib/forms/importData.test.ts",
@@ -5485,7 +5597,6 @@
   ],
   "skippedLinks": [],
   "warnings": [
-    "package.json entry 'dist-electron/main/index.js' did not resolve to a known source file -- ignored; if no other declared entry resolves either, the entry-point root falls back to a conventional src/index.* file instead",
-    "could not determine any entry-point roots: no package.json main/module/bin/exports resolved to a known source file, and no src/index.* fallback was found -- every 'src' file will show as orphan or test-only rather than build-entry"
+    "package.json entry 'dist-electron/main/index.js' did not resolve to a known source file. The entry is ignored."
   ]
 }
