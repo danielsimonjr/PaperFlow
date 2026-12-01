@@ -9,6 +9,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- **`MergeOptions.preserveAllLocal` and `preserveAllExternal` are removed.** `createMergeOptions` set them
+  and `executeMerge` never read them.
+
 - **The PDF worker compress options no longer declare `imageQuality`.** The worker never read it. This is
   the last copy of the image quality option that the Compress PDF dialog and the batch options already dropped.
 
