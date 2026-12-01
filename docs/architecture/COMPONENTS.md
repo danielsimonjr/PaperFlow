@@ -168,7 +168,7 @@ Form designer (`src/components/forms/designer/`):
 | `AccessibilityOptions` | `value`, `onChange`, `className?` | None |
 | `AdvancedPrintSettings` | `className?` | `usePrintStore` |
 | `BindingOptions` | `value`, `onChange`, `pageCount`, `className?`, `compact?` | None |
-| `BookletWizard` | `onComplete?`, `onCancel?`, `className?` | `useDocumentStore`, `usePrintStore` |
+| `BookletWizard` | `onComplete?`, `onCancel?`, `className?` | `useDocumentStore` |
 | `MarginEditor` | `className?` | `usePrintStore` |
 | `OrientationOptions` | `orientation`, `onOrientationChange` | None |
 | `PageLayout` | `className?` | `usePrintStore` |

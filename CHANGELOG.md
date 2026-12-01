@@ -9,6 +9,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- **The booklet wizard no longer subscribes to the print store it does not use.** It called `usePrintStore()`
+  and discarded the result, which only re-rendered the wizard on every print setting change.
+
 - **A new batch scan does not include the scans of an earlier batch.** Start Batch did not clear the scan
   history, so Done Scanning put every earlier scan of the session into the review step. Start Batch now clears it.
 

@@ -7,7 +7,6 @@
 
 import { useState, useMemo } from 'react';
 import { useDocumentStore } from '@stores/documentStore';
-import { usePrintStore } from '@stores/printStore';
 import { BookletLayout, type BindingType } from '@lib/print/bookletLayout';
 import { Button } from '@components/ui/Button';
 import { cn } from '@utils/cn';
@@ -41,7 +40,6 @@ export interface BookletSettings {
  */
 export function BookletWizard({ onComplete, onCancel, className }: BookletWizardProps) {
   const { pageCount } = useDocumentStore();
-  usePrintStore(); // Use print store for potential future settings
 
   const [step, setStep] = useState<WizardStep>('binding');
   const [settings, setSettings] = useState<BookletSettings>({
