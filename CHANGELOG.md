@@ -9,6 +9,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- **A smart reload no longer moves the reader back to the highest changed page.** `adjustPageNumber` capped
+  the current page at the highest affected page, so a reader on page 8 of a file whose page 2 changed was
+  sent to page 2. The cap is removed; the page still moves down for each removed page before it.
+
 - **The batch wizard no longer offers operations that cannot run.** Export PDF, Export Images,
   Header/Footer, Bates Numbering and Flatten have no batch processor and no settings, and the PDF worker
   rejects them as unknown operations. The operation step now disables them with a "Not available yet" note,
