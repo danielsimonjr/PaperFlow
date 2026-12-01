@@ -9,6 +9,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- **The scan enhancement sliders keep their drag.** `SliderControl` was defined inside the render, so each
+  value change made a new component type and remounted the slider. It is now defined once at module level.
+
 - **Compress PDF downloads a file name without a `.pdf` extension as a new name.** The suffix replaced only a
   `.pdf` ending, so a name such as `scan` was saved unchanged. The download is now `scan_compressed.pdf`.
 
