@@ -138,6 +138,13 @@ describe('adjustPageNumber', () => {
 
     expect(result).toBeGreaterThanOrEqual(1);
   });
+
+  it('keeps a current page that lies after every affected page', () => {
+    const base = createDocumentDiff();
+    const diff = createDocumentDiff({ summary: { ...base.summary, affectedPages: [2] } });
+
+    expect(adjustPageNumber(8, diff)).toBe(8);
+  });
 });
 
 describe('filterPreservableChanges', () => {
