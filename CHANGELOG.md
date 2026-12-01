@@ -12,6 +12,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Version Compare lists a change that both versions hold once.** A shared change appeared twice, once as
   Local and once as Both, so the total and the Local Only count included shared changes.
 
+- **`FileLockInfo.lockedBy` and `retryCount` are removed.** Nothing set `lockedBy`, and `retryCount` was
+  always 0: the lock monitor only reset it. No reader in the main process or the renderer used either field.
+
 - **`WindowOptions.filePath` and `ManagedWindow.filePath` are removed.** The window manager stored the path
   and never read it, and no caller passed it.
 
