@@ -55,7 +55,6 @@ async function compressPdf(
   outputPath: string,
   options: {
     quality?: string;
-    imageQuality?: number;
     removeMetadata?: boolean;
   }
 ): Promise<{ size: number }> {
