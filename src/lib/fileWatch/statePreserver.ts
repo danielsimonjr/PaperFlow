@@ -9,7 +9,7 @@ import type { UserState, UnsavedChanges } from './smartReload';
 
 /**
  * The state of an open document, which `captureDocumentState` keeps in memory for a document reload.
- * `documentHash` is always an empty string. Every captured annotation has `isNew` set to true. `selectedElements`
+ * Every captured annotation has `isNew` set to true. `selectedElements`
  * always holds the current page and no annotation IDs.
  */
 export interface DocumentStateSnapshot {
@@ -18,7 +18,6 @@ export interface DocumentStateSnapshot {
 
   // Document state
   documentPath: string;
-  documentHash: string;
   lastModified: number;
 
   // Unsaved changes
@@ -91,7 +90,6 @@ export function captureDocumentState(
   const snapshot: DocumentStateSnapshot = {
     userState,
     documentPath,
-    documentHash: '', // Would need to compute actual hash
     lastModified: Date.now(),
     unsavedChanges,
     selectedElements: {

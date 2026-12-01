@@ -12,6 +12,9 @@ const compressPdfMock = vi.hoisted(() =>
   }))
 );
 
+const saveAsMock = vi.hoisted(() => vi.fn());
+vi.mock('file-saver', () => ({ saveAs: saveAsMock }));
+
 vi.mock('@lib/export/compressPdf', async (importOriginal) => {
   const actual = await importOriginal<typeof import('@lib/export/compressPdf')>();
   return { ...actual, compressPdf: compressPdfMock };
@@ -40,5 +43,22 @@ describe('CompressDialog', () => {
     fireEvent.click(screen.getByRole('button', { name: /^Compress$/ }));
     await waitFor(() => expect(compressPdfMock).toHaveBeenCalledTimes(1));
     expect(compressPdfMock.mock.calls[0]?.[1]).toEqual({ removeMetadata: true });
+  });
+
+  async function downloadName(fileName: string): Promise<unknown> {
+    saveAsMock.mockClear();
+    useDocumentStore.setState({ fileName });
+    render(<CompressDialog isOpen onClose={() => {}} />);
+    fireEvent.click(screen.getByRole('button', { name: /^Compress$/ }));
+    fireEvent.click(await screen.findByRole('button', { name: /Download/ }));
+    return saveAsMock.mock.calls[0]?.[1];
+  }
+
+  it('adds _compressed before the .pdf extension', async () => {
+    expect(await downloadName('report.PDF')).toBe('report_compressed.pdf');
+  });
+
+  it('adds _compressed.pdf to a file name without a .pdf extension', async () => {
+    expect(await downloadName('scan')).toBe('scan_compressed.pdf');
   });
 });

@@ -1,5 +1,5 @@
 /**
- * Document metadata of a PDF: page count, title, author, and similar fields. PDFRenderer.loadDocument never sets creationDate or modificationDate.
+ * Document metadata of a PDF: page count, title, author, and similar fields.
  */
 export interface PDFDocumentInfo {
   numPages: number;
@@ -9,8 +9,6 @@ export interface PDFDocumentInfo {
   keywords?: string;
   creator?: string;
   producer?: string;
-  creationDate?: Date;
-  modificationDate?: Date;
 }
 
 /**
