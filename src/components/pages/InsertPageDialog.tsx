@@ -13,7 +13,6 @@ export interface InsertPageDialogProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
   currentPageIndex: number;
-  pageCount: number;
   position: 'before' | 'after';
   onInsert: (position: 'before' | 'after', size: PageSize) => void;
 }

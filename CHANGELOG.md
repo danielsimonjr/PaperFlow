@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- **`InsertPageDialogProps.pageCount` is removed.** The dialog never read it.
+
 - **`DraggableThumbnailProps.pageIndex` is removed.** The thumbnail never read it.
 
 - **The margin preview in the print settings draws the margins at their real size.** It divided the margins
