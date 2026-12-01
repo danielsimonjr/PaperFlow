@@ -9,6 +9,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- **A new batch scan does not include the scans of an earlier batch.** Start Batch did not clear the scan
+  history, so Done Scanning put every earlier scan of the session into the review step. Start Batch now clears it.
+
 - **`WindowOptions.filePath` and `ManagedWindow.filePath` are removed.** The window manager stored the path
   and never read it, and no caller passed it.
 
