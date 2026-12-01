@@ -9,13 +9,25 @@ import { Button } from '@/components/ui/Button';
 interface DesignerToolbarProps {
   onSave?: () => void;
   onClose?: () => void;
+  /** Page that the designer shows. Paste puts the field on this page. */
+  pageIndex?: number;
+  /** Page width in points, used to find the paste position. */
+  pageWidth?: number;
+  /** Page height in points, used to find the paste position. */
+  pageHeight?: number;
 }
 
 /**
  * Toolbar for the form designer, with mode, grid, edit, save and close controls.
  * Grid and edit controls appear only in edit mode. Clear All asks for confirmation first.
  */
-export function DesignerToolbar({ onSave, onClose }: DesignerToolbarProps) {
+export function DesignerToolbar({
+  onSave,
+  onClose,
+  pageIndex = 0,
+  pageWidth = 612,
+  pageHeight = 792,
+}: DesignerToolbarProps) {
   const {
     isPreviewMode,
     togglePreviewMode,
@@ -36,8 +48,8 @@ export function DesignerToolbar({ onSave, onClose }: DesignerToolbarProps) {
 
   const handlePaste = () => {
     if (clipboard) {
-      // Paste at center of page (assuming standard page size)
-      pasteField({ x: 300, y: 400 }, 0);
+      // Paste at the center of the page that the designer shows.
+      pasteField({ x: pageWidth / 2, y: pageHeight / 2 }, pageIndex);
     }
   };
 

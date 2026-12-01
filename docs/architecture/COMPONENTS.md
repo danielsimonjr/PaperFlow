@@ -121,7 +121,7 @@ Form designer (`src/components/forms/designer/`):
 | Component | Props | Store hooks |
 |---|---|---|
 | `DesignCanvas` | `pageIndex`, `pageWidth`, `pageHeight`, `scale` | `useFormDesignerStore` |
-| `DesignerToolbar` | `onSave?`, `onClose?` | `useFormDesignerStore` |
+| `DesignerToolbar` | `onSave?`, `onClose?`, `pageIndex?`, `pageWidth?`, `pageHeight?` | `useFormDesignerStore` |
 | `FieldPalette` | None | `useFormDesignerStore` |
 | `FieldPreview` | `field`, `isSelected`, `isPreviewMode`, `onValueChange?` | None |
 | `FieldProperties` | None | `useFormDesignerStore` |
