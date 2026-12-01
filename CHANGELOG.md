@@ -9,6 +9,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- **`FileLockInfo.lockedBy` and `retryCount` are removed.** Nothing set `lockedBy`, and `retryCount` was
+  always 0: the lock monitor only reset it. No reader in the main process or the renderer used either field.
+
 - **The batch wizard no longer offers operations that cannot run.** Export PDF, Export Images,
   Header/Footer, Bates Numbering and Flatten have no batch processor and no settings, and the PDF worker
   rejects them as unknown operations. The operation step now disables them with a "Not available yet" note,
