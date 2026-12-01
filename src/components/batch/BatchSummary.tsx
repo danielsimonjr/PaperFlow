@@ -39,8 +39,8 @@ function formatFileSize(bytes: number): string {
 /**
  * The view summarizes one batch job in the native batch store.
  * The view shows a not-found message for an unknown job ID. The view shows success counts, the success rate, size
- * figures and a result row for each file. The output size figure sums the input sizes of the completed files, because a
- * file record holds no output size.
+ * figures and a result row for each file. A file record holds no output size, so the view shows no output size and
+ * no compression figure.
  */
 export function BatchSummary({
   jobId,
@@ -60,7 +60,6 @@ export function BatchSummary({
         skippedFiles: 0,
         totalTime: 0,
         totalInputSize: 0,
-        totalOutputSize: 0,
         successRate: 0,
       };
     }
@@ -70,7 +69,6 @@ export function BatchSummary({
     const skippedFiles = job.files.filter((f) => f.status === 'cancelled');
 
     const totalInputSize = job.files.reduce((sum, f) => sum + f.size, 0);
-    const totalOutputSize = completedFiles.reduce((sum, f) => sum + (f.size || 0), 0);
     const totalTime = job.completedAt && job.startedAt
       ? job.completedAt - job.startedAt
       : 0;
@@ -82,7 +80,6 @@ export function BatchSummary({
       skippedFiles: skippedFiles.length,
       totalTime,
       totalInputSize,
-      totalOutputSize,
       successRate: job.files.length > 0
         ? Math.round((completedFiles.length / job.files.length) * 100)
         : 0,
@@ -184,22 +181,6 @@ export function BatchSummary({
             <p className="text-sm text-gray-600">Total Input Size</p>
             <p className="text-lg font-medium">{formatFileSize(stats.totalInputSize)}</p>
           </div>
-          {stats.totalOutputSize > 0 && (
-            <>
-              <div>
-                <p className="text-sm text-gray-600">Total Output Size</p>
-                <p className="text-lg font-medium">{formatFileSize(stats.totalOutputSize)}</p>
-              </div>
-              {job.type === 'compress' && (
-                <div>
-                  <p className="text-sm text-gray-600">Compression</p>
-                  <p className="text-lg font-medium">
-                    {Math.round((1 - stats.totalOutputSize / stats.totalInputSize) * 100)}%
-                  </p>
-                </div>
-              )}
-            </>
-          )}
         </div>
       </div>
 

@@ -25,12 +25,9 @@ export interface MergeStrategyConfig {
 /**
  * Options for a merge: the strategy, the conflict pages and the pages to skip.
  * executeMerge reads skipPages only for merge-prefer-local, and conflictPageNumbers only for merge-prefer-external.
- * executeMerge never reads preserveAllLocal or preserveAllExternal.
  */
 export interface MergeOptions {
   strategy: MergeStrategy;
-  preserveAllLocal: boolean;
-  preserveAllExternal: boolean;
   conflictPageNumbers: number[];
   skipPages: number[];
 }
@@ -320,8 +317,6 @@ export function createMergeOptions(
 
   return {
     strategy,
-    preserveAllLocal: strategy === 'keep-local',
-    preserveAllExternal: strategy === 'keep-external',
     conflictPageNumbers,
     skipPages: [...new Set(skipPages)],
   };

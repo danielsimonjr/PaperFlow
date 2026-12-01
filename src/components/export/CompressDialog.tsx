@@ -14,7 +14,7 @@ interface CompressDialogProps {
 /**
  * The dialog compresses the open PDF and saves the result as a file.
  * The dialog offers one option, a metadata removal checkbox. `compressPdf` re-saves the PDF structure and does not
- * re-encode images, so the dialog has no quality or downsampling control. Download adds `_compressed` before the `.pdf` extension of the file name.
+ * re-encode images, so the dialog has no quality or downsampling control. Download adds `_compressed` before the `.pdf` extension of the file name, and adds `_compressed.pdf` to a name without that extension.
  */
 export function CompressDialog({ isOpen, onClose }: CompressDialogProps) {
   const [removeMetadata, setRemoveMetadata] = useState(true);
@@ -46,7 +46,7 @@ export function CompressDialog({ isOpen, onClose }: CompressDialogProps) {
   const handleDownload = () => {
     if (!result) return;
     const blob = new Blob([result.compressedBytes.buffer as ArrayBuffer], { type: 'application/pdf' });
-    const compressedName = fileName.replace(/\.pdf$/i, '_compressed.pdf');
+    const compressedName = `${fileName.replace(/\.pdf$/i, '')}_compressed.pdf`;
     saveAs(blob, compressedName);
     onClose();
   };

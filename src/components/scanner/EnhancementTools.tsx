@@ -47,6 +47,39 @@ const FILTERS = [
   { value: 'blackwhite' as const, label: 'High Contrast', description: 'B&W threshold' },
 ];
 
+// Defined at module level: a component defined inside a render is a new type on every render,
+// so React would remount the slider on each change and end a drag.
+function SliderControl({
+  label,
+  value,
+  onChange,
+  min = -100,
+  max = 100,
+}: {
+  label: string;
+  value: number;
+  onChange: (value: number) => void;
+  min?: number;
+  max?: number;
+}) {
+  return (
+    <div className="space-y-1">
+      <div className="flex justify-between text-sm">
+        <label className="text-gray-600 dark:text-gray-400">{label}</label>
+        <span className="text-gray-500 font-mono text-xs">{value > 0 ? `+${value}` : value}</span>
+      </div>
+      <input
+        type="range"
+        min={min}
+        max={max}
+        value={value}
+        onChange={(e) => onChange(parseInt(e.target.value, 10))}
+        className="w-full h-2 bg-gray-200 dark:bg-gray-700 rounded-lg appearance-none cursor-pointer"
+      />
+    </div>
+  );
+}
+
 /**
  * The component holds adjustment and filter controls for scan enhancement, on an Adjust tab and a Filters tab.
  * Reset restores the default settings and calls `onReset`. Apply appears only when the caller gives `onApply`.
@@ -71,35 +104,6 @@ export function EnhancementTools({
     onChange(DEFAULT_SETTINGS);
     onReset?.();
   }, [onChange, onReset]);
-
-  const SliderControl = ({
-    label,
-    value,
-    onChange,
-    min = -100,
-    max = 100,
-  }: {
-    label: string;
-    value: number;
-    onChange: (value: number) => void;
-    min?: number;
-    max?: number;
-  }) => (
-    <div className="space-y-1">
-      <div className="flex justify-between text-sm">
-        <label className="text-gray-600 dark:text-gray-400">{label}</label>
-        <span className="text-gray-500 font-mono text-xs">{value > 0 ? `+${value}` : value}</span>
-      </div>
-      <input
-        type="range"
-        min={min}
-        max={max}
-        value={value}
-        onChange={(e) => onChange(parseInt(e.target.value, 10))}
-        className="w-full h-2 bg-gray-200 dark:bg-gray-700 rounded-lg appearance-none cursor-pointer"
-      />
-    </div>
-  );
 
   return (
     <div className={cn('space-y-4', className)}>
