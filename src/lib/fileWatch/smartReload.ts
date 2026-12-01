@@ -133,12 +133,8 @@ export function adjustPageNumber(
   // (assuming new pages are added at the end for simplicity)
   // In a real implementation, you'd need to track insertion positions
 
-  // Ensure page is within valid range
-  const maxPage = diff.summary.affectedPages.length > 0
-    ? Math.max(...diff.summary.affectedPages)
-    : adjustedPage;
-
-  return Math.max(1, Math.min(adjustedPage, maxPage || 1));
+  // The diff carries no new page count, so only the lower bound is enforced here.
+  return Math.max(1, adjustedPage);
 }
 
 /**

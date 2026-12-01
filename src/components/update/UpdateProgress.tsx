@@ -62,7 +62,7 @@ export function UpdateProgress({ className = '' }: UpdateProgressProps): React.R
           <DialogTitle className="flex items-center gap-2">
             {isDownloading && <Loader2 className="h-5 w-5 animate-spin" />}
             {isDownloaded && <Download className="h-5 w-5 text-green-500" />}
-            {isDownloading ? 'Downloading Update...' : 'Update Ready'}
+            {isDownloading ? 'Downloading Update...' : hasError ? 'Update Failed' : 'Update Ready'}
           </DialogTitle>
         </DialogHeader>
 
@@ -71,6 +71,8 @@ export function UpdateProgress({ className = '' }: UpdateProgressProps): React.R
           <p className="mb-4 text-sm text-gray-600 dark:text-gray-300">
             {isDownloading ? (
               <>Downloading PaperFlow <strong>{state.availableVersion}</strong>...</>
+            ) : hasError ? (
+              <>PaperFlow <strong>{state.availableVersion}</strong> could not be downloaded.</>
             ) : (
               <>PaperFlow <strong>{state.availableVersion}</strong> is ready to install.</>
             )}
