@@ -9,6 +9,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- **A smart reload no longer moves the reader back to the highest changed page.** `adjustPageNumber` capped
+  the current page at the highest affected page, so a reader on page 8 of a file whose page 2 changed was
+  sent to page 2. The cap is removed; the page still moves down for each removed page before it.
+
 - **The release notes dialog no longer spins forever outside the desktop app.** With no notes in the store
   and no `window.electron`, the loading spinner never cleared. The dialog now says that no release notes are available.
 
