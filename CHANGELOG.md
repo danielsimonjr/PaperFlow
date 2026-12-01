@@ -9,6 +9,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- **The batch summary no longer shows an output size and a compression figure it cannot measure.** A file
+  record holds no output size, so "Total Output Size" summed the input sizes and "Compression" always read 0%.
+  Both figures are removed until the batch store records output sizes.
+
 - **The batch wizard no longer offers operations that cannot run.** Export PDF, Export Images,
   Header/Footer, Bates Numbering and Flatten have no batch processor and no settings, and the PDF worker
   rejects them as unknown operations. The operation step now disables them with a "Not available yet" note,
