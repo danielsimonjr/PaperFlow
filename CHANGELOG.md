@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Security
+
+- **Root `tar` and `ws` overrides.** `overrides` pins `tar` to `^8.0.0` (`electron-builder` reaches `tar` 7 through `app-builder-lib`, which is the latest release) and `ws` to `^8.23.0` (through `jsdom`). `bun audit` goes from 20 high to 0 high; six moderate advisories remain.
+
+### Security
+
+- **`tar` is pinned to `^8.0.0` in the three `tools/*` packages.** The parent `@yao-pkg/pkg` still asks for `tar` 7, which carries high advisories (nine open Dependabot alerts across the three lockfiles). `npm audit` reports no vulnerabilities in each package. The tools still compile with `tsc`.
+
 ### Fixed
 
 - **The file inventory matches the source again.** `FILE_INVENTORY.md` and `file-inventory.json` are
