@@ -32,6 +32,7 @@
     "node": ">=18.0.0"
   },
   "overrides": {
-    "picomatch": "^4.0.4"
+    "picomatch": "^4.0.4",
+    "tar": "^8.0.0"
   }
 }
