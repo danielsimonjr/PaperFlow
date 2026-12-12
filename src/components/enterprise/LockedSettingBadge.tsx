@@ -105,7 +105,7 @@ interface LockedSettingWrapperProps {
 /**
  * Wraps a setting control with its label, description and policy lock state.
  * A locked setting gets an overlay that blocks pointer clicks and a message that names the policy source.
- * The wrapper does not disable the control, so keyboard input still reaches it.
+ * The control of a locked setting is inert, so keyboard focus and input cannot reach it either.
  */
 export function LockedSettingWrapper({
   category,
@@ -151,7 +151,7 @@ export function LockedSettingWrapper({
             title={`This setting is managed by ${source}`}
           />
         )}
-        {children}
+        <div inert={isLocked || undefined}>{children}</div>
       </div>
 
       {/* Locked message */}

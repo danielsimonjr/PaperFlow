@@ -8,7 +8,7 @@ This report lists each source file that the map census finds, with a disposition
 
 **Language**: typescript
 
-**Total files**: 797
+**Total files**: 798
 
 ## Disposition counts
 
@@ -18,12 +18,12 @@ This report lists each source file that the map census finds, with a disposition
 | `build-entry` | 3 | A `src`-area file that is an entry root. |
 | `test-only` | 2 | A `src`-area file that only a test reaches. |
 | `orphan` | 517 | A `src`-area file that nothing reaches. Delete it, or wire it to a root. |
-| `test` | 219 | A file in a `test/` or `tests/` folder, or a `*.test.ts` or `*.spec.ts` file. |
+| `test` | 220 | A file in a `test/` or `tests/` folder, or a `*.test.ts` or `*.spec.ts` file. |
 | `tool` | 8 | A file in a `tools/` or `scripts/` folder outside `src/`. |
 | `config` | 8 | A `*.config.*` file of TypeScript or JavaScript. |
 | `example` | 0 | A file in `examples/` or `docs/`. |
 | `bench` | 0 | A file in `bench/` or `benchmarks/`, or a `*.bench.*` file. |
-| **Total** | **797** | |
+| **Total** | **798** | |
 
 ## Per-area counts
 
@@ -31,14 +31,14 @@ This report lists each source file that the map census finds, with a disposition
 | --- | --: |
 | `config` | 8 |
 | `src` | 562 |
-| `tests` | 219 |
+| `tests` | 220 |
 | `tools` | 8 |
 
 ## Per-package counts
 
 | Package | Files |
 | --- | --: |
-| `(root)` | 311 |
+| `(root)` | 312 |
 | `paperflow` | 486 |
 
 ## All files
@@ -235,7 +235,7 @@ This report lists each source file that the map census finds, with a disposition
 | `src/components/lazy/index.ts` | paperflow | src | orphan | 46 |
 | `src/components/ocr/BatchOCRProgress.tsx` | paperflow | src | orphan | 250 |
 | `src/components/ocr/LanguageSelector.tsx` | paperflow | src | orphan | 125 |
-| `src/components/ocr/OCRDialog.tsx` | paperflow | src | orphan | 186 |
+| `src/components/ocr/OCRDialog.tsx` | paperflow | src | orphan | 190 |
 | `src/components/ocr/OCRExportDialog.tsx` | paperflow | src | orphan | 245 |
 | `src/components/ocr/OCRProgress.tsx` | paperflow | src | orphan | 100 |
 | `src/components/ocr/OCRResultsPanel.tsx` | paperflow | src | orphan | 237 |
@@ -699,13 +699,14 @@ This report lists each source file that the map census finds, with a disposition
 | `tests/unit/components/batch/BatchWizardUnavailable.test.tsx` | (root) | tests | test | 57 |
 | `tests/unit/components/editor/TextBoxTransform.test.tsx` | (root) | tests | test | 435 |
 | `tests/unit/components/editor/TextEditor.test.tsx` | (root) | tests | test | 517 |
+| `tests/unit/components/enterprise/LockedSettingWrapper.test.tsx` | (root) | tests | test | 34 |
 | `tests/unit/components/export/CompressDialog.test.tsx` | (root) | tests | test | 64 |
 | `tests/unit/components/forms/FormActions.test.tsx` | (root) | tests | test | 157 |
 | `tests/unit/components/forms/FormField.test.tsx` | (root) | tests | test | 389 |
 | `tests/unit/components/forms/designer/DesignerToolbar.test.tsx` | (root) | tests | test | 34 |
 | `tests/unit/components/forms/designer/FieldPalette.test.tsx` | (root) | tests | test | 106 |
 | `tests/unit/components/layerStacking.test.tsx` | (root) | tests | test | 146 |
-| `tests/unit/components/ocr/OCRDialog.test.tsx` | (root) | tests | test | 108 |
+| `tests/unit/components/ocr/OCRDialog.test.tsx` | (root) | tests | test | 123 |
 | `tests/unit/components/ocr/OCRResultsPanel.test.tsx` | (root) | tests | test | 88 |
 | `tests/unit/components/ocr/PageRangeSelector.test.tsx` | (root) | tests | test | 39 |
 | `tests/unit/components/offline/VersionCompare.test.tsx` | (root) | tests | test | 40 |

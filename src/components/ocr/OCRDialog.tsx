@@ -70,7 +70,8 @@ export function OCRDialog() {
       // Initialize with selected language
       await engine.initialize(language);
 
-      // Process each page
+      // Process each page. A failed page does not stop the run; its number is reported at the end.
+      const failedPages: number[] = [];
       for (let i = 0; i < selectedPages.length; i++) {
         const pageIndex = selectedPages[i]!;
         setCurrentPage(i);
@@ -100,13 +101,16 @@ export function OCRDialog() {
           addResult(pageIndex, result);
         } catch (pageError) {
           console.error(`Error processing page ${pageIndex + 1}:`, pageError);
-          // Continue with other pages
+          failedPages.push(pageIndex + 1);
         }
       }
 
       // A cancel clears the processing flag, and the progress must stay idle.
       if (useOCRStore.getState().isProcessing) {
         stopProcessing();
+        if (failedPages.length > 0) {
+          setError(`OCR failed on page ${failedPages.join(', ')}; the other pages have results.`);
+        }
       }
     } catch (error) {
       setError(error instanceof Error ? error.message : 'OCR failed');

@@ -9,7 +9,7 @@
 | Metric | Count |
 |--------|-------|
 | Total Source Files | 561 |
-| Total Test Files | 213 |
+| Total Test Files | 214 |
 | Source Files with Tests | 15 |
 | Source Files without Tests | 546 |
 | Coverage (raw, direct-import) | **2.7%** |
@@ -727,6 +727,7 @@ The following 546 source files are not directly imported by any test file:
 | `batch/BatchWizardUnavailable.test.tsx` | 0 files |
 | `editor/TextBoxTransform.test.tsx` | 0 files |
 | `editor/TextEditor.test.tsx` | 0 files |
+| `enterprise/LockedSettingWrapper.test.tsx` | 0 files |
 | `export/CompressDialog.test.tsx` | 0 files |
 | `forms/FormActions.test.tsx` | 0 files |
 | `forms/FormField.test.tsx` | 0 files |

@@ -9360,9 +9360,9 @@ graph TD
 
 | Category | Count |
 |----------|-------|
-| Total Source Files | 797 |
+| Total Source Files | 798 |
 | Subsystems | 23 |
-| Total Lines of Code | 179970 |
+| Total Lines of Code | 180023 |
 | Total Exports | 3438 |
 | Total Re-exports | 805 |
 | Total Classes | 69 |

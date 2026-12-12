@@ -3,7 +3,7 @@
     "name": "paperflow",
     "schemaVersion": "2.0.0",
     "language": "typescript",
-    "totalFiles": 797,
+    "totalFiles": 798,
     "totalModules": 4,
     "totalExports": 3438
   },
@@ -14797,6 +14797,16 @@
         "internalDependencies": [],
         "exports": []
       },
+      "tests/unit/components/enterprise/LockedSettingWrapper.test.tsx": {
+        "externalDependencies": [
+          "@components/enterprise/LockedSettingBadge",
+          "@testing-library/react",
+          "vitest"
+        ],
+        "nodeDependencies": [],
+        "internalDependencies": [],
+        "exports": []
+      },
       "tests/unit/components/export/CompressDialog.test.tsx": {
         "externalDependencies": [
           "@components/export/CompressDialog",
@@ -16078,10 +16088,10 @@
     }
   },
   "statistics": {
-    "totalTypeScriptFiles": 797,
-    "totalSourceFiles": 797,
+    "totalTypeScriptFiles": 798,
+    "totalSourceFiles": 798,
     "totalModules": 4,
-    "totalLinesOfCode": 179970,
+    "totalLinesOfCode": 180023,
     "totalExports": 3438,
     "entryRoots": 4,
     "reachableFiles": 43,

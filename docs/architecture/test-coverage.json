@@ -1,7 +1,7 @@
 {
   "metadata": {
     "totalSourceFiles": 561,
-    "totalTestFiles": 213,
+    "totalTestFiles": 214,
     "testedCount": 15,
     "untestedCount": 546,
     "coveragePercent": "2.7",
@@ -1287,6 +1287,7 @@
     "tests/unit/components/batch/BatchWizardUnavailable.test.tsx": [],
     "tests/unit/components/editor/TextBoxTransform.test.tsx": [],
     "tests/unit/components/editor/TextEditor.test.tsx": [],
+    "tests/unit/components/enterprise/LockedSettingWrapper.test.tsx": [],
     "tests/unit/components/export/CompressDialog.test.tsx": [],
     "tests/unit/components/forms/FormActions.test.tsx": [],
     "tests/unit/components/forms/FormField.test.tsx": [],
