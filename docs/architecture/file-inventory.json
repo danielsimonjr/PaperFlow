@@ -1,11 +1,11 @@
 {
-  "totalFiles": 797,
+  "totalFiles": 798,
   "byDisposition": {
     "reachable": 40,
     "build-entry": 3,
     "test-only": 2,
     "orphan": 517,
-    "test": 219,
+    "test": 220,
     "tool": 8,
     "config": 8,
     "bench": 0,
@@ -15,10 +15,10 @@
     "src": 562,
     "config": 8,
     "tools": 8,
-    "tests": 219
+    "tests": 220
   },
   "byPackage": {
-    "(root)": 311,
+    "(root)": 312,
     "paperflow": 486
   },
   "files": [
@@ -1357,7 +1357,7 @@
       "package": "paperflow",
       "area": "src",
       "disposition": "orphan",
-      "loc": 186
+      "loc": 190
     },
     {
       "file": "src/components/ocr/OCRExportDialog.tsx",
@@ -4601,6 +4601,13 @@
       "loc": 517
     },
     {
+      "file": "tests/unit/components/enterprise/LockedSettingWrapper.test.tsx",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 34
+    },
+    {
       "file": "tests/unit/components/export/CompressDialog.test.tsx",
       "package": "(root)",
       "area": "tests",
@@ -4647,7 +4654,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 108
+      "loc": 123
     },
     {
       "file": "tests/unit/components/ocr/OCRResultsPanel.test.tsx",

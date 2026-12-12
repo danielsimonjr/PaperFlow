@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- OCR: a page that fails no longer disappears silently. The dialog finishes the other pages and reports the failed page numbers through the OCR error (shown by OCRProgress).
+- Enterprise policy: the control inside `LockedSettingWrapper` is `inert` while its setting is locked, so keyboard focus and input cannot change a policy-managed setting (the overlay blocked pointer clicks only).
+
+
 ### Security
 
 - `WebAuthnBridge.setupProtocolHandler` no longer grants every permission. Its handler replaces the session handler of `applySecurityDefaults`, so it now grants `usb` and `hid` plus the shared `ALLOWED_PERMISSIONS` list (exported from `electron/main/security.ts`) and denies the rest. New test `tests/electron/webauthnPermissions.test.ts`.

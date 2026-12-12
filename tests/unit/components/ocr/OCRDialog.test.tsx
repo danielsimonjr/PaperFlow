@@ -96,6 +96,21 @@ describe('OCRDialog run', () => {
     expect(useOCRStore.getState().isProcessing).toBe(false);
   });
 
+  it('reports the pages that failed, and keeps the results of the others', async () => {
+    engine.recognize
+      .mockResolvedValueOnce(recognized)
+      .mockRejectedValueOnce(new Error('worker crashed'))
+      .mockResolvedValueOnce(recognized);
+    render(<OCRDialog />);
+    fireEvent.click(screen.getByLabelText('All pages (3)'));
+    fireEvent.click(screen.getByRole('button', { name: /Start OCR \(3 pages\)/ }));
+    await waitFor(() => expect(engine.terminate).toHaveBeenCalled());
+
+    expect(useOCRStore.getState().error).toMatch(/page 2/);
+    expect(useOCRStore.getState().results.has(0)).toBe(true);
+    expect(useOCRStore.getState().results.has(2)).toBe(true);
+  });
+
   it('marks the run complete when every page finishes', async () => {
     render(<OCRDialog />);
     fireEvent.click(screen.getByLabelText('All pages (3)'));
