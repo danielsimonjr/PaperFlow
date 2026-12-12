@@ -9,6 +9,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Security
 
+- `WebAuthnBridge.setupProtocolHandler` no longer grants every permission. Its handler replaces the session handler of `applySecurityDefaults`, so it now grants `usb` and `hid` plus the shared `ALLOWED_PERMISSIONS` list (exported from `electron/main/security.ts`) and denies the rest. New test `tests/electron/webauthnPermissions.test.ts`.
+
+
+### Security
+
 - **`cross-spawn` moves to 7.1.1 or later.** `bun audit fix` moves the lockfile entry (through `electron-builder` and `vite-plugin-pwa`, build time). This clears GHSA-w3gc-6 (command injection on Windows), the one high advisory that failed the Security Audit check. `bun audit --audit-level=high` exits 0; four moderate advisories remain (`glob`, `minimatch`, majors only).
 
 - **`terser` and `vitest` move to patched versions.** The lockfile moves `terser` from 5.48.0 to 5.51.3 (through `vite` and `workbox-build`, build time). `vitest` and `@vitest/coverage-v8` move to `^4.1.12` (dev), which brings `@vitest/mocker` 4.1.12. This clears GHSA-6jpm-p5cq-9q44, GHSA-qxg6-89mg-rqv8 and GHSA-xp26-3454-mjgp. `bun audit` goes from 6 moderate to 3 moderate. The rest need a major version of a transitive dependency: `glob` 13.0.7 or later (GHSA-3g3m-2fjr-6pw4) and `minimatch` 11.0.8 or later (GHSA-g3hv-75wg-m249, GHSA-c859-jr93-m5j4). `workbox-build`, `app-builder-lib` and `@electron/universal` ask for `glob` 11 and `minimatch` 9 or 10, and all are build-time tools.

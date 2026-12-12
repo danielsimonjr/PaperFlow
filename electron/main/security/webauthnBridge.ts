@@ -6,6 +6,7 @@
 
 import { BrowserWindow, ipcMain, session } from 'electron';
 import { IPC_CHANNELS } from '../../ipc/channels';
+import { ALLOWED_PERMISSIONS } from '../security';
 
 /**
  * WebAuthn bridge configuration
@@ -138,14 +139,11 @@ export class WebAuthnBridge {
 
     mainWindow.webContents.session.setPermissionRequestHandler(
       (_webContents, permission, callback) => {
-        // Allow WebAuthn-related permissions
-        if (permission === 'usb' || permission === 'hid') {
-          callback(true);
-          return;
-        }
-
-        // Default handling
-        callback(true);
+        // This handler replaces the session handler of applySecurityDefaults. It grants
+        // the security-key permissions and the default allowlist, and denies the rest.
+        callback(
+          permission === 'usb' || permission === 'hid' || ALLOWED_PERMISSIONS.includes(permission)
+        );
       }
     );
   }
