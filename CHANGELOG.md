@@ -17,8 +17,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Security
 
-- **`cross-spawn` moves to 7.1.1 or later.** `bun audit fix` moves the lockfile entry (through `electron-builder` and `vite-plugin-pwa`, build time). This clears GHSA-w3gc-6 (command injection on Windows), the one high advisory that failed the Security Audit check. `bun audit --audit-level=high` exits 0; four moderate advisories remain (`glob`, `minimatch`, majors only).
-
 - **`tar` is pinned to `^8.0.0` in the three `tools/*` packages.** The parent `@yao-pkg/pkg` still asks for `tar` 7, which carries high advisories (nine open Dependabot alerts across the three lockfiles). `npm audit` reports no vulnerabilities in each package. The tools still compile with `tsc`.
 
 ### Fixed
@@ -170,8 +168,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   the work area, then checks maximize and unmaximize in turn.
 
 ### Security
-
-- **`cross-spawn` moves to 7.1.1 or later.** `bun audit fix` moves the lockfile entry (through `electron-builder` and `vite-plugin-pwa`, build time). This clears GHSA-w3gc-6 (command injection on Windows), the one high advisory that failed the Security Audit check. `bun audit --audit-level=high` exits 0; four moderate advisories remain (`glob`, `minimatch`, majors only).
 
 - **Three high advisories cleared by bumping `electron`, `vite`, and transitive `undici`.**
   CI runs `bun audit --audit-level=high`; the lockfile needed `electron` ^41.10.7 → ^42.11.18
@@ -474,8 +470,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Security
 
-- **`cross-spawn` moves to 7.1.1 or later.** `bun audit fix` moves the lockfile entry (through `electron-builder` and `vite-plugin-pwa`, build time). This clears GHSA-w3gc-6 (command injection on Windows), the one high advisory that failed the Security Audit check. `bun audit --audit-level=high` exits 0; four moderate advisories remain (`glob`, `minimatch`, majors only).
-
 - **Four advisories published after the last green run were cleared from the lockfile.**
   `bun audit --audit-level=high` reported 4 vulnerabilities (1 critical, 3 high) against a lockfile
   that had not changed, so the `Security Audit` job went red with no code change. `bun audit fix`
@@ -643,8 +637,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Security
 
-- **`cross-spawn` moves to 7.1.1 or later.** `bun audit fix` moves the lockfile entry (through `electron-builder` and `vite-plugin-pwa`, build time). This clears GHSA-w3gc-6 (command injection on Windows), the one high advisory that failed the Security Audit check. `bun audit --audit-level=high` exits 0; four moderate advisories remain (`glob`, `minimatch`, majors only).
-
 - **Cleared 7 advisories (6 high, 1 moderate) that had CI red since 2026-08-22.**
   All were transitive and all resolved WITHIN existing ranges -- `fast-uri`
   3.1.5 -> 3.1.6 (host confusion via percent-encoded scheme normalization,
@@ -672,8 +664,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   Compiler API its parser needs; that is expected in 7.1.
 
 ### Security
-
-- **`cross-spawn` moves to 7.1.1 or later.** `bun audit fix` moves the lockfile entry (through `electron-builder` and `vite-plugin-pwa`, build time). This clears GHSA-w3gc-6 (command injection on Windows), the one high advisory that failed the Security Audit check. `bun audit --audit-level=high` exits 0; four moderate advisories remain (`glob`, `minimatch`, majors only).
 
 - Cleared all three high-severity advisories; `npm audit` now reports 0. Dependabot PR #66
   bumped only `electron`, which is why its Security Audit gate still failed — the repo had
@@ -947,8 +937,6 @@ found while verifying and deliberately not fixed here (unrelated to routing):
 - **Note + popup-triggered annotations no longer require two Ctrl+Z to undo** (`NoteTool.tsx`, `SelectionPopup.tsx`). The same double-push pattern as the highlight bug fixed in 152ffa3 was still present in the note-placement tool and the text-selection popup: `annotationStore.addAnnotation` already pushes a history entry, but the wrappers pushed a second one on top, so each new sticky note or popup-triggered highlight/underline/strikethrough produced two history entries. Removed the redundant `pushHistory` calls so the store remains the sole source of truth for annotation undo. Regression coverage: `tests/unit/components/annotations/{NoteTool,SelectionPopup}.test.tsx` (6 tests, all asserting `historyStore.past.length === 1` per action).
 
 ### Security
-
-- **`cross-spawn` moves to 7.1.1 or later.** `bun audit fix` moves the lockfile entry (through `electron-builder` and `vite-plugin-pwa`, build time). This clears GHSA-w3gc-6 (command injection on Windows), the one high advisory that failed the Security Audit check. `bun audit --audit-level=high` exits 0; four moderate advisories remain (`glob`, `minimatch`, majors only).
 
 - Pinned `shell-quote` to `^1.8.4` via npm `overrides` to resolve a critical advisory (GHSA — `quote()` fails to escape newlines, enabling argument/command injection). It was pulled transitively at 1.8.3 by `concurrently@9.2.1` (a dev-only orchestration tool with no direct upgrade path), so no Dependabot PR was generated. The override forces the patched 1.8.4 across the tree; `concurrently` is unaffected (verified `npx concurrently --version`). Dev-scope only — not shipped in the app bundle.
 
