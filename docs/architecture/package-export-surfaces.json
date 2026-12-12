@@ -5,7 +5,10 @@
     "constants": [],
     "contexts": [],
     "core": [],
-    "electron": [],
+    "electron": [
+      "createMainWindow",
+      "windowManager"
+    ],
     "hooks": [],
     "lib": [],
     "modules": [],

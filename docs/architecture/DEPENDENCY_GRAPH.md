@@ -1369,6 +1369,7 @@ The codebase is organized into the following modules:
 | File | Imports | Type |
 |------|---------|------|
 | `../../ipc/channels` | `IPC_CHANNELS` | Import |
+| `../security` | `ALLOWED_PERMISSIONS` | Import |
 
 **Exports:**
 - Classes: `WebAuthnBridge`
@@ -1386,7 +1387,7 @@ The codebase is organized into the following modules:
 
 **Exports:**
 - Functions: `setupContentSecurityPolicy`, `applySecurityDefaults`, `validateWebContentsConfig`, `preventNewWindows`, `preventUntrustedNavigation`
-- Constants: `PRODUCTION_CSP`, `DEVELOPMENT_CSP`
+- Constants: `PRODUCTION_CSP`, `DEVELOPMENT_CSP`, `ALLOWED_PERMISSIONS`
 
 ---
 
@@ -3701,7 +3702,6 @@ The codebase is organized into the following modules:
 |---------|--------|
 | `react` | `useState, useMemo` |
 | `@stores/documentStore` | `useDocumentStore` |
-| `@stores/printStore` | `usePrintStore` |
 | `@lib/print/bookletLayout` | `BookletLayout, BindingType` |
 | `@components/ui/Button` | `Button` |
 | `@utils/cn` | `cn` |
@@ -5110,7 +5110,7 @@ The codebase is organized into the following modules:
 **External Dependencies:**
 | Package | Import |
 |---------|--------|
-| `react` | `useEffect, useRef, useCallback` |
+| `react` | `useEffect, useRef, useCallback, useState` |
 | `@lib/storage/indexeddb` | `storage` |
 | `@stores/documentStore` | `useDocumentStore` |
 | `@stores/settingsStore` | `useSettingsStore` |
@@ -5174,7 +5174,7 @@ The codebase is organized into the following modules:
 **External Dependencies:**
 | Package | Import |
 |---------|--------|
-| `react` | `useState, useCallback, useRef` |
+| `react` | `useState, useCallback` |
 | `react-router` | `useNavigate` |
 | `@stores/documentStore` | `useDocumentStore` |
 | `@lib/storage/fileHandler` | `openPdfFile, savePdfFile, savePdfFileAs, downloadPdf, fetchPdfFromUrl, isFileSystemAccessSupported` |
@@ -5708,7 +5708,7 @@ The codebase is organized into the following modules:
 **Exports:**
 - Interfaces: `CompressionResult`
 - Types: `CompressProgressCallback`
-- Functions: `compressSinglePdf`, `processBatchCompress`, `estimateCompression`, `isCompressionWorthwhile`, `getCompressionSummary`
+- Functions: `compressSinglePdf`, `processBatchCompress`, `isCompressionWorthwhile`, `getCompressionSummary`
 
 ---
 
@@ -5769,7 +5769,7 @@ The codebase is organized into the following modules:
 **Internal Dependencies:**
 | File | Imports | Type |
 |------|---------|------|
-| `./batchCompress` | `compressSinglePdf, processBatchCompress, estimateCompression, isCompressionWorthwhile, getCompressionSummary, CompressProgressCallback, CompressionResult` | Re-export |
+| `./batchCompress` | `compressSinglePdf, processBatchCompress, isCompressionWorthwhile, getCompressionSummary, CompressProgressCallback, CompressionResult` | Re-export |
 | `./batchMerge` | `mergePdfs, processBatchMerge, validateMergeOptions, getMergePreview, MergeProgressCallback, MergeResult` | Re-export |
 | `./batchSplit` | `splitSinglePdf, processBatchSplit, validateSplitOptions, estimateSplitResult, SplitProgressCallback, SplitResult` | Re-export |
 | `./batchWatermark` | `applyWatermarkToPdf, processBatchWatermark, validateWatermarkOptions, previewWatermark, WATERMARK_PRESETS, WatermarkProgressCallback, WatermarkResult` | Re-export |
@@ -5779,12 +5779,12 @@ The codebase is organized into the following modules:
 - Re-exports:
 
   ```text
-  compressSinglePdf, processBatchCompress, estimateCompression, isCompressionWorthwhile,
-  getCompressionSummary, CompressProgressCallback, CompressionResult, mergePdfs, processBatchMerge,
-  validateMergeOptions, getMergePreview, MergeProgressCallback, MergeResult, splitSinglePdf,
-  processBatchSplit, validateSplitOptions, estimateSplitResult, SplitProgressCallback, SplitResult,
-  applyWatermarkToPdf, processBatchWatermark, validateWatermarkOptions, previewWatermark,
-  WATERMARK_PRESETS, WatermarkProgressCallback, WatermarkResult, processOCRSinglePdf, processBatchOCR,
+  compressSinglePdf, processBatchCompress, isCompressionWorthwhile, getCompressionSummary,
+  CompressProgressCallback, CompressionResult, mergePdfs, processBatchMerge, validateMergeOptions,
+  getMergePreview, MergeProgressCallback, MergeResult, splitSinglePdf, processBatchSplit,
+  validateSplitOptions, estimateSplitResult, SplitProgressCallback, SplitResult, applyWatermarkToPdf,
+  processBatchWatermark, validateWatermarkOptions, previewWatermark, WATERMARK_PRESETS,
+  WatermarkProgressCallback, WatermarkResult, processOCRSinglePdf, processBatchOCR,
   validateOCROptions, getAvailableLanguages, estimateOCRTime, needsOCR, getPreprocessingForAccuracy,
   OCRProgressCallback, OCRFileResult
   ```
@@ -6327,7 +6327,7 @@ The codebase is organized into the following modules:
 
 ---
 
-### `src/lib/export/compressPdf.ts` - Settings for compressPdf. compressPdf reads only removeMetadata and ignores imageQuality and subsampleImages.
+### `src/lib/export/compressPdf.ts` - Settings for compressPdf. compressPdf re-saves the PDF structure and does not re-encode images, so the only setting is r
 
 **External Dependencies:**
 | Package | Import |
@@ -7351,7 +7351,7 @@ The codebase is organized into the following modules:
 
 ---
 
-### `src/lib/pdf/saver.ts` - Options for savePdf. savePdf does not read any of these fields.
+### `src/lib/pdf/saver.ts` - Saves the PDF document with any modifications.
 
 **External Dependencies:**
 | Package | Import |
@@ -7359,7 +7359,6 @@ The codebase is organized into the following modules:
 | `pdf-lib` | `PDFDocument` |
 
 **Exports:**
-- Interfaces: `SaveOptions`
 - Functions: `savePdf`, `copyPdf`, `getPdfInfo`
 
 ---
@@ -8879,7 +8878,7 @@ The codebase is organized into the following modules:
 
 ---
 
-### `src/types/pdf.ts` - Document metadata of a PDF: page count, title, author, and similar fields. PDFRenderer.loadDocument never sets creationD
+### `src/types/pdf.ts` - Document metadata of a PDF: page count, title, author, and similar fields.
 
 **Exports:**
 - Interfaces: `PDFDocumentInfo`, `PDFPageInfo`, `PDFTextItem`, `PDFOutlineItem`, `ViewportOptions`
@@ -9361,14 +9360,14 @@ graph TD
 
 | Category | Count |
 |----------|-------|
-| Total Source Files | 780 |
+| Total Source Files | 797 |
 | Subsystems | 23 |
-| Total Lines of Code | 179426 |
-| Total Exports | 3440 |
-| Total Re-exports | 806 |
+| Total Lines of Code | 179970 |
+| Total Exports | 3438 |
+| Total Re-exports | 805 |
 | Total Classes | 69 |
-| Total Interfaces | 691 |
-| Total Functions | 1459 |
+| Total Interfaces | 690 |
+| Total Functions | 1458 |
 | Total Type Guards | 61 |
 | Total Enums | 3 |
 | Type-only Imports | 95 |

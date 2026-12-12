@@ -1,10 +1,10 @@
 metadata:
-  name: workspace
+  name: paperflow
   schemaVersion: 2.0.0
   language: typescript
-  totalFiles: 780
+  totalFiles: 797
   totalModules: 4
-  totalExports: 3440
+  totalExports: 3438
 modules:
   src:
     cli/config-schema-check.ts:
@@ -1099,6 +1099,10 @@ modules:
           imports:
             - IPC_CHANNELS
           typeOnly: false
+        - file: electron/main/security.ts
+          imports:
+            - ALLOWED_PERMISSIONS
+          typeOnly: false
       exports:
         - WebAuthnBridge
         - getWebAuthnBridge
@@ -1112,6 +1116,7 @@ modules:
         - PRODUCTION_CSP
         - DEVELOPMENT_CSP
         - setupContentSecurityPolicy
+        - ALLOWED_PERMISSIONS
         - applySecurityDefaults
         - validateWebContentsConfig
         - preventNewWindows
@@ -3408,7 +3413,6 @@ modules:
         - '@components/ui/Button'
         - '@lib/print/bookletLayout'
         - '@stores/documentStore'
-        - '@stores/printStore'
         - '@utils/cn'
         - react
       nodeDependencies: []
@@ -5504,7 +5508,6 @@ modules:
         - CompressionResult
         - compressSinglePdf
         - processBatchCompress
-        - estimateCompression
         - isCompressionWorthwhile
         - getCompressionSummary
     src/lib/batch/operations/batchMerge.ts:
@@ -5566,7 +5569,6 @@ modules:
           imports:
             - compressSinglePdf
             - processBatchCompress
-            - estimateCompression
             - isCompressionWorthwhile
             - getCompressionSummary
             - CompressProgressCallback
@@ -5615,7 +5617,6 @@ modules:
       exports:
         - compressSinglePdf
         - processBatchCompress
-        - estimateCompression
         - isCompressionWorthwhile
         - getCompressionSummary
         - CompressProgressCallback
@@ -8342,7 +8343,6 @@ modules:
       nodeDependencies: []
       internalDependencies: []
       exports:
-        - SaveOptions
         - savePdf
         - copyPdf
         - getPdfInfo
@@ -10749,6 +10749,20 @@ modules:
             - UpdateCheckFrequency
           typeOnly: true
       exports: []
+    tests/electron/webauthnPermissions.test.ts:
+      externalDependencies:
+        - vitest
+      nodeDependencies: []
+      internalDependencies:
+        - file: tests/electron/setup.ts
+          imports:
+            - resetMocks
+          typeOnly: false
+        - file: electron/main/security/webauthnBridge.ts
+          imports:
+            - '*'
+          typeOnly: false
+      exports: []
     tests/electron/windowManager.test.ts:
       externalDependencies:
         - vitest
@@ -11141,6 +11155,30 @@ modules:
       nodeDependencies: []
       internalDependencies: []
       exports: []
+    tests/unit/components/batch/BatchSummary.test.tsx:
+      externalDependencies:
+        - '@testing-library/react'
+        - vitest
+      nodeDependencies: []
+      internalDependencies: []
+      exports: []
+    tests/unit/components/batch/BatchWizard.test.tsx:
+      externalDependencies:
+        - '@components/batch/BatchWizard'
+        - '@testing-library/react'
+        - pdf-lib
+        - vitest
+      nodeDependencies: []
+      internalDependencies: []
+      exports: []
+    tests/unit/components/batch/BatchWizardUnavailable.test.tsx:
+      externalDependencies:
+        - '@components/batch/BatchWizard'
+        - '@testing-library/react'
+        - vitest
+      nodeDependencies: []
+      internalDependencies: []
+      exports: []
     tests/unit/components/editor/TextBoxTransform.test.tsx:
       externalDependencies:
         - '@components/editor/TextBoxTransform'
@@ -11154,6 +11192,15 @@ modules:
       externalDependencies:
         - '@components/editor/InlineTextEditor'
         - '@stores/textStore'
+        - '@testing-library/react'
+        - vitest
+      nodeDependencies: []
+      internalDependencies: []
+      exports: []
+    tests/unit/components/export/CompressDialog.test.tsx:
+      externalDependencies:
+        - '@components/export/CompressDialog'
+        - '@stores/documentStore'
         - '@testing-library/react'
         - vitest
       nodeDependencies: []
@@ -11175,6 +11222,13 @@ modules:
         - '@components/forms/FormFieldRenderer'
         - '@components/forms/TextField'
         - '@stores/formStore'
+        - '@testing-library/react'
+        - vitest
+      nodeDependencies: []
+      internalDependencies: []
+      exports: []
+    tests/unit/components/forms/designer/DesignerToolbar.test.tsx:
+      externalDependencies:
         - '@testing-library/react'
         - vitest
       nodeDependencies: []
@@ -11233,6 +11287,13 @@ modules:
       nodeDependencies: []
       internalDependencies: []
       exports: []
+    tests/unit/components/offline/VersionCompare.test.tsx:
+      externalDependencies:
+        - '@testing-library/react'
+        - vitest
+      nodeDependencies: []
+      internalDependencies: []
+      exports: []
     tests/unit/components/pages/InsertPageDialog.test.tsx:
       externalDependencies:
         - '@components/pages/InsertPageDialog'
@@ -11252,9 +11313,38 @@ modules:
       nodeDependencies: []
       internalDependencies: []
       exports: []
+    tests/unit/components/print/MarginEditor.test.tsx:
+      externalDependencies:
+        - '@testing-library/react'
+        - vitest
+      nodeDependencies: []
+      internalDependencies: []
+      exports: []
     tests/unit/components/print/PageRangeSelector.test.tsx:
       externalDependencies:
         - '@lib/print/pageRange'
+        - vitest
+      nodeDependencies: []
+      internalDependencies: []
+      exports: []
+    tests/unit/components/scanner/BatchScanWorkflow.test.tsx:
+      externalDependencies:
+        - '@testing-library/react'
+        - vitest
+      nodeDependencies: []
+      internalDependencies: []
+      exports: []
+    tests/unit/components/scanner/BatchScanWorkflowStart.test.tsx:
+      externalDependencies:
+        - '@testing-library/react'
+        - vitest
+      nodeDependencies: []
+      internalDependencies: []
+      exports: []
+    tests/unit/components/scanner/EnhancementTools.test.tsx:
+      externalDependencies:
+        - '@testing-library/react'
+        - react
         - vitest
       nodeDependencies: []
       internalDependencies: []
@@ -11316,6 +11406,27 @@ modules:
       nodeDependencies: []
       internalDependencies: []
       exports: []
+    tests/unit/components/update/ReleaseNotes.test.tsx:
+      externalDependencies:
+        - '@testing-library/react'
+        - vitest
+      nodeDependencies: []
+      internalDependencies: []
+      exports: []
+    tests/unit/components/update/UpdateProgress.test.tsx:
+      externalDependencies:
+        - '@testing-library/react'
+        - vitest
+      nodeDependencies: []
+      internalDependencies: []
+      exports: []
+    tests/unit/components/update/UpdateSettings.test.tsx:
+      externalDependencies:
+        - '@testing-library/react'
+        - vitest
+      nodeDependencies: []
+      internalDependencies: []
+      exports: []
     tests/unit/components/viewer/PDFViewer.test.tsx:
       externalDependencies:
         - '@lib/pdf/renderer'
@@ -11362,6 +11473,13 @@ modules:
       externalDependencies:
         - '@hooks/useAnnotationShortcuts'
         - '@stores/historyStore'
+        - '@testing-library/react'
+        - vitest
+      nodeDependencies: []
+      internalDependencies: []
+      exports: []
+    tests/unit/hooks/useAutoSave.test.ts:
+      externalDependencies:
         - '@testing-library/react'
         - vitest
       nodeDependencies: []
@@ -11503,7 +11621,20 @@ modules:
       nodeDependencies: []
       internalDependencies: []
       exports: []
+    tests/unit/lib/batch/legacyCompressTemplate.test.ts:
+      externalDependencies:
+        - pdf-lib
+        - vitest
+      nodeDependencies: []
+      internalDependencies: []
+      exports: []
     tests/unit/lib/batch/operations.test.ts:
+      externalDependencies:
+        - vitest
+      nodeDependencies: []
+      internalDependencies: []
+      exports: []
+    tests/unit/lib/batch/removedDefaultTemplate.test.ts:
       externalDependencies:
         - vitest
       nodeDependencies: []
@@ -12067,61 +12198,51 @@ modules:
       internalDependencies: []
       exports: []
 statistics:
-  totalTypeScriptFiles: 780
-  totalSourceFiles: 780
+  totalTypeScriptFiles: 797
+  totalSourceFiles: 797
   totalModules: 4
-  totalLinesOfCode: 179426
-  totalExports: 3440
-  entryRoots: 0
-  reachableFiles: 0
-  dormantFiles: 562
-  orphanedFiles: 544
-  testOnlyFiles: 18
+  totalLinesOfCode: 179970
+  totalExports: 3438
+  entryRoots: 4
+  reachableFiles: 43
+  dormantFiles: 519
+  orphanedFiles: 517
+  testOnlyFiles: 2
   runtimeCircularDeps: 0
   typeOnlyCircularDeps: 3
   totalTypeOnlyImports: 95
-  noImporterFileCount: 249
-  unusedExportsCount: 1308
+  noImporterFileCount: 245
+  unusedExportsCount: 1304
   circularDepsTruncated: false
   runtimeCyclicComponents: 0
   typeOnlyCyclicComponents: 1
   runtimeFilesInCycles: 0
   typeOnlyFilesInCycles: 4
   totalClasses: 69
-  totalInterfaces: 691
-  totalFunctions: 1459
+  totalInterfaces: 690
+  totalFunctions: 1458
   totalTypeGuards: 61
   totalEnums: 3
-  totalConstants: 226
-  totalReExports: 806
+  totalConstants: 227
+  totalReExports: 805
 reachability:
-  roots: []
-  reachableCount: 0
-  dormantCount: 562
+  roots:
+    - electron/main/index.ts
+    - electron/preload/index.ts
+    - tests/setup.ts
+    - src/main.tsx
+  reachableCount: 43
+  dormantCount: 519
   orphaned:
     - cli/config-schema-check.ts
     - cli/validate-config.ts
     - electron/attention.ts
-    - electron/clipboard.ts
     - electron/crashReporter.ts
-    - electron/dialogs.ts
-    - electron/dock.ts
-    - electron/fileAssociation.ts
-    - electron/ipc/clipboardHandlers.ts
-    - electron/ipc/dialogHandlers.ts
     - electron/ipc/fileWatchIPC.ts
-    - electron/ipc/handlers.ts
-    - electron/ipc/menuHandlers.ts
-    - electron/ipc/notificationHandlers.ts
-    - electron/ipc/printHandlers.ts
-    - electron/ipc/shellHandlers.ts
-    - electron/ipc/storageHandlers.ts
     - electron/jumpList.ts
     - electron/linuxLauncher.ts
     - electron/main/fileLock.ts
     - electron/main/folderWatcher.ts
-    - electron/main/index.ts
-    - electron/main/lifecycle.ts
     - electron/main/networkStatus.ts
     - electron/main/print/printDialog.ts
     - electron/main/print/printerCapabilities.ts
@@ -12132,33 +12253,21 @@ reachability:
     - electron/main/print/spoolerIntegration.ts
     - electron/main/print/types.ts
     - electron/main/scanner/scannerBridge.ts
-    - electron/main/security/webauthnBridge.ts
-    - electron/main/updater.ts
     - electron/main/updates/differential.ts
     - electron/main/watcherOptimizations.ts
     - electron/main/watcherService.ts
-    - electron/menu.ts
-    - electron/powerSave.ts
-    - electron/preload/index.ts
     - electron/preload/networkPreload.ts
     - electron/preload/webauthnPreload.ts
-    - electron/print.ts
-    - electron/protocol.ts
-    - electron/secureStorage.ts
-    - electron/shell.ts
-    - electron/startup.ts
     - electron/taskbarOverlay.ts
     - electron/taskbarProgress.ts
     - electron/thumbnailToolbar.ts
     - electron/touchbar/touchBarManager.ts
-    - electron/trayMenu.ts
     - electron/windowsCrashReporter.ts
     - electron/workers/pdfWorker.ts
     - electron/workers/workerManager.ts
     - electron/workers/workerPool.ts
     - public/pdf.worker.min.js
     - server/update/types.ts
-    - src/App.tsx
     - src/components/accessibility/AccessibilityPanel.tsx
     - src/components/accessibility/AccessibilityReport.tsx
     - src/components/accessibility/IssueList.tsx
@@ -12577,7 +12686,6 @@ reachability:
     - src/lib/thumbnails/cache.ts
     - src/lib/thumbnails/index.ts
     - src/lib/update/updateClient.ts
-    - src/main.tsx
     - src/modules/optional/OptionalModuleCommands.tsx
     - src/modules/optional/OptionalModuleHost.tsx
     - src/modules/optional/entries/batch.tsx
@@ -12644,28 +12752,7 @@ reachability:
     - src/workers/thumbnailWorker.ts
     - src/workers/thumbnailWorkerScript.ts
   testOnly:
-    - electron/autoSave.ts
-    - electron/backup.ts
-    - electron/contextMenu.ts
-    - electron/fileWatcher.ts
-    - electron/ipc/channels.ts
-    - electron/ipc/fileHandlers.ts
-    - electron/ipc/pathSandbox.ts
-    - electron/ipc/safeStorageHandlers.ts
-    - electron/ipc/types.ts
-    - electron/main/security.ts
-    - electron/main/windowManager.ts
-    - electron/main/windowState.ts
-    - electron/menuTemplate.ts
-    - electron/notifications.ts
-    - electron/recentFiles.ts
-    - electron/shortcuts.ts
-    - electron/tray.ts
+    - electron/main/security/webauthnBridge.ts
     - src/lib/electron/platform.ts
 warnings:
-  - >-
-    package.json entry 'dist-electron/main/index.js' did not resolve to a known source file -- ignored; if no other
-    declared entry resolves either, the entry-point root falls back to a conventional src/index.* file instead
-  - >-
-    could not determine any entry-point roots: no package.json main/module/bin/exports resolved to a known source file,
-    and no src/index.* fallback was found -- every 'src' file will show as orphan or test-only rather than build-entry
+  - package.json entry 'dist-electron/main/index.js' did not resolve to a known source file. The entry is ignored.
