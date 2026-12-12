@@ -6,13 +6,13 @@
 
 ## Summary
 
-- **Files with no in-repo importer**: 249
-- **Dormant files**: 562
-  - **Orphaned (reachable from nothing)**: 544
-  - **Test-only (only a test reaches them)**: 18
-- **Potentially unused exports**: 1308
-  - **Unreferenced anywhere**: 550
-  - **Referenced in their own module**: 758
+- **Files with no in-repo importer**: 245
+- **Dormant files**: 519
+  - **Orphaned (reachable from nothing)**: 517
+  - **Test-only (only a test reaches them)**: 2
+- **Potentially unused exports**: 1304
+  - **Unreferenced anywhere**: 549
+  - **Referenced in their own module**: 755
   - **Not classified**: 0
 
 ## Caveats
@@ -20,7 +20,7 @@
 - A literal relative `import(...)` is a graph edge. A runtime call is a namespace use (`*`), so the exports of that file count as used. A type-position `import(...).Name` counts only `Name`, and `typeof import(...)` counts none. A dynamic import built from a variable or a template, and other runtime loads (e.g. `new Worker(path)`), are still invisible -- a file or export reached ONLY through one of those is reported as no-importer/unreferenced even though it may be live.
 - `noImporterFiles` is NOT a deletion-candidate list. A file with zero in-repo importers is expected, not suspicious, for: a standalone script invoked directly (e.g. a smoketest run via `node script.mjs`, never `import`ed by anything), or a build/lint config file loaded by its own tool rather than by source code (e.g. `eslint.config.mjs`, read by eslint itself). Cross-check against package.json scripts / tool configs before treating any entry here as dead.
 - Only NAMED exports are analysed (`FileNode.exports` carries named exports only) -- `export default` usage is not checked here.
-- The `referencedInModule` vs `unreferencedAnywhere` split for exports is a TEXT-LEVEL heuristic (whole-identifier occurrence count within the defining file's own source, minus the declaration site itself), not an AST reference count -- it can over-count a name that also appears in a string literal or comment. When the source text can't be read at all (no `RepoGraph.root_path`, or the file is missing) the export lands in `unclassifiedExports` instead of being guessed into either bucket.
+- The split of exports into `referencedInModule` and `unreferencedAnywhere` is a TEXT-LEVEL heuristic. The analysis counts whole-identifier occurrences in the source of the defining file, minus the declaration site itself. The count is not an AST reference count. The analysis can over-count a name that also appears in a string literal or comment. When the source text cannot be read (no `RepoGraph.root_path`, or the file is missing), the export lands in `unclassifiedExports`. The analysis does not guess a bucket for it.
 - `unreferencedAnywhereNotes`'s dynamic-import check (`_dynamic_import_referrers`) only sees `import(...)` calls with a LITERAL string specifier. A dynamic import built from a variable or template literal (e.g. `import(`./cmds/${name}.js`)`, a command-dispatcher pattern) is invisible to it -- 'found none' in a note means no LITERAL match was found, NOT that nothing imports the file.
 
 ## Dormant files: orphaned
@@ -30,26 +30,12 @@ Source files that no root and no test reaches. Verify each one before you delete
 - `cli/config-schema-check.ts`
 - `cli/validate-config.ts`
 - `electron/attention.ts`
-- `electron/clipboard.ts`
 - `electron/crashReporter.ts`
-- `electron/dialogs.ts`
-- `electron/dock.ts`
-- `electron/fileAssociation.ts`
-- `electron/ipc/clipboardHandlers.ts`
-- `electron/ipc/dialogHandlers.ts`
 - `electron/ipc/fileWatchIPC.ts`
-- `electron/ipc/handlers.ts`
-- `electron/ipc/menuHandlers.ts`
-- `electron/ipc/notificationHandlers.ts`
-- `electron/ipc/printHandlers.ts`
-- `electron/ipc/shellHandlers.ts`
-- `electron/ipc/storageHandlers.ts`
 - `electron/jumpList.ts`
 - `electron/linuxLauncher.ts`
 - `electron/main/fileLock.ts`
 - `electron/main/folderWatcher.ts`
-- `electron/main/index.ts`
-- `electron/main/lifecycle.ts`
 - `electron/main/networkStatus.ts`
 - `electron/main/print/printDialog.ts`
 - `electron/main/print/printerCapabilities.ts`
@@ -60,33 +46,21 @@ Source files that no root and no test reaches. Verify each one before you delete
 - `electron/main/print/spoolerIntegration.ts`
 - `electron/main/print/types.ts`
 - `electron/main/scanner/scannerBridge.ts`
-- `electron/main/security/webauthnBridge.ts`
-- `electron/main/updater.ts`
 - `electron/main/updates/differential.ts`
 - `electron/main/watcherOptimizations.ts`
 - `electron/main/watcherService.ts`
-- `electron/menu.ts`
-- `electron/powerSave.ts`
-- `electron/preload/index.ts`
 - `electron/preload/networkPreload.ts`
 - `electron/preload/webauthnPreload.ts`
-- `electron/print.ts`
-- `electron/protocol.ts`
-- `electron/secureStorage.ts`
-- `electron/shell.ts`
-- `electron/startup.ts`
 - `electron/taskbarOverlay.ts`
 - `electron/taskbarProgress.ts`
 - `electron/thumbnailToolbar.ts`
 - `electron/touchbar/touchBarManager.ts`
-- `electron/trayMenu.ts`
 - `electron/windowsCrashReporter.ts`
 - `electron/workers/pdfWorker.ts`
 - `electron/workers/workerManager.ts`
 - `electron/workers/workerPool.ts`
 - `public/pdf.worker.min.js`
 - `server/update/types.ts`
-- `src/App.tsx`
 - `src/components/accessibility/AccessibilityPanel.tsx`
 - `src/components/accessibility/AccessibilityReport.tsx`
 - `src/components/accessibility/IssueList.tsx`
@@ -505,7 +479,6 @@ Source files that no root and no test reaches. Verify each one before you delete
 - `src/lib/thumbnails/cache.ts`
 - `src/lib/thumbnails/index.ts`
 - `src/lib/update/updateClient.ts`
-- `src/main.tsx`
 - `src/modules/optional/OptionalModuleCommands.tsx`
 - `src/modules/optional/OptionalModuleHost.tsx`
 - `src/modules/optional/entries/batch.tsx`
@@ -576,28 +549,12 @@ Source files that no root and no test reaches. Verify each one before you delete
 
 Source files that only a test reaches. They ship nothing, but a test uses them.
 
-- `electron/autoSave.ts`
-- `electron/backup.ts`
-- `electron/contextMenu.ts`
-- `electron/fileWatcher.ts`
-- `electron/ipc/channels.ts`
-- `electron/ipc/fileHandlers.ts`
-- `electron/ipc/pathSandbox.ts`
-- `electron/ipc/safeStorageHandlers.ts`
-- `electron/ipc/types.ts`
-- `electron/main/security.ts`
-- `electron/main/windowManager.ts`
-- `electron/main/windowState.ts`
-- `electron/menuTemplate.ts`
-- `electron/notifications.ts`
-- `electron/recentFiles.ts`
-- `electron/shortcuts.ts`
-- `electron/tray.ts`
+- `electron/main/security/webauthnBridge.ts`
 - `src/lib/electron/platform.ts`
 
 ## Files with no in-repo importer
 
-No file of this repository imports these files. This is not a deletion list.
+No file of this repository imports these files. Do not use the list as a deletion list.
 
 - `cli/config-schema-check.ts`
 - `cli/validate-config.ts`
@@ -606,7 +563,6 @@ No file of this repository imports these files. This is not a deletion list.
 - `electron/ipc/fileWatchIPC.ts`
 - `electron/jumpList.ts`
 - `electron/linuxLauncher.ts`
-- `electron/main/index.ts`
 - `electron/main/networkStatus.ts`
 - `electron/main/print/printDialog.ts`
 - `electron/main/print/printerCapabilities.ts`
@@ -615,9 +571,7 @@ No file of this repository imports these files. This is not a deletion list.
 - `electron/main/print/silentPrint.ts`
 - `electron/main/print/spoolerIntegration.ts`
 - `electron/main/scanner/scannerBridge.ts`
-- `electron/main/security/webauthnBridge.ts`
 - `electron/main/updates/differential.ts`
-- `electron/preload/index.ts`
 - `electron/preload/networkPreload.ts`
 - `electron/preload/webauthnPreload.ts`
 - `electron/taskbarOverlay.ts`
@@ -815,7 +769,6 @@ No file of this repository imports these files. This is not a deletion list.
 - `src/lib/storage/stampStorage.ts`
 - `src/lib/thumbnails/index.ts`
 - `src/lib/update/updateClient.ts`
-- `src/main.tsx`
 - `src/modules/optional/OptionalModuleCommands.tsx`
 - `src/modules/optional/OptionalModuleHost.tsx`
 - `src/pages/Editor.tsx`
@@ -872,7 +825,6 @@ No other file imports these names, and their own module does not use them.
 - `electron/main/networkStatus.ts`: `getNetworkStatus`, `initializeNetworkStatus`
 - `electron/main/print/types.ts`: `BookletOptions`, `ColorManagementOptions`, `ImpositionResult`, `NUpOptions`, `PosterOptions`, `PrintAccessibilityOptions`, `PrintPreset`, `VirtualPrinterOptions`
 - `electron/main/scanner/scannerBridge.ts`: `setupScannerBridge`
-- `electron/main/security/webauthnBridge.ts`: `initializeWebAuthnBridge`
 - `electron/main/updater.ts`: `forceCheckForUpdates`, `getUpdateSettings`, `getUpdateState`, `installAndRestart`
 - `electron/main/watcherOptimizations.ts`: `getMetricsHistory`, `initializeOptimizations`, `recordEventLatency`, `shutdownOptimizations`
 - `electron/menu.ts`: `getDocumentMenu`, `getEditMenu`, `getFileMenu`, `getHelpMenu`, `getViewMenu`, `getWindowMenu`, `resetMenuState`
@@ -1119,7 +1071,6 @@ No other file imports these names, and their own module does not use them.
 - `electron/main/print/types.ts` `PrintPreset`: Checked for a dynamic import() call with a LITERAL string specifier resolving to 'electron/main/print/types.ts' across the whole repo and found none. This scan can only see import() calls with a literal string specifier -- a dynamic import built from a variable or template literal (e.g. import(`./cmds/${name}.js`)) is invisible to it, so 'found none' means no LITERAL match was found, NOT that nothing imports this. 'PrintPreset' may still be consumed via such a call. Also verify against consumption this scan cannot see at all (docs examples, published API surface, a runtime-built path/`new Worker(...)`) before deleting.
 - `electron/main/print/types.ts` `VirtualPrinterOptions`: Checked for a dynamic import() call with a LITERAL string specifier resolving to 'electron/main/print/types.ts' across the whole repo and found none. This scan can only see import() calls with a literal string specifier -- a dynamic import built from a variable or template literal (e.g. import(`./cmds/${name}.js`)) is invisible to it, so 'found none' means no LITERAL match was found, NOT that nothing imports this. 'VirtualPrinterOptions' may still be consumed via such a call. Also verify against consumption this scan cannot see at all (docs examples, published API surface, a runtime-built path/`new Worker(...)`) before deleting.
 - `electron/main/scanner/scannerBridge.ts` `setupScannerBridge`: Checked for a dynamic import() call with a LITERAL string specifier resolving to 'electron/main/scanner/scannerBridge.ts' across the whole repo and found none. This scan can only see import() calls with a literal string specifier -- a dynamic import built from a variable or template literal (e.g. import(`./cmds/${name}.js`)) is invisible to it, so 'found none' means no LITERAL match was found, NOT that nothing imports this. 'setupScannerBridge' may still be consumed via such a call. Also verify against consumption this scan cannot see at all (docs examples, published API surface, a runtime-built path/`new Worker(...)`) before deleting.
-- `electron/main/security/webauthnBridge.ts` `initializeWebAuthnBridge`: Checked for a dynamic import() call with a LITERAL string specifier resolving to 'electron/main/security/webauthnBridge.ts' across the whole repo and found none. This scan can only see import() calls with a literal string specifier -- a dynamic import built from a variable or template literal (e.g. import(`./cmds/${name}.js`)) is invisible to it, so 'found none' means no LITERAL match was found, NOT that nothing imports this. 'initializeWebAuthnBridge' may still be consumed via such a call. Also verify against consumption this scan cannot see at all (docs examples, published API surface, a runtime-built path/`new Worker(...)`) before deleting.
 - `electron/main/updater.ts` `forceCheckForUpdates`: Checked for a dynamic import() call with a LITERAL string specifier resolving to 'electron/main/updater.ts' across the whole repo and found none. This scan can only see import() calls with a literal string specifier -- a dynamic import built from a variable or template literal (e.g. import(`./cmds/${name}.js`)) is invisible to it, so 'found none' means no LITERAL match was found, NOT that nothing imports this. 'forceCheckForUpdates' may still be consumed via such a call. Also verify against consumption this scan cannot see at all (docs examples, published API surface, a runtime-built path/`new Worker(...)`) before deleting.
 - `electron/main/updater.ts` `getUpdateSettings`: Checked for a dynamic import() call with a LITERAL string specifier resolving to 'electron/main/updater.ts' across the whole repo and found none. This scan can only see import() calls with a literal string specifier -- a dynamic import built from a variable or template literal (e.g. import(`./cmds/${name}.js`)) is invisible to it, so 'found none' means no LITERAL match was found, NOT that nothing imports this. 'getUpdateSettings' may still be consumed via such a call. Also verify against consumption this scan cannot see at all (docs examples, published API surface, a runtime-built path/`new Worker(...)`) before deleting.
 - `electron/main/updater.ts` `getUpdateState`: Checked for a dynamic import() call with a LITERAL string specifier resolving to 'electron/main/updater.ts' across the whole repo and found none. This scan can only see import() calls with a literal string specifier -- a dynamic import built from a variable or template literal (e.g. import(`./cmds/${name}.js`)) is invisible to it, so 'found none' means no LITERAL match was found, NOT that nothing imports this. 'getUpdateState' may still be consumed via such a call. Also verify against consumption this scan cannot see at all (docs examples, published API surface, a runtime-built path/`new Worker(...)`) before deleting.
@@ -1645,7 +1596,6 @@ No other file imports these names, but their own module uses them.
 - `electron/main/print/spoolerIntegration.ts`: `SpoolerCallback`, `SpoolerEvent`, `SpoolerEventData`, `SpoolerIntegration`
 - `electron/main/print/types.ts`: `DuplexMode`, `ImposedPage`, `PagePosition`, `PageRange`, `PaperSize`, `PrintMargins`
 - `electron/main/scanner/scannerBridge.ts`: `SCANNER_CHANNELS`, `ScannerBridge`
-- `electron/main/security/webauthnBridge.ts`: `WebAuthnBridge`, `getWebAuthnBridge`
 - `electron/main/updater.ts`: `UpdateChannel`, `UpdateCheckFrequency`, `UpdateSettings`, `UpdateState`, `downloadUpdate`
 - `electron/main/updates/differential.ts`: `DifferentialUpdater`
 - `electron/main/watcherOptimizations.ts`: `WatcherPerformanceMetrics`, `resetOptimizations`, `startPeriodicCleanup`, `stopPeriodicCleanup`
@@ -1799,7 +1749,6 @@ No other file imports these names, but their own module uses them.
 - `src/lib/offline/syncEngine.ts`: `RemoteSyncAdapter`, `SyncEngineOptions`, `SyncResult`
 - `src/lib/pdf/contentDarkMode.ts`: `PDF_CONTENT_DARK_CLASS`
 - `src/lib/pdf/renderer.ts`: `RenderResult`
-- `src/lib/pdf/saver.ts`: `SaveOptions`
 - `src/lib/print/accessibility.ts`: `ACCESSIBILITY_PRESETS`, `DEFAULT_ACCESSIBILITY_OPTIONS`, `PrintAccessibility`, `PrintAccessibilityOptions`
 - `src/lib/print/bookletLayout.ts`: `BindingType`, `BookletConfig`, `BookletInfo`, `BookletLayout`, `BookletLayoutResult`, `CropMark`, `FoldGuide`
 - `src/lib/print/colorManagement.ts`: `CMYKColor`, `ColorManagement`, `ColorProfile`, `ColorSpace`, `RGBColor`, `RenderingIntent`

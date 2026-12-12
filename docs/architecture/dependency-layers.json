@@ -3181,6 +3181,12 @@
             "imports": [
               "IPC_CHANNELS"
             ]
+          },
+          {
+            "file": "../security",
+            "imports": [
+              "ALLOWED_PERMISSIONS"
+            ]
           }
         ],
         "workspaceDependencies": [],
@@ -3216,6 +3222,7 @@
           "PRODUCTION_CSP",
           "DEVELOPMENT_CSP",
           "setupContentSecurityPolicy",
+          "ALLOWED_PERMISSIONS",
           "applySecurityDefaults",
           "validateWebContentsConfig",
           "preventNewWindows",
@@ -3230,7 +3237,8 @@
         ],
         "constants": [
           "PRODUCTION_CSP",
-          "DEVELOPMENT_CSP"
+          "DEVELOPMENT_CSP",
+          "ALLOWED_PERMISSIONS"
         ]
       },
       "electron/main/updater.ts": {
@@ -8888,12 +8896,6 @@
             ]
           },
           {
-            "package": "@stores/printStore",
-            "imports": [
-              "usePrintStore"
-            ]
-          },
-          {
             "package": "@lib/print/bookletLayout",
             "imports": [
               "BookletLayout",
@@ -12645,7 +12647,8 @@
             "imports": [
               "useEffect",
               "useRef",
-              "useCallback"
+              "useCallback",
+              "useState"
             ]
           },
           {
@@ -12789,8 +12792,7 @@
             "package": "react",
             "imports": [
               "useState",
-              "useCallback",
-              "useRef"
+              "useCallback"
             ]
           },
           {
@@ -14456,7 +14458,6 @@
         "exports": [
           "compressSinglePdf",
           "processBatchCompress",
-          "estimateCompression",
           "isCompressionWorthwhile",
           "getCompressionSummary"
         ],
@@ -14466,7 +14467,6 @@
         "functions": [
           "compressSinglePdf",
           "processBatchCompress",
-          "estimateCompression",
           "isCompressionWorthwhile",
           "getCompressionSummary"
         ]
@@ -14603,7 +14603,6 @@
             "imports": [
               "compressSinglePdf",
               "processBatchCompress",
-              "estimateCompression",
               "isCompressionWorthwhile",
               "getCompressionSummary",
               "CompressProgressCallback",
@@ -14668,7 +14667,6 @@
         "exports": [
           "compressSinglePdf",
           "processBatchCompress",
-          "estimateCompression",
           "isCompressionWorthwhile",
           "getCompressionSummary",
           "CompressProgressCallback",
@@ -14705,7 +14703,6 @@
         "reExported": [
           "compressSinglePdf",
           "processBatchCompress",
-          "estimateCompression",
           "isCompressionWorthwhile",
           "getCompressionSummary",
           "CompressProgressCallback",
@@ -16209,7 +16206,7 @@
         ]
       },
       "src/lib/export/compressPdf.ts": {
-        "description": "Settings for compressPdf. compressPdf reads only removeMetadata and ignores imageQuality and subsampleImages.",
+        "description": "Settings for compressPdf. compressPdf re-saves the PDF structure and does not re-encode images, so the only setting is r",
         "externalDependencies": [
           {
             "package": "pdf-lib",
@@ -19530,7 +19527,7 @@
         ]
       },
       "src/lib/pdf/saver.ts": {
-        "description": "Options for savePdf. savePdf does not read any of these fields.",
+        "description": "Saves the PDF document with any modifications.",
         "externalDependencies": [
           {
             "package": "pdf-lib",
@@ -19546,9 +19543,6 @@
           "savePdf",
           "copyPdf",
           "getPdfInfo"
-        ],
-        "interfaces": [
-          "SaveOptions"
         ],
         "functions": [
           "savePdf",
@@ -23085,7 +23079,7 @@
         ]
       },
       "src/types/pdf.ts": {
-        "description": "Document metadata of a PDF: page count, title, author, and similar fields. PDFRenderer.loadDocument never sets creationD",
+        "description": "Document metadata of a PDF: page count, title, author, and similar fields.",
         "externalDependencies": [],
         "nodeDependencies": [],
         "internalDependencies": [],

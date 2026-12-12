@@ -1314,8 +1314,8 @@ Check: `repo-tools check . --docs=docs/architecture`
 
 | Claim | Value | Source |
 |-------|-------|--------|
-| totalFiles | 796 | file-inventory.json |
-| totalExports | 3437 | dependency-graph.json |
+| totalFiles | 797 | file-inventory.json |
+| totalExports | 3438 | dependency-graph.json |
 | totalFunctions | 1458 | dependency-graph.json |
 | totalClasses | 69 | dependency-graph.json |
 | totalInterfaces | 690 | dependency-graph.json |

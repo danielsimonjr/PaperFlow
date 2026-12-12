@@ -76,6 +76,14 @@ export function setupContentSecurityPolicy(window: BrowserWindow, isDev: boolean
   });
 }
 
+/** The permissions that a renderer may get. Every other permission request is denied. */
+export const ALLOWED_PERMISSIONS: readonly Electron.PermissionType[] = [
+  'clipboard-read',
+  'clipboard-sanitized-write',
+  'pointerLock',
+  'fullscreen',
+];
+
 /**
  * Apply security configurations to the default session
  */
@@ -110,14 +118,7 @@ export function applySecurityDefaults(): void {
 
   // Set permission request handler
   defaultSession.setPermissionRequestHandler((webContents, permission, callback) => {
-    const allowedPermissions: Electron.PermissionType[] = [
-      'clipboard-read',
-      'clipboard-sanitized-write',
-      'pointerLock',
-      'fullscreen',
-    ];
-
-    if (allowedPermissions.includes(permission)) {
+    if (ALLOWED_PERMISSIONS.includes(permission)) {
       callback(true);
     } else {
       console.warn(`Denied permission request: ${permission}`);

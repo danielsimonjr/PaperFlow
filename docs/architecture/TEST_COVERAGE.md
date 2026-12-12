@@ -9,15 +9,15 @@
 | Metric | Count |
 |--------|-------|
 | Total Source Files | 561 |
-| Total Test Files | 196 |
-| Source Files with Tests | 14 |
-| Source Files without Tests | 547 |
-| Coverage (raw, direct-import) | **2.5%** |
+| Total Test Files | 213 |
+| Source Files with Tests | 15 |
+| Source Files without Tests | 546 |
+| Coverage (raw, direct-import) | **2.7%** |
 ---
 
-## Source Files Without Test Coverage
+## Source Files Not Imported By A Test
 
-The following 547 source files are not directly imported by any test file:
+The following 546 source files are not directly imported by any test file:
 
 ### root/
 
@@ -80,7 +80,6 @@ The following 547 source files are not directly imported by any test file:
 - `electron/main/print/spoolerIntegration.ts` → Expected test: `tests/unit/main/spoolerIntegration.test.ts`
 - `electron/main/print/types.ts` → Expected test: `tests/unit/main/types.test.ts`
 - `electron/main/scanner/scannerBridge.ts` → Expected test: `tests/unit/main/scannerBridge.test.ts`
-- `electron/main/security/webauthnBridge.ts` → Expected test: `tests/unit/main/webauthnBridge.test.ts`
 - `electron/main/updater.ts` → Expected test: `tests/unit/main/updater.test.ts`
 - `electron/main/updates/differential.ts` → Expected test: `tests/unit/main/differential.test.ts`
 - `electron/main/watcherOptimizations.ts` → Expected test: `tests/unit/main/watcherOptimizations.test.ts`
@@ -625,7 +624,7 @@ The following 547 source files are not directly imported by any test file:
 
 ---
 
-## Source Files With Test Coverage
+## Source Files Imported By A Test
 
 | Source File | Test Files |
 |-------------|------------|
@@ -636,6 +635,7 @@ The following 547 source files are not directly imported by any test file:
 | `ipc/safeStorageHandlers.ts` | `safeStorageBridge.test.ts` |
 | `ipc/types.ts` | `updater.test.ts` |
 | `main/security.ts` | `csp.test.ts`, `security.test.ts` |
+| `security/webauthnBridge.ts` | `webauthnPermissions.test.ts` |
 | `main/windowManager.ts` | `windowManager.test.ts` |
 | `main/windowState.ts` | `windowManager.test.ts` |
 | `electron/menuTemplate.ts` | `menu.test.ts` |
@@ -681,6 +681,7 @@ The following 547 source files are not directly imported by any test file:
 | `electron/shortcuts.test.ts` | 1 files |
 | `electron/tray.test.ts` | 1 files |
 | `electron/updater.test.ts` | 1 files |
+| `electron/webauthnPermissions.test.ts` | 1 files |
 | `electron/windowManager.test.ts` | 2 files |
 | `enterprise/configMerger.test.ts` | 0 files |
 | `enterprise/configParser.test.ts` | 0 files |
@@ -721,30 +722,44 @@ The following 547 source files are not directly imported by any test file:
 | `annotations/ShapeTool.test.tsx` | 0 files |
 | `annotations/StampTool.test.tsx` | 0 files |
 | `annotations/StickyNote.test.tsx` | 0 files |
+| `batch/BatchSummary.test.tsx` | 0 files |
+| `batch/BatchWizard.test.tsx` | 0 files |
+| `batch/BatchWizardUnavailable.test.tsx` | 0 files |
 | `editor/TextBoxTransform.test.tsx` | 0 files |
 | `editor/TextEditor.test.tsx` | 0 files |
+| `export/CompressDialog.test.tsx` | 0 files |
 | `forms/FormActions.test.tsx` | 0 files |
 | `forms/FormField.test.tsx` | 0 files |
+| `designer/DesignerToolbar.test.tsx` | 0 files |
 | `designer/FieldPalette.test.tsx` | 0 files |
 | `components/layerStacking.test.tsx` | 0 files |
 | `ocr/OCRDialog.test.tsx` | 0 files |
 | `ocr/OCRResultsPanel.test.tsx` | 0 files |
 | `ocr/PageRangeSelector.test.tsx` | 0 files |
+| `offline/VersionCompare.test.tsx` | 0 files |
 | `pages/InsertPageDialog.test.tsx` | 0 files |
 | `pages/PageThumbnails.test.tsx` | 0 files |
+| `print/MarginEditor.test.tsx` | 0 files |
 | `print/PageRangeSelector.test.tsx` | 0 files |
+| `scanner/BatchScanWorkflow.test.tsx` | 0 files |
+| `scanner/BatchScanWorkflowStart.test.tsx` | 0 files |
+| `scanner/EnhancementTools.test.tsx` | 0 files |
 | `signatures/CameraSignature.test.tsx` | 0 files |
 | `signatures/SignatureCanvas.test.tsx` | 0 files |
 | `signatures/SignaturePlacer.test.tsx` | 0 files |
 | `toolbar/SearchBar.test.tsx` | 0 files |
 | `ui/AccessibleComponents.test.tsx` | 0 files |
 | `ui/Skeleton.test.tsx` | 0 files |
+| `update/ReleaseNotes.test.tsx` | 0 files |
+| `update/UpdateProgress.test.tsx` | 0 files |
+| `update/UpdateSettings.test.tsx` | 0 files |
 | `viewer/PDFViewer.test.tsx` | 0 files |
 | `viewer/VirtualizedViewer.test.tsx` | 0 files |
 | `viewer/pdfContentDark.test.tsx` | 0 files |
 | `viewer/viewLayout.test.ts` | 0 files |
 | `core/features.test.ts` | 0 files |
 | `hooks/useAnnotationShortcuts.test.ts` | 0 files |
+| `hooks/useAutoSave.test.ts` | 0 files |
 | `hooks/useBeforeUnload.test.ts` | 0 files |
 | `hooks/useClipboard.test.ts` | 0 files |
 | `hooks/useDropZone.test.ts` | 0 files |
@@ -764,7 +779,9 @@ The following 547 source files are not directly imported by any test file:
 | `batch/flatten.test.ts` | 0 files |
 | `batch/headerFooter.test.ts` | 0 files |
 | `batch/jobQueue.test.ts` | 0 files |
+| `batch/legacyCompressTemplate.test.ts` | 0 files |
 | `batch/operations.test.ts` | 0 files |
+| `batch/removedDefaultTemplate.test.ts` | 0 files |
 | `batch/watermark.test.ts` | 0 files |
 | `comparison/comparisonEngine.test.ts` | 0 files |
 | `comparison/reportGenerator.test.ts` | 0 files |

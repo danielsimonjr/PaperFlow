@@ -1,19 +1,19 @@
 {
   "metadata": {
     "totalSourceFiles": 561,
-    "totalTestFiles": 196,
-    "testedCount": 14,
-    "untestedCount": 547,
-    "coveragePercent": "2.5",
+    "totalTestFiles": 213,
+    "testedCount": 15,
+    "untestedCount": 546,
+    "coveragePercent": "2.7",
     "effectiveCoverage": {
       "policyLoaded": false,
       "activeFiles": 561,
-      "testedActive": 14,
-      "activeUntested": 547,
+      "testedActive": 15,
+      "activeUntested": 546,
       "excludedTotal": 0,
-      "percent": "2.5",
+      "percent": "2.7",
       "breakdown": {
-        "active_untested": 547
+        "active_untested": 546
       }
     }
   },
@@ -54,7 +54,6 @@
     "electron/main/print/spoolerIntegration.ts",
     "electron/main/print/types.ts",
     "electron/main/scanner/scannerBridge.ts",
-    "electron/main/security/webauthnBridge.ts",
     "electron/main/updater.ts",
     "electron/main/updates/differential.ts",
     "electron/main/watcherOptimizations.ts",
@@ -574,6 +573,7 @@
     "electron/ipc/safeStorageHandlers.ts",
     "electron/ipc/types.ts",
     "electron/main/security.ts",
+    "electron/main/security/webauthnBridge.ts",
     "electron/main/windowManager.ts",
     "electron/main/windowState.ts",
     "electron/menuTemplate.ts",
@@ -638,7 +638,9 @@
     "electron/main/print/spoolerIntegration.ts": [],
     "electron/main/print/types.ts": [],
     "electron/main/scanner/scannerBridge.ts": [],
-    "electron/main/security/webauthnBridge.ts": [],
+    "electron/main/security/webauthnBridge.ts": [
+      "tests/electron/webauthnPermissions.test.ts"
+    ],
     "electron/main/security.ts": [
       "tests/electron/csp.test.ts",
       "tests/electron/security.test.ts"
@@ -1234,6 +1236,9 @@
     "tests/electron/updater.test.ts": [
       "electron/ipc/types.ts"
     ],
+    "tests/electron/webauthnPermissions.test.ts": [
+      "electron/main/security/webauthnBridge.ts"
+    ],
     "tests/electron/windowManager.test.ts": [
       "electron/main/windowManager.ts",
       "electron/main/windowState.ts"
@@ -1277,30 +1282,44 @@
     "tests/unit/components/annotations/ShapeTool.test.tsx": [],
     "tests/unit/components/annotations/StampTool.test.tsx": [],
     "tests/unit/components/annotations/StickyNote.test.tsx": [],
+    "tests/unit/components/batch/BatchSummary.test.tsx": [],
+    "tests/unit/components/batch/BatchWizard.test.tsx": [],
+    "tests/unit/components/batch/BatchWizardUnavailable.test.tsx": [],
     "tests/unit/components/editor/TextBoxTransform.test.tsx": [],
     "tests/unit/components/editor/TextEditor.test.tsx": [],
+    "tests/unit/components/export/CompressDialog.test.tsx": [],
     "tests/unit/components/forms/FormActions.test.tsx": [],
     "tests/unit/components/forms/FormField.test.tsx": [],
+    "tests/unit/components/forms/designer/DesignerToolbar.test.tsx": [],
     "tests/unit/components/forms/designer/FieldPalette.test.tsx": [],
     "tests/unit/components/layerStacking.test.tsx": [],
     "tests/unit/components/ocr/OCRDialog.test.tsx": [],
     "tests/unit/components/ocr/OCRResultsPanel.test.tsx": [],
     "tests/unit/components/ocr/PageRangeSelector.test.tsx": [],
+    "tests/unit/components/offline/VersionCompare.test.tsx": [],
     "tests/unit/components/pages/InsertPageDialog.test.tsx": [],
     "tests/unit/components/pages/PageThumbnails.test.tsx": [],
+    "tests/unit/components/print/MarginEditor.test.tsx": [],
     "tests/unit/components/print/PageRangeSelector.test.tsx": [],
+    "tests/unit/components/scanner/BatchScanWorkflow.test.tsx": [],
+    "tests/unit/components/scanner/BatchScanWorkflowStart.test.tsx": [],
+    "tests/unit/components/scanner/EnhancementTools.test.tsx": [],
     "tests/unit/components/signatures/CameraSignature.test.tsx": [],
     "tests/unit/components/signatures/SignatureCanvas.test.tsx": [],
     "tests/unit/components/signatures/SignaturePlacer.test.tsx": [],
     "tests/unit/components/toolbar/SearchBar.test.tsx": [],
     "tests/unit/components/ui/AccessibleComponents.test.tsx": [],
     "tests/unit/components/ui/Skeleton.test.tsx": [],
+    "tests/unit/components/update/ReleaseNotes.test.tsx": [],
+    "tests/unit/components/update/UpdateProgress.test.tsx": [],
+    "tests/unit/components/update/UpdateSettings.test.tsx": [],
     "tests/unit/components/viewer/PDFViewer.test.tsx": [],
     "tests/unit/components/viewer/VirtualizedViewer.test.tsx": [],
     "tests/unit/components/viewer/pdfContentDark.test.tsx": [],
     "tests/unit/components/viewer/viewLayout.test.ts": [],
     "tests/unit/core/features.test.ts": [],
     "tests/unit/hooks/useAnnotationShortcuts.test.ts": [],
+    "tests/unit/hooks/useAutoSave.test.ts": [],
     "tests/unit/hooks/useBeforeUnload.test.ts": [],
     "tests/unit/hooks/useClipboard.test.ts": [],
     "tests/unit/hooks/useDropZone.test.ts": [],
@@ -1320,7 +1339,9 @@
     "tests/unit/lib/batch/flatten.test.ts": [],
     "tests/unit/lib/batch/headerFooter.test.ts": [],
     "tests/unit/lib/batch/jobQueue.test.ts": [],
+    "tests/unit/lib/batch/legacyCompressTemplate.test.ts": [],
     "tests/unit/lib/batch/operations.test.ts": [],
+    "tests/unit/lib/batch/removedDefaultTemplate.test.ts": [],
     "tests/unit/lib/batch/watermark.test.ts": [],
     "tests/unit/lib/comparison/comparisonEngine.test.ts": [],
     "tests/unit/lib/comparison/reportGenerator.test.ts": [],
@@ -1546,10 +1567,6 @@
     },
     {
       "file": "electron/main/scanner/scannerBridge.ts",
-      "category": null
-    },
-    {
-      "file": "electron/main/security/webauthnBridge.ts",
       "category": null
     },
     {

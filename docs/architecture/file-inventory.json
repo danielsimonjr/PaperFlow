@@ -1,11 +1,11 @@
 {
-  "totalFiles": 796,
+  "totalFiles": 797,
   "byDisposition": {
     "reachable": 40,
     "build-entry": 3,
-    "test-only": 1,
-    "orphan": 518,
-    "test": 218,
+    "test-only": 2,
+    "orphan": 517,
+    "test": 219,
     "tool": 8,
     "config": 8,
     "bench": 0,
@@ -15,10 +15,10 @@
     "src": 562,
     "config": 8,
     "tools": 8,
-    "tests": 218
+    "tests": 219
   },
   "byPackage": {
-    "(root)": 310,
+    "(root)": 311,
     "paperflow": 486
   },
   "files": [
@@ -321,14 +321,14 @@
       "package": "(root)",
       "area": "src",
       "disposition": "reachable",
-      "loc": 228
+      "loc": 229
     },
     {
       "file": "electron/main/security/webauthnBridge.ts",
       "package": "(root)",
       "area": "src",
-      "disposition": "orphan",
-      "loc": 197
+      "disposition": "test-only",
+      "loc": 195
     },
     {
       "file": "electron/main/updater.ts",
@@ -4256,6 +4256,13 @@
       "area": "tests",
       "disposition": "test",
       "loc": 359
+    },
+    {
+      "file": "tests/electron/webauthnPermissions.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 52
     },
     {
       "file": "tests/electron/windowManager.test.ts",
