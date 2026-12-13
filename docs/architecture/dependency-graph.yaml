@@ -4,7 +4,7 @@ metadata:
   language: typescript
   totalFiles: 783
   totalModules: 4
-  totalExports: 3346
+  totalExports: 3347
 modules:
   src:
     cli/config-schema-check.ts:
@@ -798,6 +798,7 @@ modules:
             - installSecurityGuards
             - applySecurityDefaults
             - createAppUrlMatcher
+            - resolveDevServerUrl
           typeOnly: false
         - file: electron/ipc/handlers.ts
           imports:
@@ -1108,6 +1109,7 @@ modules:
         - AppLocation
         - ExternalOpener
         - GuardDeps
+        - resolveDevServerUrl
         - createAppUrlMatcher
         - parseExternalUrl
         - isPermissionAllowed
@@ -1502,7 +1504,11 @@ modules:
       nodeDependencies:
         - fs/promises
         - path
-      internalDependencies: []
+      internalDependencies:
+        - file: electron/main/security.ts
+          imports:
+            - parseExternalUrl
+          typeOnly: false
       exports:
         - ShellResult
         - showItemInFolder
@@ -10428,11 +10434,14 @@ modules:
       internalDependencies:
         - file: tests/electron/setup.ts
           imports:
-            - mockApp
-            - mockSession
             - resetMocks
+            - '*'
           typeOnly: false
         - file: electron/main/security.ts
+          imports:
+            - '*'
+          typeOnly: false
+        - file: electron/ipc/shellHandlers.ts
           imports:
             - '*'
           typeOnly: false
@@ -11935,8 +11944,8 @@ statistics:
   totalTypeScriptFiles: 783
   totalSourceFiles: 783
   totalModules: 4
-  totalLinesOfCode: 177554
-  totalExports: 3346
+  totalLinesOfCode: 177716
+  totalExports: 3347
   entryRoots: 4
   reachableFiles: 43
   dormantFiles: 507
@@ -11946,7 +11955,7 @@ statistics:
   typeOnlyCircularDeps: 3
   totalTypeOnlyImports: 91
   noImporterFileCount: 242
-  unusedExportsCount: 1299
+  unusedExportsCount: 1298
   circularDepsTruncated: false
   runtimeCyclicComponents: 0
   typeOnlyCyclicComponents: 1
@@ -11954,7 +11963,7 @@ statistics:
   typeOnlyFilesInCycles: 4
   totalClasses: 68
   totalInterfaces: 680
-  totalFunctions: 1429
+  totalFunctions: 1430
   totalTypeGuards: 62
   totalEnums: 3
   totalConstants: 222

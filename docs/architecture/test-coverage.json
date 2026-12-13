@@ -2,18 +2,18 @@
   "metadata": {
     "totalSourceFiles": 549,
     "totalTestFiles": 211,
-    "testedCount": 14,
-    "untestedCount": 535,
-    "coveragePercent": "2.6",
+    "testedCount": 15,
+    "untestedCount": 534,
+    "coveragePercent": "2.7",
     "effectiveCoverage": {
       "policyLoaded": false,
       "activeFiles": 549,
-      "testedActive": 14,
-      "activeUntested": 535,
+      "testedActive": 15,
+      "activeUntested": 534,
       "excludedTotal": 0,
-      "percent": "2.6",
+      "percent": "2.7",
       "breakdown": {
-        "active_untested": 535
+        "active_untested": 534
       }
     }
   },
@@ -36,7 +36,6 @@
     "electron/ipc/menuHandlers.ts",
     "electron/ipc/notificationHandlers.ts",
     "electron/ipc/printHandlers.ts",
-    "electron/ipc/shellHandlers.ts",
     "electron/ipc/storageHandlers.ts",
     "electron/jumpList.ts",
     "electron/linuxLauncher.ts",
@@ -560,6 +559,7 @@
     "electron/ipc/fileHandlers.ts",
     "electron/ipc/pathSandbox.ts",
     "electron/ipc/safeStorageHandlers.ts",
+    "electron/ipc/shellHandlers.ts",
     "electron/ipc/types.ts",
     "electron/main/security.ts",
     "electron/main/windowManager.ts",
@@ -605,7 +605,9 @@
     "electron/ipc/safeStorageHandlers.ts": [
       "tests/electron/safeStorageBridge.test.ts"
     ],
-    "electron/ipc/shellHandlers.ts": [],
+    "electron/ipc/shellHandlers.ts": [
+      "tests/electron/securityGuards.test.ts"
+    ],
     "electron/ipc/storageHandlers.ts": [],
     "electron/ipc/types.ts": [
       "tests/electron/updater.test.ts"
@@ -1203,7 +1205,8 @@
       "electron/main/security.ts"
     ],
     "tests/electron/securityGuards.test.ts": [
-      "electron/main/security.ts"
+      "electron/main/security.ts",
+      "electron/ipc/shellHandlers.ts"
     ],
     "tests/electron/shortcuts.test.ts": [
       "electron/shortcuts.ts"
@@ -1468,10 +1471,6 @@
     },
     {
       "file": "electron/ipc/printHandlers.ts",
-      "category": null
-    },
-    {
-      "file": "electron/ipc/shellHandlers.ts",
       "category": null
     },
     {

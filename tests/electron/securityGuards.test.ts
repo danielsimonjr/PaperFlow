@@ -8,7 +8,7 @@
 import path from 'path';
 import { pathToFileURL } from 'url';
 import { describe, it, expect, beforeEach, vi } from 'vitest';
-import { mockApp, mockSession, resetMocks } from './setup';
+import { resetMocks } from './setup';
 
 type AnyFn = (...args: any[]) => any; // eslint-disable-line @typescript-eslint/no-explicit-any
 
@@ -30,6 +30,8 @@ function fakeContents() {
   const session = {
     setPermissionRequestHandler: vi.fn(),
     setPermissionCheckHandler: vi.fn(),
+    setDevicePermissionHandler: vi.fn(),
+    on: vi.fn(),
   };
   return {
     listeners,
@@ -119,6 +121,125 @@ describe('createAppUrlMatcher', () => {
     expect(dev.isAppUrl('http://localhost:5173.evil.com/')).toBe(false);
     const prod = await guarded();
     expect(prod.isAppUrl(`${DEV_URL}/`)).toBe(false);
+  });
+});
+
+describe('mailto and length limits', () => {
+  it('accepts the mailto shape of emailShare', async () => {
+    const { parseExternalUrl } = await importSecurity();
+    const shape = `mailto:?subject=${encodeURIComponent('Report.pdf')}&body=${encodeURIComponent('See the attached file')}`;
+    expect(parseExternalUrl(shape)).toBe(shape);
+    expect(parseExternalUrl('mailto:?TO=a%40b.example&Cc=c&BCC=d&Subject=s&BODY=b')).not.toBeNull();
+  });
+
+  it.each([
+    'mailto:?subject=x&attachment=C:/secret.txt',
+    'mailto:?attach=C:/secret.txt',
+    'mailto:?x-custom=1',
+    'mailto:?subject=x&unknown=1',
+  ])('rejects the mailto key in %s', async (raw) => {
+    const { parseExternalUrl } = await importSecurity();
+    expect(parseExternalUrl(raw)).toBeNull();
+  });
+
+  it('rejects an href longer than 2048 characters, for every scheme', async () => {
+    const { parseExternalUrl } = await importSecurity();
+    const ok = 'https://example.com/' + 'a'.repeat(2048 - 'https://example.com/'.length);
+    expect(ok.length).toBe(2048);
+    expect(parseExternalUrl(ok)).toBe(ok);
+    expect(parseExternalUrl(ok + 'a')).toBeNull();
+    expect(parseExternalUrl('mailto:?body=' + 'a'.repeat(2049))).toBeNull();
+  });
+});
+
+describe('resolveDevServerUrl', () => {
+  const ENV_URL = 'http://localhost:5173';
+
+  it('ignores the env URL in a packaged build, so it is not an app origin', async () => {
+    const security = await importSecurity();
+    const dev = security.resolveDevServerUrl(true, ENV_URL);
+    expect(dev).toBeUndefined();
+    const isAppUrl = security.createAppUrlMatcher({ devServerUrl: dev, indexHtmlPath: INDEX_PATH });
+    expect(isAppUrl(`${ENV_URL}/`)).toBe(false);
+    expect(isAppUrl(APP_FILE_URL)).toBe(true);
+  });
+
+  it('returns the env URL in an unpackaged build, so it is the app origin', async () => {
+    const security = await importSecurity();
+    const dev = security.resolveDevServerUrl(false, ENV_URL);
+    expect(dev).toBe(ENV_URL);
+    const isAppUrl = security.createAppUrlMatcher({ devServerUrl: dev, indexHtmlPath: INDEX_PATH });
+    expect(isAppUrl(`${ENV_URL}/#/x`)).toBe(true);
+  });
+
+  it('returns nothing for an empty or missing value', async () => {
+    const { resolveDevServerUrl } = await importSecurity();
+    expect(resolveDevServerUrl(false, undefined)).toBeUndefined();
+    expect(resolveDevServerUrl(false, '')).toBeUndefined();
+  });
+
+  it('uses one value for loadURL and for the matcher in index.ts', async () => {
+    const { readFileSync } = await import('fs');
+    const source = readFileSync(path.resolve('electron/main/index.ts'), 'utf8');
+    expect(source).toMatch(/resolveDevServerUrl\(app\.isPackaged, process\.env\['VITE_DEV_SERVER_URL'\]\)/);
+    expect(source.match(/process\.env\['VITE_DEV_SERVER_URL'\]/g)).toHaveLength(1);
+    expect(source).toMatch(/loadURL\(DEV_SERVER_URL\)/);
+    expect(source).toMatch(/devServerUrl: DEV_SERVER_URL/);
+  });
+});
+
+describe('device selection', () => {
+  it('denies the device permission and the device pickers', async () => {
+    const { contents } = await guarded();
+    expect(contents.session.setDevicePermissionHandler).toHaveBeenCalledTimes(1);
+    const handler = contents.session.setDevicePermissionHandler.mock.calls[0]![0] as AnyFn;
+    expect(handler({ deviceType: 'hid' })).toBe(false);
+    expect(handler({ deviceType: 'usb' })).toBe(false);
+    for (const eventName of ['select-hid-device', 'select-usb-device', 'select-serial-port']) {
+      const call = contents.session.on.mock.calls.find((c: unknown[]) => c[0] === eventName);
+      expect(call, eventName).toBeDefined();
+      const event = { preventDefault: vi.fn() };
+      const callback = vi.fn();
+      (call![1] as AnyFn)(event, {}, callback);
+      expect(event.preventDefault).toHaveBeenCalledTimes(1);
+      expect(callback).toHaveBeenCalledWith('');
+    }
+  });
+});
+
+describe('shell open-external over IPC', () => {
+  async function invokeOpenExternal(url: string) {
+    vi.resetModules();
+    const setup = await import('./setup');
+    setup.resetMocks();
+    const handlers = new Map<string, AnyFn>();
+    const ipc = { handle: (channel: string, fn: AnyFn) => handlers.set(channel, fn), on: vi.fn(), removeHandler: vi.fn() };
+    const { setupShellHandlers } = await import('../../electron/ipc/shellHandlers');
+    setupShellHandlers(ipc as never);
+    const handler = handlers.get('shell-open-external');
+    expect(handler).toBeDefined();
+    const result = await handler!({}, url);
+    return { result, openExternal: setup.mockShell.openExternal };
+  }
+
+  it('opens an https URL through the one scheme list', async () => {
+    const { result, openExternal } = await invokeOpenExternal('https://example.com/a');
+    expect(result.success).toBe(true);
+    expect(openExternal).toHaveBeenCalledTimes(1);
+    expect(openExternal).toHaveBeenCalledWith('https://example.com/a');
+  });
+
+  it.each([
+    'tel:+10000000000',
+    'file:///D:/docs/secret.pdf',
+    'javascript:alert(1)',
+    CREDENTIALS_URL,
+    'mailto:?attachment=x',
+    'not a url',
+  ])('denies %s', async (url) => {
+    const { result, openExternal } = await invokeOpenExternal(url);
+    expect(result.success).toBe(false);
+    expect(openExternal).not.toHaveBeenCalled();
   });
 });
 
@@ -325,26 +446,26 @@ describe('permission handlers', () => {
 describe('applySecurityDefaults', () => {
   beforeEach(() => resetMocks());
 
-  it('installs both permission handlers on the default session', async () => {
-    mockSession.defaultSession.setPermissionRequestHandler = vi.fn();
-    (mockSession.defaultSession as Record<string, unknown>).setPermissionCheckHandler = vi.fn();
+  async function load() {
     const security = await importSecurity();
+    // The session object that the module under test sees after vi.resetModules().
+    const electron = (await import('electron')) as unknown as { session: { defaultSession: Record<string, AnyFn> } };
+    return { security, defaultSession: electron.session.defaultSession };
+  }
+
+  it('installs both permission handlers and the device handler on the default session', async () => {
+    const { security, defaultSession } = await load();
     security.applySecurityDefaults(() => true);
-    expect(mockSession.defaultSession.setPermissionRequestHandler).toHaveBeenCalledTimes(1);
-    expect(
-      (mockSession.defaultSession as Record<string, unknown> & { setPermissionCheckHandler: AnyFn })
-        .setPermissionCheckHandler
-    ).toHaveBeenCalledTimes(1);
+    expect(defaultSession.setPermissionRequestHandler).toHaveBeenCalledTimes(1);
+    expect(defaultSession.setPermissionCheckHandler).toHaveBeenCalledTimes(1);
+    expect(defaultSession.setDevicePermissionHandler).toHaveBeenCalledTimes(1);
   });
 
   it('does not install a certificate verify proc, so Chromium verifies every certificate', async () => {
-    const setProc = vi.fn();
-    mockSession.defaultSession.setCertificateVerifyProc = setProc;
-    mockSession.defaultSession.setPermissionRequestHandler = vi.fn();
-    (mockSession.defaultSession as Record<string, unknown>).setPermissionCheckHandler = vi.fn();
-    const security = await importSecurity();
+    const { security, defaultSession } = await load();
+    defaultSession.setCertificateVerifyProc = vi.fn();
     security.applySecurityDefaults(() => true);
-    expect(setProc).not.toHaveBeenCalled();
+    expect(defaultSession.setCertificateVerifyProc).not.toHaveBeenCalled();
   });
 });
 
@@ -353,9 +474,10 @@ describe('installSecurityGuards', () => {
 
   it('guards a window created after startup', async () => {
     const security = await importSecurity();
-    mockApp.on.mockClear();
+    const electron = (await import('electron')) as unknown as { app: { on: ReturnType<typeof vi.fn> } };
+    electron.app.on.mockClear();
     security.installSecurityGuards({ indexHtmlPath: INDEX_PATH });
-    const call = mockApp.on.mock.calls.find((c: unknown[]) => c[0] === 'web-contents-created');
+    const call = electron.app.on.mock.calls.find((c: unknown[]) => c[0] === 'web-contents-created');
     expect(call).toBeDefined();
     const listener = call![1] as AnyFn;
 

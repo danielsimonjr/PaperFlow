@@ -580,6 +580,11 @@ The codebase is organized into the following modules:
 | `path` | `default` |
 | `fs/promises` | `default` |
 
+**Internal Dependencies:**
+| File | Imports | Type |
+|------|---------|------|
+| `./main/security` | `parseExternalUrl` | Import |
+
 **Exports:**
 - Interfaces: `ShellResult`
 - Functions:
@@ -1114,7 +1119,7 @@ The codebase is organized into the following modules:
 |------|---------|------|
 | `./windowManager` | `WindowManager` | Import |
 | `./lifecycle` | `setupLifecycle, requestSingleInstanceLock` | Import |
-| `./security` | `setupContentSecurityPolicy, installSecurityGuards, applySecurityDefaults, createAppUrlMatcher` | Import |
+| `./security` | `setupContentSecurityPolicy, installSecurityGuards, applySecurityDefaults, createAppUrlMatcher, resolveDevServerUrl` | Import |
 | `../ipc/handlers` | `setupIpcHandlers` | Import |
 | `../ipc/channels` | `IPC_CHANNELS` | Import |
 | `./updater` | `initializeUpdater, cleanupUpdater` | Import |
@@ -1378,9 +1383,9 @@ The codebase is organized into the following modules:
 - Functions:
 
   ```text
-  setupContentSecurityPolicy, createAppUrlMatcher, parseExternalUrl, isPermissionAllowed,
-  applySecurityDefaults, validateWebPreferences, preventNewWindows, preventUntrustedNavigation,
-  guardWebContents, installSecurityGuards
+  setupContentSecurityPolicy, resolveDevServerUrl, createAppUrlMatcher, parseExternalUrl,
+  isPermissionAllowed, applySecurityDefaults, validateWebPreferences, preventNewWindows,
+  preventUntrustedNavigation, guardWebContents, installSecurityGuards
   ```
 
 - Constants: `PRODUCTION_CSP`, `DEVELOPMENT_CSP`, `SECURITY_CONFIG`
@@ -9177,12 +9182,12 @@ graph TD
 |----------|-------|
 | Total Source Files | 783 |
 | Subsystems | 23 |
-| Total Lines of Code | 177554 |
-| Total Exports | 3346 |
+| Total Lines of Code | 177716 |
+| Total Exports | 3347 |
 | Total Re-exports | 759 |
 | Total Classes | 68 |
 | Total Interfaces | 680 |
-| Total Functions | 1429 |
+| Total Functions | 1430 |
 | Total Type Guards | 62 |
 | Total Enums | 3 |
 | Type-only Imports | 91 |

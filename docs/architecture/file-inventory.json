@@ -237,7 +237,7 @@
       "package": "(root)",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 367
+      "loc": 369
     },
     {
       "file": "electron/main/lifecycle.ts",
@@ -321,7 +321,7 @@
       "package": "(root)",
       "area": "src",
       "disposition": "reachable",
-      "loc": 422
+      "loc": 458
     },
     {
       "file": "electron/main/updater.ts",
@@ -440,7 +440,7 @@
       "package": "(root)",
       "area": "src",
       "disposition": "reachable",
-      "loc": 314
+      "loc": 313
     },
     {
       "file": "electron/shortcuts.ts",
@@ -4150,14 +4150,14 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 439
+      "loc": 561
     },
     {
       "file": "tests/electron/setup.ts",
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 204
+      "loc": 207
     },
     {
       "file": "tests/electron/shortcuts.test.ts",

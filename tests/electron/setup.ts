@@ -172,6 +172,9 @@ export const mockSession = {
       onBeforeRequest: vi.fn(),
     },
     setPermissionRequestHandler: vi.fn(),
+    setPermissionCheckHandler: vi.fn(),
+    setDevicePermissionHandler: vi.fn(),
+    on: vi.fn(),
     setCertificateVerifyProc: vi.fn(),
   },
 };

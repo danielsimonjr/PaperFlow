@@ -213,9 +213,10 @@ The entry point sets these headers for all sessions. Lines 169 to 179 of `electr
 | `window.open` and `target="_blank"` | The app creates no window. A URL with the scheme http, https or mailto opens outside the app. Every other URL is denied. |
 | Navigation (`will-navigate`, `will-frame-navigate`, `will-redirect`) | The app can navigate only to its own page. A main-frame navigation to an http, https or mailto URL opens outside the app instead. |
 | `webview` | A `webview` cannot attach. |
+| Devices | The app grants no HID, USB or serial device permission, and no device picker opens. |
 | Permissions | The request handler and the check handler deny every permission that is not in `SECURITY_CONFIG.permissions`. Only the app page can get a permission. |
 
-`SECURITY_CONFIG` holds the allowed external schemes and the allowed permissions. Each permission names the code that needs it. The app page is the built `index.html` file, or the exact origin of the dev server in a dev run. `parseExternalUrl` uses the URL parser, and it rejects a URL with credentials. `validateWebPreferences` logs a warning when the web preferences of a new window are not secure. A web contents has no method that returns its preferences, so `WindowManager.createWindow` runs the check on the options before it creates the window.
+`SECURITY_CONFIG` holds the allowed external schemes and the allowed permissions. Each permission names the code that needs it. The app page is the built `index.html` file, or the exact origin of the dev server in a dev run. `parseExternalUrl` uses the URL parser. It rejects a URL with credentials. It rejects a URL of more than 2048 characters. It rejects a mailto URL with a query key other than `to`, `cc`, `bcc`, `subject` or `body`. `openExternalUrl` in `electron/shell.ts` uses the same function. A packaged build ignores `VITE_DEV_SERVER_URL`. `validateWebPreferences` logs a warning when the web preferences of a new window are not secure. A web contents has no method that returns its preferences, so `WindowManager.createWindow` runs the check on the options before it creates the window.
 
 ## IPC Communication
 

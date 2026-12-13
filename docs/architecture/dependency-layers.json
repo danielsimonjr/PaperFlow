@@ -1233,7 +1233,14 @@
             ]
           }
         ],
-        "internalDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "./main/security",
+            "imports": [
+              "parseExternalUrl"
+            ]
+          }
+        ],
         "workspaceDependencies": [],
         "exports": [
           "showItemInFolder",
@@ -2604,7 +2611,8 @@
               "setupContentSecurityPolicy",
               "installSecurityGuards",
               "applySecurityDefaults",
-              "createAppUrlMatcher"
+              "createAppUrlMatcher",
+              "resolveDevServerUrl"
             ]
           },
           {
@@ -3206,6 +3214,7 @@
           "DEVELOPMENT_CSP",
           "setupContentSecurityPolicy",
           "SECURITY_CONFIG",
+          "resolveDevServerUrl",
           "createAppUrlMatcher",
           "parseExternalUrl",
           "isPermissionAllowed",
@@ -3222,6 +3231,7 @@
         ],
         "functions": [
           "setupContentSecurityPolicy",
+          "resolveDevServerUrl",
           "createAppUrlMatcher",
           "parseExternalUrl",
           "isPermissionAllowed",

@@ -10,9 +10,9 @@
 - **Dormant files**: 507
   - **Orphaned (reachable from nothing)**: 506
   - **Test-only (only a test reaches them)**: 1
-- **Potentially unused exports**: 1299
+- **Potentially unused exports**: 1298
   - **Unreferenced anywhere**: 545
-  - **Referenced in their own module**: 754
+  - **Referenced in their own module**: 753
   - **Not classified**: 0
 
 ## Caveats
@@ -1556,7 +1556,6 @@ No other file imports these names, but their own module uses them.
 - `electron/ipc/menuHandlers.ts`: `MenuStateUpdate`
 - `electron/ipc/notificationHandlers.ts`: `setupDockHandlers`, `setupNotificationHandlers`, `setupTrayHandlers`
 - `electron/ipc/printHandlers.ts`: `PRINT_CHANNELS`
-- `electron/ipc/shellHandlers.ts`: `SHELL_CHANNELS`
 - `electron/ipc/types.ts`: `NotificationAction`, `NotificationType`, `QuietHoursConfig`, `UpdateDownloadProgress`
 - `electron/jumpList.ts`: `JumpListManager`, `getJumpListManager`
 - `electron/linuxLauncher.ts`: `LinuxLauncherManager`, `getLinuxLauncherManager`

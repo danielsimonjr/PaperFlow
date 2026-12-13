@@ -75,7 +75,7 @@ This report lists each source file that the map census finds, with a disposition
 | `electron/linuxLauncher.ts` | (root) | src | orphan | 250 |
 | `electron/main/fileLock.ts` | (root) | src | orphan | 305 |
 | `electron/main/folderWatcher.ts` | (root) | src | orphan | 317 |
-| `electron/main/index.ts` | (root) | src | build-entry | 367 |
+| `electron/main/index.ts` | (root) | src | build-entry | 369 |
 | `electron/main/lifecycle.ts` | (root) | src | reachable | 173 |
 | `electron/main/networkStatus.ts` | (root) | src | orphan | 267 |
 | `electron/main/print/printDialog.ts` | (root) | src | orphan | 209 |
@@ -87,7 +87,7 @@ This report lists each source file that the map census finds, with a disposition
 | `electron/main/print/spoolerIntegration.ts` | (root) | src | orphan | 249 |
 | `electron/main/print/types.ts` | (root) | src | orphan | 311 |
 | `electron/main/scanner/scannerBridge.ts` | (root) | src | orphan | 282 |
-| `electron/main/security.ts` | (root) | src | reachable | 422 |
+| `electron/main/security.ts` | (root) | src | reachable | 458 |
 | `electron/main/updater.ts` | (root) | src | reachable | 429 |
 | `electron/main/updates/differential.ts` | (root) | src | orphan | 186 |
 | `electron/main/watcherOptimizations.ts` | (root) | src | orphan | 304 |
@@ -104,7 +104,7 @@ This report lists each source file that the map census finds, with a disposition
 | `electron/protocol.ts` | (root) | src | reachable | 306 |
 | `electron/recentFiles.ts` | (root) | src | reachable | 261 |
 | `electron/secureStorage.ts` | (root) | src | reachable | 305 |
-| `electron/shell.ts` | (root) | src | reachable | 314 |
+| `electron/shell.ts` | (root) | src | reachable | 313 |
 | `electron/shortcuts.ts` | (root) | src | reachable | 678 |
 | `electron/startup.ts` | (root) | src | reachable | 215 |
 | `electron/taskbarOverlay.ts` | (root) | src | orphan | 198 |
@@ -634,8 +634,8 @@ This report lists each source file that the map census finds, with a disposition
 | `tests/electron/recentFiles.test.ts` | (root) | tests | test | 241 |
 | `tests/electron/safeStorageBridge.test.ts` | (root) | tests | test | 189 |
 | `tests/electron/security.test.ts` | (root) | tests | test | 70 |
-| `tests/electron/securityGuards.test.ts` | (root) | tests | test | 439 |
-| `tests/electron/setup.ts` | (root) | tests | test | 204 |
+| `tests/electron/securityGuards.test.ts` | (root) | tests | test | 561 |
+| `tests/electron/setup.ts` | (root) | tests | test | 207 |
 | `tests/electron/shortcuts.test.ts` | (root) | tests | test | 312 |
 | `tests/electron/tray.test.ts` | (root) | tests | test | 269 |
 | `tests/electron/updater.test.ts` | (root) | tests | test | 359 |

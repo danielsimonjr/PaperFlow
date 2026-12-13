@@ -89,6 +89,10 @@ export function setupContentSecurityPolicy(window: BrowserWindow, isDev: boolean
  */
 export const SECURITY_CONFIG = {
   externalSchemes: ['http:', 'https:', 'mailto:'] as readonly string[],
+  /** The query keys that a mailto URL may have (lower case). Any other key, such as an attachment, is denied. */
+  mailtoKeys: ['to', 'cc', 'bcc', 'subject', 'body'] as readonly string[],
+  /** The longest URL, in characters, that the app hands to the operating system. */
+  maxExternalUrlLength: 2048,
   permissions: [
     {
       name: 'clipboard-sanitized-write',
@@ -146,6 +150,20 @@ function normalizeFilePath(filePath: string): string {
 }
 
 /**
+ * The dev server URL that the app may load and trust.
+ *
+ * A packaged build has no dev server, so it ignores the environment value. Use this one value for
+ * loadURL and for createAppUrlMatcher.
+ */
+export function resolveDevServerUrl(
+  isPackaged: boolean,
+  envUrl: string | undefined
+): string | undefined {
+  if (isPackaged || !envUrl) return undefined;
+  return envUrl;
+}
+
+/**
  * Build the function that tells whether a URL is a page of the app itself.
  *
  * A file URL matches only the built index file (a hash or a query does not matter). A web URL
@@ -188,8 +206,9 @@ export function createAppUrlMatcher(location: AppLocation): (url: string) => boo
  * Parse a URL that the app may hand to the operating system.
  *
  * The function uses the URL parser. It returns the normalized URL, or null when the scheme is not
- * in SECURITY_CONFIG.externalSchemes, the URL has credentials, a web URL has no host, or the text
- * is not a URL.
+ * in SECURITY_CONFIG.externalSchemes, the URL has credentials, a web URL has no host, a mailto URL has a
+ * query key that is not in SECURITY_CONFIG.mailtoKeys, the URL is longer than
+ * SECURITY_CONFIG.maxExternalUrlLength, or the text is not a URL.
  */
 export function parseExternalUrl(raw: string): string | null {
   if (typeof raw !== 'string' || raw === '') return null;
@@ -202,6 +221,12 @@ export function parseExternalUrl(raw: string): string | null {
   if (!SECURITY_CONFIG.externalSchemes.includes(url.protocol)) return null;
   if (url.username !== '' || url.password !== '') return null;
   if ((url.protocol === 'http:' || url.protocol === 'https:') && url.hostname === '') return null;
+  if (url.href.length > SECURITY_CONFIG.maxExternalUrlLength) return null;
+  if (url.protocol === 'mailto:') {
+    for (const key of url.searchParams.keys()) {
+      if (!SECURITY_CONFIG.mailtoKeys.includes(key.toLowerCase())) return null;
+    }
+  }
   return url.href;
 }
 
@@ -232,11 +257,14 @@ export function isPermissionAllowed(
 interface PermissionSession {
   setPermissionRequestHandler: (handler: (...args: any[]) => void) => void; // eslint-disable-line @typescript-eslint/no-explicit-any
   setPermissionCheckHandler: (handler: (...args: any[]) => boolean) => void; // eslint-disable-line @typescript-eslint/no-explicit-any
+  setDevicePermissionHandler: (handler: (...args: any[]) => boolean) => void; // eslint-disable-line @typescript-eslint/no-explicit-any
+  on: (event: string, listener: (...args: any[]) => void) => unknown; // eslint-disable-line @typescript-eslint/no-explicit-any
 }
 
 /**
  * Install the request handler and the check handler of one session. Both answer through
- * isPermissionAllowed, so they always agree.
+ * isPermissionAllowed, so they always agree. The function also denies every device permission and
+ * every device picker (HID, USB and serial).
  */
 function installPermissionHandlers(
   targetSession: PermissionSession,
@@ -251,6 +279,14 @@ function installPermissionHandlers(
       callback(granted);
     }
   );
+  // The app uses no HID, USB or serial device: grant no device permission and let no picker open.
+  targetSession.setDevicePermissionHandler(() => false);
+  for (const eventName of ['select-hid-device', 'select-usb-device', 'select-serial-port']) {
+    targetSession.on(eventName, (event: { preventDefault: () => void }, _details: unknown, callback: (id: string) => void) => {
+      event.preventDefault();
+      callback('');
+    });
+  }
   targetSession.setPermissionCheckHandler(
     (_webContents: unknown, permission: string, _requestingOrigin: string, details?: { requestingUrl?: string; mediaType?: string }) => {
       const mediaType = details?.mediaType;
