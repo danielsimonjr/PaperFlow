@@ -8,6 +8,7 @@
 import { shell, app, BrowserWindow } from 'electron';
 import path from 'path';
 import fs from 'fs/promises';
+import { parseExternalUrl } from './main/security';
 
 /**
  * Shell operation result
@@ -42,15 +43,13 @@ export async function openWithDefaultApp(filePath: string): Promise<string> {
  * @param url - URL to open
  */
 export async function openExternalUrl(url: string): Promise<void> {
-  // Validate URL protocol
-  const parsed = new URL(url);
-  const allowedProtocols = ['http:', 'https:', 'mailto:', 'tel:'];
-
-  if (!allowedProtocols.includes(parsed.protocol)) {
-    throw new Error(`Protocol ${parsed.protocol} is not allowed`);
+  // One rule for every way to open a URL outside the app: see SECURITY_CONFIG.
+  const safeUrl = parseExternalUrl(url);
+  if (!safeUrl) {
+    throw new Error('URL is not allowed');
   }
 
-  await shell.openExternal(url);
+  await shell.openExternal(safeUrl);
 }
 
 /**

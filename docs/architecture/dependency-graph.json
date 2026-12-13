@@ -3,9 +3,9 @@
     "name": "paperflow",
     "schemaVersion": "2.0.0",
     "language": "typescript",
-    "totalFiles": 782,
+    "totalFiles": 783,
     "totalModules": 4,
-    "totalExports": 3338
+    "totalExports": 3347
   },
   "modules": {
     "src": {
@@ -1066,7 +1066,11 @@
           {
             "file": "electron/main/security.ts",
             "imports": [
-              "setupContentSecurityPolicy"
+              "setupContentSecurityPolicy",
+              "installSecurityGuards",
+              "applySecurityDefaults",
+              "createAppUrlMatcher",
+              "resolveDevServerUrl"
             ],
             "typeOnly": false
           },
@@ -1520,17 +1524,29 @@
         "externalDependencies": [
           "electron"
         ],
-        "nodeDependencies": [],
+        "nodeDependencies": [
+          "path",
+          "url"
+        ],
         "internalDependencies": [],
         "exports": [
           "PRODUCTION_CSP",
           "DEVELOPMENT_CSP",
           "setupContentSecurityPolicy",
-          "ALLOWED_PERMISSIONS",
+          "SECURITY_CONFIG",
+          "AppLocation",
+          "ExternalOpener",
+          "GuardDeps",
+          "resolveDevServerUrl",
+          "createAppUrlMatcher",
+          "parseExternalUrl",
+          "isPermissionAllowed",
           "applySecurityDefaults",
-          "validateWebContentsConfig",
+          "validateWebPreferences",
           "preventNewWindows",
-          "preventUntrustedNavigation"
+          "preventUntrustedNavigation",
+          "guardWebContents",
+          "installSecurityGuards"
         ]
       },
       "electron/main/updater.ts": {
@@ -1660,6 +1676,13 @@
         ],
         "nodeDependencies": [],
         "internalDependencies": [
+          {
+            "file": "electron/main/security.ts",
+            "imports": [
+              "validateWebPreferences"
+            ],
+            "typeOnly": false
+          },
           {
             "file": "electron/main/windowState.ts",
             "imports": [
@@ -2021,7 +2044,15 @@
           "fs/promises",
           "path"
         ],
-        "internalDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "electron/main/security.ts",
+            "imports": [
+              "parseExternalUrl"
+            ],
+            "typeOnly": false
+          }
+        ],
         "exports": [
           "ShellResult",
           "showItemInFolder",
@@ -13759,15 +13790,47 @@
           {
             "file": "tests/electron/setup.ts",
             "imports": [
-              "mockApp",
               "mockBrowserWindow",
-              "mockSession",
               "resetMocks"
             ],
             "typeOnly": false
           },
           {
             "file": "electron/main/security.ts",
+            "imports": [
+              "*"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
+      "tests/electron/securityGuards.test.ts": {
+        "externalDependencies": [
+          "vitest"
+        ],
+        "nodeDependencies": [
+          "path",
+          "url"
+        ],
+        "internalDependencies": [
+          {
+            "file": "tests/electron/setup.ts",
+            "imports": [
+              "resetMocks",
+              "*"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "electron/main/security.ts",
+            "imports": [
+              "*"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "electron/ipc/shellHandlers.ts",
             "imports": [
               "*"
             ],
@@ -15681,11 +15744,11 @@
     }
   },
   "statistics": {
-    "totalTypeScriptFiles": 782,
-    "totalSourceFiles": 782,
+    "totalTypeScriptFiles": 783,
+    "totalSourceFiles": 783,
     "totalModules": 4,
-    "totalLinesOfCode": 176968,
-    "totalExports": 3338,
+    "totalLinesOfCode": 177716,
+    "totalExports": 3347,
     "entryRoots": 4,
     "reachableFiles": 43,
     "dormantFiles": 507,
@@ -15695,16 +15758,16 @@
     "typeOnlyCircularDeps": 3,
     "totalTypeOnlyImports": 91,
     "noImporterFileCount": 242,
-    "unusedExportsCount": 1299,
+    "unusedExportsCount": 1298,
     "circularDepsTruncated": false,
     "runtimeCyclicComponents": 0,
     "typeOnlyCyclicComponents": 1,
     "runtimeFilesInCycles": 0,
     "typeOnlyFilesInCycles": 4,
     "totalClasses": 68,
-    "totalInterfaces": 678,
-    "totalFunctions": 1424,
-    "totalTypeGuards": 61,
+    "totalInterfaces": 680,
+    "totalFunctions": 1430,
+    "totalTypeGuards": 62,
     "totalEnums": 3,
     "totalConstants": 222,
     "totalReExports": 759

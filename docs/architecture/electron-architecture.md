@@ -157,7 +157,7 @@ The default window options in `electron/main/windowManager.ts` use the same valu
 
 `electron/main/security.ts` defines two policies. `setupContentSecurityPolicy(window, isDev)` uses `DEVELOPMENT_CSP` when `isDev` is true. In all other cases, it uses `PRODUCTION_CSP`. The function adds the policy to the response headers of each request for the window.
 
-The production policy is this array, from lines 22 to 38:
+The production policy is this array, from lines 25 to 41:
 
 ```typescript
 export const PRODUCTION_CSP = [
@@ -204,9 +204,19 @@ The entry point sets these headers for all sessions. Lines 169 to 179 of `electr
 - `electron/ipc/pathSandbox.ts` limits file access to approved paths. See [IPC Patterns](ipc-patterns.md).
 - `electron-builder.yml` enables the hardened runtime and notarization for macOS builds.
 
-### Security Functions Without Callers
+### Web Content Guards
 
-`electron/main/security.ts` exports `applySecurityDefaults`, `validateWebContentsConfig`, `preventNewWindows`, and `preventUntrustedNavigation`. No file in `electron/` or `src/` calls these functions.
+`electron/main/security.ts` guards every web contents of the app. `installSecurityGuards` registers a listener for `web-contents-created` before the app is ready. The listener runs for each window, including a window that the app creates later. `applySecurityDefaults` sets the permission handlers of the default session after the app is ready.
+
+| Guard | Rule |
+|---|---|
+| `window.open` and `target="_blank"` | The app creates no window. A URL with the scheme http, https or mailto opens outside the app. Every other URL is denied. |
+| Navigation (`will-navigate`, `will-frame-navigate`, `will-redirect`) | The app can navigate only to its own page. A main-frame navigation to an http, https or mailto URL opens outside the app instead. |
+| `webview` | A `webview` cannot attach. |
+| Devices | The app grants no HID, USB or serial device permission, and no device picker opens. |
+| Permissions | The request handler and the check handler deny every permission that is not in `SECURITY_CONFIG.permissions`. Only the app page can get a permission. |
+
+`SECURITY_CONFIG` holds the allowed external schemes and the allowed permissions. Each permission names the code that needs it. The app page is the built `index.html` file, or the exact origin of the dev server in a dev run. `parseExternalUrl` uses the URL parser. It rejects a URL with credentials. It rejects a URL of more than 2048 characters. It rejects a mailto URL with a query key other than `to`, `cc`, `bcc`, `subject` or `body`. `openExternalUrl` in `electron/shell.ts` uses the same function. A packaged build ignores `VITE_DEV_SERVER_URL`. `validateWebPreferences` logs a warning when the web preferences of a new window are not secure. A web contents has no method that returns its preferences, so `WindowManager.createWindow` runs the check on the options before it creates the window.
 
 ## IPC Communication
 

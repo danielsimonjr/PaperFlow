@@ -6,6 +6,7 @@
  */
 
 import { BrowserWindow, BrowserWindowConstructorOptions, screen } from 'electron';
+import { validateWebPreferences } from './security';
 import { WindowState, loadWindowState, saveWindowState, getDefaultWindowState } from './windowState';
 
 /**
@@ -75,6 +76,7 @@ export class WindowManager {
       height: validatedBounds.height,
     };
 
+    validateWebPreferences(windowOptions.webPreferences);
     const window = new BrowserWindow(windowOptions);
 
     // Track the window

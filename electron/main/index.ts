@@ -10,7 +10,13 @@ import path from 'path';
 import { fileURLToPath } from 'url';
 import { WindowManager } from './windowManager';
 import { setupLifecycle, requestSingleInstanceLock } from './lifecycle';
-import { setupContentSecurityPolicy } from './security';
+import {
+  setupContentSecurityPolicy,
+  installSecurityGuards,
+  applySecurityDefaults,
+  createAppUrlMatcher,
+  resolveDevServerUrl,
+} from './security';
 import { setupIpcHandlers } from '../ipc/handlers';
 import { IPC_CHANNELS } from '../ipc/channels';
 import { initializeUpdater, cleanupUpdater } from './updater';
@@ -48,7 +54,8 @@ const PRELOAD_PATH = path.join(__dirname, '../preload/index.cjs');
 
 // Environment flags
 const isDev = !app.isPackaged;
-const VITE_DEV_SERVER_URL = process.env['VITE_DEV_SERVER_URL'];
+// One value for loadURL and for the app origin. A packaged build ignores the environment value.
+const DEV_SERVER_URL = resolveDevServerUrl(app.isPackaged, process.env['VITE_DEV_SERVER_URL']);
 
 // Global references
 let windowManager: WindowManager | null = null;
@@ -75,8 +82,8 @@ async function createMainWindow(): Promise<BrowserWindow> {
   setupContentSecurityPolicy(mainWindow, isDev);
 
   // Load the app
-  if (VITE_DEV_SERVER_URL) {
-    await mainWindow.loadURL(VITE_DEV_SERVER_URL);
+  if (DEV_SERVER_URL) {
+    await mainWindow.loadURL(DEV_SERVER_URL);
     // Open DevTools in development
     if (isDev) {
       mainWindow.webContents.openDevTools();
@@ -162,8 +169,19 @@ async function initialize(): Promise<void> {
   // Set up app lifecycle handlers
   setupLifecycle(app, windowManager);
 
+  // Guard every web contents that the app creates, from the first window on. The listener also
+  // covers a window or a hidden window that the app creates later.
+  const appLocation = {
+    devServerUrl: DEV_SERVER_URL,
+    indexHtmlPath: path.join(DIST_PATH, 'index.html'),
+  };
+  installSecurityGuards(appLocation);
+
   // Wait for app ready
   await app.whenReady();
+
+  // Deny every permission that the app does not use, on the default session.
+  applySecurityDefaults(createAppUrlMatcher(appLocation));
 
   // Set up security headers for all sessions
   session.defaultSession.webRequest.onHeadersReceived((details, callback) => {

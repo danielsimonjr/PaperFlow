@@ -5,6 +5,17 @@ Sprint-level planning lives in `docs/planning/sprints/PHASE_X_SPRINT_Y_TODO.json
 
 ## Open
 
+- [ ] **Give the CI jobs a `timeout-minutes`.** `.github/workflows/cross-platform.yml` (and the other
+  workflows) set no `timeout-minutes`, so a hung E2E step runs until the 6-hour default. A broken window
+  creation made the three Electron E2E jobs run for 45 minutes. Set a limit per job (about 20 minutes for
+  the E2E jobs).
+
+- [x] **Wire the Electron security defaults.** `applySecurityDefaults`, `preventNewWindows` and
+  `preventUntrustedNavigation` have no caller, so the app sets no permission handler and no guard for
+  popups or navigation. Install them for every web contents; open only http, https and mailto links
+  outside the app; deny every other scheme and every navigation away from the app; deny permissions
+  that the app does not use.
+
 - [x] **Remove the redaction feature that cannot redact.** Remove `redactionStore`, `src/lib/redaction`,
   `src/components/redaction`, their tests and the docs that claim content removal. Keep the policy and
   license feature names.

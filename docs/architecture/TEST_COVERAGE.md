@@ -9,15 +9,15 @@
 | Metric | Count |
 |--------|-------|
 | Total Source Files | 549 |
-| Total Test Files | 210 |
-| Source Files with Tests | 14 |
-| Source Files without Tests | 535 |
-| Coverage (raw, direct-import) | **2.6%** |
+| Total Test Files | 211 |
+| Source Files with Tests | 15 |
+| Source Files without Tests | 534 |
+| Coverage (raw, direct-import) | **2.7%** |
 ---
 
 ## Source Files Not Imported By A Test
 
-The following 535 source files are not directly imported by any test file:
+The following 534 source files are not directly imported by any test file:
 
 ### root/
 
@@ -61,7 +61,6 @@ The following 535 source files are not directly imported by any test file:
 - `electron/ipc/menuHandlers.ts` → Expected test: `tests/unit/ipc/menuHandlers.test.ts`
 - `electron/ipc/notificationHandlers.ts` → Expected test: `tests/unit/ipc/notificationHandlers.test.ts`
 - `electron/ipc/printHandlers.ts` → Expected test: `tests/unit/ipc/printHandlers.test.ts`
-- `electron/ipc/shellHandlers.ts` → Expected test: `tests/unit/ipc/shellHandlers.test.ts`
 - `electron/ipc/storageHandlers.ts` → Expected test: `tests/unit/ipc/storageHandlers.test.ts`
 
 ### main/
@@ -622,8 +621,9 @@ The following 535 source files are not directly imported by any test file:
 | `ipc/fileHandlers.ts` | `folderListRecursive.test.ts` |
 | `ipc/pathSandbox.ts` | `pathSandbox.test.ts` |
 | `ipc/safeStorageHandlers.ts` | `safeStorageBridge.test.ts` |
+| `ipc/shellHandlers.ts` | `securityGuards.test.ts` |
 | `ipc/types.ts` | `updater.test.ts` |
-| `main/security.ts` | `csp.test.ts`, `security.test.ts` |
+| `main/security.ts` | `csp.test.ts`, `security.test.ts`, `securityGuards.test.ts` |
 | `main/windowManager.ts` | `windowManager.test.ts` |
 | `main/windowState.ts` | `windowManager.test.ts` |
 | `electron/menuTemplate.ts` | `menu.test.ts` |
@@ -666,6 +666,7 @@ The following 535 source files are not directly imported by any test file:
 | `electron/recentFiles.test.ts` | 0 files |
 | `electron/safeStorageBridge.test.ts` | 2 files |
 | `electron/security.test.ts` | 1 files |
+| `electron/securityGuards.test.ts` | 2 files |
 | `electron/shortcuts.test.ts` | 1 files |
 | `electron/tray.test.ts` | 1 files |
 | `electron/updater.test.ts` | 1 files |

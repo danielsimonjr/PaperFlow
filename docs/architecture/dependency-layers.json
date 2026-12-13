@@ -1233,7 +1233,14 @@
             ]
           }
         ],
-        "internalDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "./main/security",
+            "imports": [
+              "parseExternalUrl"
+            ]
+          }
+        ],
         "workspaceDependencies": [],
         "exports": [
           "showItemInFolder",
@@ -2601,7 +2608,11 @@
           {
             "file": "./security",
             "imports": [
-              "setupContentSecurityPolicy"
+              "setupContentSecurityPolicy",
+              "installSecurityGuards",
+              "applySecurityDefaults",
+              "createAppUrlMatcher",
+              "resolveDevServerUrl"
             ]
           },
           {
@@ -3170,34 +3181,71 @@
             "imports": [
               "app",
               "BrowserWindow",
-              "session"
+              "session",
+              "shell"
+            ]
+          },
+          {
+            "package": "electron",
+            "imports": [
+              "WebContents",
+              "WebPreferences"
             ]
           }
         ],
-        "nodeDependencies": [],
+        "nodeDependencies": [
+          {
+            "module": "path",
+            "imports": [
+              "default"
+            ]
+          },
+          {
+            "module": "url",
+            "imports": [
+              "fileURLToPath"
+            ]
+          }
+        ],
         "internalDependencies": [],
         "workspaceDependencies": [],
         "exports": [
           "PRODUCTION_CSP",
           "DEVELOPMENT_CSP",
           "setupContentSecurityPolicy",
-          "ALLOWED_PERMISSIONS",
+          "SECURITY_CONFIG",
+          "resolveDevServerUrl",
+          "createAppUrlMatcher",
+          "parseExternalUrl",
+          "isPermissionAllowed",
           "applySecurityDefaults",
-          "validateWebContentsConfig",
+          "validateWebPreferences",
           "preventNewWindows",
-          "preventUntrustedNavigation"
+          "preventUntrustedNavigation",
+          "guardWebContents",
+          "installSecurityGuards"
+        ],
+        "interfaces": [
+          "AppLocation",
+          "GuardDeps"
         ],
         "functions": [
           "setupContentSecurityPolicy",
+          "resolveDevServerUrl",
+          "createAppUrlMatcher",
+          "parseExternalUrl",
+          "isPermissionAllowed",
           "applySecurityDefaults",
-          "validateWebContentsConfig",
+          "validateWebPreferences",
           "preventNewWindows",
-          "preventUntrustedNavigation"
+          "preventUntrustedNavigation",
+          "guardWebContents",
+          "installSecurityGuards"
         ],
         "constants": [
           "PRODUCTION_CSP",
           "DEVELOPMENT_CSP",
-          "ALLOWED_PERMISSIONS"
+          "SECURITY_CONFIG"
         ]
       },
       "electron/main/updater.ts": {
@@ -3449,6 +3497,12 @@
         ],
         "nodeDependencies": [],
         "internalDependencies": [
+          {
+            "file": "./security",
+            "imports": [
+              "validateWebPreferences"
+            ]
+          },
           {
             "file": "./windowState",
             "imports": [
