@@ -380,14 +380,6 @@ The file that exports `LockedSettingBadge` also exports `withLockCheck`.
 | `PageRangeSelector` | `onRangeChange` | `useDocumentStore` |
 | `PreprocessingOptions` | None | `useOCRStore` |
 
-### Redaction (`src/components/redaction/`)
-
-| Component | Props | Store hooks |
-|---|---|---|
-| `PatternSearchDialog` | `isOpen?`, `onClose?`, `onPatternsSelected?` | None |
-| `RedactionToolbar` | `onToolSelect?`, `onApplyRedactions?`, `canApply?`, `activeTool?` | None |
-| `RedactionVerify` | `pendingCount?`, `appliedCount?`, `onVerify?`, `isVerifying?`, `verificationResult?` | None |
-
 ### Lazy-loaded components (`src/components/lazy/`)
 
 | Export | Loads |
@@ -527,7 +519,6 @@ interface SettingsState {
 | `textStore` | Text box editing | `textBoxes`, `selectedId` |
 | `ocrStore` | OCR results and progress | `results`, `isProcessing` |
 | `formDesignerStore` | Form designer mode and fields | `isDesignMode`, `selectedFieldIds` |
-| `redactionStore` | Redaction marks and search results | `marks`, `searchResults` |
 | `comparisonStore` | Document comparison | `result`, `viewMode` |
 | `batchStore` | Batch operation queue | `operations`, `results` |
 | `recentFilesStore` | Recently opened files | `recentFiles` |

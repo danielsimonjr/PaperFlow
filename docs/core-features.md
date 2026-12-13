@@ -38,4 +38,4 @@ These modules stay in the repository. The default app does not load them. Each o
 
 ## What stays out of the core
 
-Form filling, text editing, OCR, redaction, stamps, shapes, and page merge or split remain in the codebase. They are not part of the core catalog above, and they are not in the optional-module list. Later work can move more of them behind the same flag mechanism. Do not delete them to make the core look smaller.
+Form filling, text editing, OCR, stamps, shapes, and page merge or split remain in the codebase. They are not part of the core catalog above, and they are not in the optional-module list. Later work can move more of them behind the same flag mechanism. Do not delete them to make the core look smaller.

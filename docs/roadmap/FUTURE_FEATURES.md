@@ -33,7 +33,7 @@ Focus: Core editing experience that's immediately better than Adobe for common t
 ### Phase 2 Features
 - [x] OCR for scanned documents (50+ languages)
 - [x] Form creation and designer
-- [x] Redaction tools (true redaction, pattern search)
+- [ ] Redaction tools (not implemented)
 - [x] Document comparison (side-by-side, overlay)
 - [x] Batch processing (watermarks, headers/footers, Bates numbering)
 

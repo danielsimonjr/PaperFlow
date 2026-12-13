@@ -9307,114 +9307,6 @@
           "Orientation"
         ]
       },
-      "src/components/redaction/PatternSearchDialog.tsx": {
-        "description": "PatternSearchDialog - Dialog for searching patterns in the document",
-        "externalDependencies": [
-          {
-            "package": "react",
-            "imports": [
-              "default"
-            ]
-          }
-        ],
-        "nodeDependencies": [],
-        "internalDependencies": [],
-        "workspaceDependencies": [],
-        "exports": [
-          "PatternSearchDialog"
-        ],
-        "interfaces": [
-          "PatternSearchDialogProps"
-        ],
-        "functions": [
-          "PatternSearchDialog"
-        ]
-      },
-      "src/components/redaction/RedactionToolbar.tsx": {
-        "description": "RedactionToolbar - Toolbar with redaction tools including mark area,",
-        "externalDependencies": [
-          {
-            "package": "react",
-            "imports": [
-              "default"
-            ]
-          }
-        ],
-        "nodeDependencies": [],
-        "internalDependencies": [],
-        "workspaceDependencies": [],
-        "exports": [
-          "RedactionToolbar"
-        ],
-        "interfaces": [
-          "RedactionToolbarProps"
-        ],
-        "functions": [
-          "RedactionToolbar"
-        ]
-      },
-      "src/components/redaction/RedactionVerify.tsx": {
-        "description": "RedactionVerify - Verification panel showing redaction status,",
-        "externalDependencies": [
-          {
-            "package": "react",
-            "imports": [
-              "default"
-            ]
-          }
-        ],
-        "nodeDependencies": [],
-        "internalDependencies": [],
-        "workspaceDependencies": [],
-        "exports": [
-          "RedactionVerify"
-        ],
-        "interfaces": [
-          "RedactionVerifyProps"
-        ],
-        "functions": [
-          "RedactionVerify"
-        ]
-      },
-      "src/components/redaction/index.ts": {
-        "description": "Package entry point for redaction (re-exports 3 symbols)",
-        "externalDependencies": [],
-        "nodeDependencies": [],
-        "internalDependencies": [
-          {
-            "file": "./RedactionToolbar",
-            "imports": [
-              "RedactionToolbar"
-            ],
-            "reExport": true
-          },
-          {
-            "file": "./PatternSearchDialog",
-            "imports": [
-              "PatternSearchDialog"
-            ],
-            "reExport": true
-          },
-          {
-            "file": "./RedactionVerify",
-            "imports": [
-              "RedactionVerify"
-            ],
-            "reExport": true
-          }
-        ],
-        "workspaceDependencies": [],
-        "exports": [
-          "RedactionToolbar",
-          "PatternSearchDialog",
-          "RedactionVerify"
-        ],
-        "reExported": [
-          "RedactionToolbar",
-          "PatternSearchDialog",
-          "RedactionVerify"
-        ]
-      },
       "src/components/scanner/BatchScanWorkflow.tsx": {
         "description": "Batch Scan Workflow Component",
         "externalDependencies": [
@@ -19998,332 +19890,6 @@
           "VIRTUAL_PRINTER_INFO"
         ]
       },
-      "src/lib/redaction/index.ts": {
-        "description": "Redaction Module",
-        "externalDependencies": [],
-        "nodeDependencies": [],
-        "internalDependencies": [
-          {
-            "file": "./types",
-            "imports": [
-              "Rect",
-              "RedactionType",
-              "RedactionStatus",
-              "RedactionMark",
-              "RedactionPattern",
-              "PatternMatch",
-              "RedactionOptions",
-              "VerificationResult",
-              "VerificationIssue",
-              "AuditLogEntry",
-              "RedactionReport"
-            ],
-            "reExport": true,
-            "typeOnly": true
-          },
-          {
-            "file": "./types",
-            "imports": [
-              "DEFAULT_REDACTION_OPTIONS",
-              "DEFAULT_OVERLAY_COLORS"
-            ],
-            "reExport": true
-          },
-          {
-            "file": "./patternMatcher",
-            "imports": [
-              "BUILT_IN_PATTERNS",
-              "getAllPatterns",
-              "getPatternsByCategory",
-              "getPatternById",
-              "createCustomPattern",
-              "validatePattern",
-              "findPatternMatches",
-              "findAllPatternMatches",
-              "findTextMatches",
-              "getMatchStatistics"
-            ],
-            "reExport": true
-          },
-          {
-            "file": "./redactionEngine",
-            "imports": [
-              "createAreaMark",
-              "createTextMark",
-              "createPatternMarks",
-              "updateMarkOptions",
-              "markAsApplied",
-              "groupMarksByPage",
-              "sortMarksByPosition",
-              "rectsOverlap",
-              "mergeOverlappingMarks",
-              "createAuditEntry",
-              "generateReport",
-              "exportMarksToJSON",
-              "importMarksFromJSON",
-              "calculateMarkStatistics"
-            ],
-            "reExport": true
-          },
-          {
-            "file": "./redactionVerify",
-            "imports": [
-              "verifyRedactions",
-              "checkHiddenText",
-              "verifyMetadataScrubbing",
-              "createVerificationChecklist",
-              "generateVerificationReport"
-            ],
-            "reExport": true
-          }
-        ],
-        "workspaceDependencies": [],
-        "exports": [
-          "Rect",
-          "RedactionType",
-          "RedactionStatus",
-          "RedactionMark",
-          "RedactionPattern",
-          "PatternMatch",
-          "RedactionOptions",
-          "VerificationResult",
-          "VerificationIssue",
-          "AuditLogEntry",
-          "RedactionReport",
-          "DEFAULT_REDACTION_OPTIONS",
-          "DEFAULT_OVERLAY_COLORS",
-          "BUILT_IN_PATTERNS",
-          "getAllPatterns",
-          "getPatternsByCategory",
-          "getPatternById",
-          "createCustomPattern",
-          "validatePattern",
-          "findPatternMatches",
-          "findAllPatternMatches",
-          "findTextMatches",
-          "getMatchStatistics",
-          "createAreaMark",
-          "createTextMark",
-          "createPatternMarks",
-          "updateMarkOptions",
-          "markAsApplied",
-          "groupMarksByPage",
-          "sortMarksByPosition",
-          "rectsOverlap",
-          "mergeOverlappingMarks",
-          "createAuditEntry",
-          "generateReport",
-          "exportMarksToJSON",
-          "importMarksFromJSON",
-          "calculateMarkStatistics",
-          "verifyRedactions",
-          "checkHiddenText",
-          "verifyMetadataScrubbing",
-          "createVerificationChecklist",
-          "generateVerificationReport"
-        ],
-        "reExported": [
-          "Rect",
-          "RedactionType",
-          "RedactionStatus",
-          "RedactionMark",
-          "RedactionPattern",
-          "PatternMatch",
-          "RedactionOptions",
-          "VerificationResult",
-          "VerificationIssue",
-          "AuditLogEntry",
-          "RedactionReport",
-          "DEFAULT_REDACTION_OPTIONS",
-          "DEFAULT_OVERLAY_COLORS",
-          "BUILT_IN_PATTERNS",
-          "getAllPatterns",
-          "getPatternsByCategory",
-          "getPatternById",
-          "createCustomPattern",
-          "validatePattern",
-          "findPatternMatches",
-          "findAllPatternMatches",
-          "findTextMatches",
-          "getMatchStatistics",
-          "createAreaMark",
-          "createTextMark",
-          "createPatternMarks",
-          "updateMarkOptions",
-          "markAsApplied",
-          "groupMarksByPage",
-          "sortMarksByPosition",
-          "rectsOverlap",
-          "mergeOverlappingMarks",
-          "createAuditEntry",
-          "generateReport",
-          "exportMarksToJSON",
-          "importMarksFromJSON",
-          "calculateMarkStatistics",
-          "verifyRedactions",
-          "checkHiddenText",
-          "verifyMetadataScrubbing",
-          "createVerificationChecklist",
-          "generateVerificationReport"
-        ]
-      },
-      "src/lib/redaction/patternMatcher.ts": {
-        "description": "Pattern Matcher",
-        "externalDependencies": [],
-        "nodeDependencies": [],
-        "internalDependencies": [
-          {
-            "file": "./types",
-            "imports": [
-              "RedactionPattern",
-              "PatternMatch"
-            ],
-            "typeOnly": true
-          }
-        ],
-        "workspaceDependencies": [],
-        "exports": [
-          "BUILT_IN_PATTERNS",
-          "getAllPatterns",
-          "getPatternsByCategory",
-          "getPatternById",
-          "createCustomPattern",
-          "validatePattern",
-          "findPatternMatches",
-          "findAllPatternMatches",
-          "findTextMatches",
-          "getMatchStatistics"
-        ],
-        "functions": [
-          "getAllPatterns",
-          "getPatternsByCategory",
-          "getPatternById",
-          "createCustomPattern",
-          "validatePattern",
-          "findPatternMatches",
-          "findAllPatternMatches",
-          "findTextMatches",
-          "getMatchStatistics"
-        ],
-        "constants": [
-          "BUILT_IN_PATTERNS"
-        ]
-      },
-      "src/lib/redaction/redactionEngine.ts": {
-        "description": "Redaction Engine",
-        "externalDependencies": [],
-        "nodeDependencies": [],
-        "internalDependencies": [
-          {
-            "file": "./types",
-            "imports": [
-              "RedactionMark",
-              "RedactionOptions",
-              "Rect",
-              "RedactionType",
-              "AuditLogEntry",
-              "RedactionReport"
-            ],
-            "typeOnly": true
-          },
-          {
-            "file": "./types",
-            "imports": [
-              "DEFAULT_REDACTION_OPTIONS"
-            ]
-          }
-        ],
-        "workspaceDependencies": [],
-        "exports": [
-          "createAreaMark",
-          "createTextMark",
-          "createPatternMarks",
-          "updateMarkOptions",
-          "markAsApplied",
-          "groupMarksByPage",
-          "sortMarksByPosition",
-          "rectsOverlap",
-          "mergeOverlappingMarks",
-          "createAuditEntry",
-          "generateReport",
-          "exportMarksToJSON",
-          "importMarksFromJSON",
-          "calculateMarkStatistics"
-        ],
-        "functions": [
-          "createAreaMark",
-          "createTextMark",
-          "createPatternMarks",
-          "updateMarkOptions",
-          "markAsApplied",
-          "groupMarksByPage",
-          "sortMarksByPosition",
-          "rectsOverlap",
-          "mergeOverlappingMarks",
-          "createAuditEntry",
-          "generateReport",
-          "exportMarksToJSON",
-          "importMarksFromJSON",
-          "calculateMarkStatistics"
-        ]
-      },
-      "src/lib/redaction/redactionVerify.ts": {
-        "description": "Redaction Verification",
-        "externalDependencies": [],
-        "nodeDependencies": [],
-        "internalDependencies": [
-          {
-            "file": "./types",
-            "imports": [
-              "VerificationResult",
-              "VerificationIssue",
-              "RedactionMark"
-            ],
-            "typeOnly": true
-          }
-        ],
-        "workspaceDependencies": [],
-        "exports": [
-          "verifyRedactions",
-          "checkHiddenText",
-          "verifyMetadataScrubbing",
-          "createVerificationChecklist",
-          "generateVerificationReport"
-        ],
-        "functions": [
-          "verifyRedactions",
-          "checkHiddenText",
-          "verifyMetadataScrubbing",
-          "createVerificationChecklist",
-          "generateVerificationReport"
-        ]
-      },
-      "src/lib/redaction/types.ts": {
-        "description": "Redaction Types",
-        "externalDependencies": [],
-        "nodeDependencies": [],
-        "internalDependencies": [],
-        "workspaceDependencies": [],
-        "exports": [
-          "DEFAULT_REDACTION_OPTIONS",
-          "DEFAULT_OVERLAY_COLORS"
-        ],
-        "interfaces": [
-          "Rect",
-          "RedactionMark",
-          "RedactionPattern",
-          "PatternMatch",
-          "RedactionOptions",
-          "VerificationResult",
-          "VerificationIssue",
-          "AuditLogEntry",
-          "RedactionReport"
-        ],
-        "constants": [
-          "DEFAULT_REDACTION_OPTIONS",
-          "DEFAULT_OVERLAY_COLORS"
-        ]
-      },
       "src/lib/scanner/documentDetection.ts": {
         "description": "Document Detection",
         "externalDependencies": [],
@@ -22013,13 +21579,6 @@
             "reExport": true
           },
           {
-            "file": "./redactionStore",
-            "imports": [
-              "useRedactionStore"
-            ],
-            "reExport": true
-          },
-          {
             "file": "./recentFilesStore",
             "imports": [
               "useRecentFilesStore"
@@ -22075,7 +21634,6 @@
           "useTextStore",
           "useOCRStore",
           "useFormDesignerStore",
-          "useRedactionStore",
           "useRecentFilesStore",
           "useUpdateStore",
           "useShortcutsStore",
@@ -22095,7 +21653,6 @@
           "useTextStore",
           "useOCRStore",
           "useFormDesignerStore",
-          "useRedactionStore",
           "useRecentFilesStore",
           "useUpdateStore",
           "useShortcutsStore",
@@ -22390,26 +21947,6 @@
         ],
         "constants": [
           "useRecentFilesStore"
-        ]
-      },
-      "src/stores/redactionStore.ts": {
-        "description": "Redaction Store",
-        "externalDependencies": [
-          {
-            "package": "zustand",
-            "imports": [
-              "create"
-            ]
-          }
-        ],
-        "nodeDependencies": [],
-        "internalDependencies": [],
-        "workspaceDependencies": [],
-        "exports": [
-          "useRedactionStore"
-        ],
-        "constants": [
-          "useRedactionStore"
         ]
       },
       "src/stores/scannerStore.ts": {
@@ -23639,10 +23176,6 @@
         "src/components/print/PrinterStatus.tsx",
         "src/components/print/ScaleOptions.tsx",
         "src/components/print/index.ts",
-        "src/components/redaction/PatternSearchDialog.tsx",
-        "src/components/redaction/RedactionToolbar.tsx",
-        "src/components/redaction/RedactionVerify.tsx",
-        "src/components/redaction/index.ts",
         "src/components/scanner/BatchScanWorkflow.tsx",
         "src/components/scanner/ColorModeSelector.tsx",
         "src/components/scanner/CropTool.tsx",
@@ -23906,11 +23439,6 @@
         "src/lib/print/printQueue.ts",
         "src/lib/print/printRenderer.ts",
         "src/lib/print/virtualPrinter.ts",
-        "src/lib/redaction/index.ts",
-        "src/lib/redaction/patternMatcher.ts",
-        "src/lib/redaction/redactionEngine.ts",
-        "src/lib/redaction/redactionVerify.ts",
-        "src/lib/redaction/types.ts",
         "src/lib/scanner/documentDetection.ts",
         "src/lib/scanner/imageCompression.ts",
         "src/lib/scanner/perspectiveCorrection.ts",
@@ -23991,7 +23519,6 @@
         "src/stores/offlineStore.ts",
         "src/stores/printStore.ts",
         "src/stores/recentFilesStore.ts",
-        "src/stores/redactionStore.ts",
         "src/stores/scannerStore.ts",
         "src/stores/securityStore.ts",
         "src/stores/settingsStore.ts",

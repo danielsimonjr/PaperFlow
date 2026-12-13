@@ -227,32 +227,6 @@ Build professional fillable forms from scratch without leaving your browser.
 4. Configure field properties (name, default value, validation)
 5. Save your fillable form
 
-## Redaction
-
-### Permanently Remove Sensitive Information
-Protect confidential data by permanently removing it from your documents.
-
-- **Permanent Removal**: Redacted content is completely and irreversibly removed from the file
-- **Pattern Search**: Find and redact common patterns like Social Security numbers, phone numbers, and email addresses
-- **Text Search**: Search for specific words or phrases to redact
-- **Visual Marking**: Mark areas to redact before applying
-- **Verification**: Confirm all redactions are complete before saving
-
-### Compliance Features
-- **Audit Logs**: Generate detailed logs of all redactions for compliance requirements
-- **Redaction Codes**: Label redactions with exemption codes (FOIA, HIPAA, etc.)
-- **Batch Redaction**: Apply the same redaction across multiple pages
-
-### How to Redact Content
-1. Open the document containing sensitive information
-2. Select **Tools > Redaction**
-3. Use **Search & Redact** for patterns or **Mark for Redaction** for manual selection
-4. Review all marked redactions
-5. Click **Apply Redactions** to permanently remove content
-6. Save the redacted document
-
-> **Important**: Redaction is permanent. Always keep a backup of the original document before redacting.
-
 ## Document Comparison
 
 ### Compare Document Versions

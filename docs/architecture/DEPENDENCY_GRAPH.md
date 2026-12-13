@@ -59,15 +59,15 @@ The codebase is organized into the following modules:
 - **public**: 1 file
 - **server/update**: 1 file
 - **root**: 4 files
-- **components**: 209 files
+- **components**: 205 files
 - **constants**: 5 files
 - **contexts**: 1 file
 - **core**: 1 file
 - **hooks**: 27 files
-- **lib**: 176 files
+- **lib**: 171 files
 - **modules**: 11 files
 - **pages**: 6 files
-- **stores**: 27 files
+- **stores**: 26 files
 - **styles**: 1 file
 - **types**: 12 files
 - **utils**: 4 files
@@ -3852,59 +3852,6 @@ The codebase is organized into the following modules:
 
 ---
 
-### `src/components/redaction/PatternSearchDialog.tsx` - PatternSearchDialog - Dialog for searching patterns in the document
-
-**External Dependencies:**
-| Package | Import |
-|---------|--------|
-| `react` | `default` |
-
-**Exports:**
-- Interfaces: `PatternSearchDialogProps`
-- Functions: `PatternSearchDialog`
-
----
-
-### `src/components/redaction/RedactionToolbar.tsx` - RedactionToolbar - Toolbar with redaction tools including mark area,
-
-**External Dependencies:**
-| Package | Import |
-|---------|--------|
-| `react` | `default` |
-
-**Exports:**
-- Interfaces: `RedactionToolbarProps`
-- Functions: `RedactionToolbar`
-
----
-
-### `src/components/redaction/RedactionVerify.tsx` - RedactionVerify - Verification panel showing redaction status,
-
-**External Dependencies:**
-| Package | Import |
-|---------|--------|
-| `react` | `default` |
-
-**Exports:**
-- Interfaces: `RedactionVerifyProps`
-- Functions: `RedactionVerify`
-
----
-
-### `src/components/redaction/index.ts` - Package entry point for redaction (re-exports 3 symbols)
-
-**Internal Dependencies:**
-| File | Imports | Type |
-|------|---------|------|
-| `./RedactionToolbar` | `RedactionToolbar` | Re-export |
-| `./PatternSearchDialog` | `PatternSearchDialog` | Re-export |
-| `./RedactionVerify` | `RedactionVerify` | Re-export |
-
-**Exports:**
-- Re-exports: `RedactionToolbar`, `PatternSearchDialog`, `RedactionVerify`
-
----
-
 ### `src/components/scanner/BatchScanWorkflow.tsx` - Batch Scan Workflow Component
 
 **External Dependencies:**
@@ -7549,101 +7496,6 @@ The codebase is organized into the following modules:
 
 ---
 
-### `src/lib/redaction/index.ts` - Redaction Module
-
-**Internal Dependencies:**
-| File | Imports | Type |
-|------|---------|------|
-| `./types` | `Rect, RedactionType, RedactionStatus, RedactionMark, RedactionPattern, PatternMatch, RedactionOptions, VerificationResult, VerificationIssue, AuditLogEntry, RedactionReport` | Re-export (type-only) |
-| `./types` | `DEFAULT_REDACTION_OPTIONS, DEFAULT_OVERLAY_COLORS` | Re-export |
-| `./patternMatcher` | `BUILT_IN_PATTERNS, getAllPatterns, getPatternsByCategory, getPatternById, createCustomPattern, validatePattern, findPatternMatches, findAllPatternMatches, findTextMatches, getMatchStatistics` | Re-export |
-| `./redactionEngine` | `createAreaMark, createTextMark, createPatternMarks, updateMarkOptions, markAsApplied, groupMarksByPage, sortMarksByPosition, rectsOverlap, mergeOverlappingMarks, createAuditEntry, generateReport, exportMarksToJSON, importMarksFromJSON, calculateMarkStatistics` | Re-export |
-| `./redactionVerify` | `verifyRedactions, checkHiddenText, verifyMetadataScrubbing, createVerificationChecklist, generateVerificationReport` | Re-export |
-
-**Exports:**
-- Re-exports:
-
-  ```text
-  Rect, RedactionType, RedactionStatus, RedactionMark, RedactionPattern, PatternMatch,
-  RedactionOptions, VerificationResult, VerificationIssue, AuditLogEntry, RedactionReport,
-  DEFAULT_REDACTION_OPTIONS, DEFAULT_OVERLAY_COLORS, BUILT_IN_PATTERNS, getAllPatterns,
-  getPatternsByCategory, getPatternById, createCustomPattern, validatePattern, findPatternMatches,
-  findAllPatternMatches, findTextMatches, getMatchStatistics, createAreaMark, createTextMark,
-  createPatternMarks, updateMarkOptions, markAsApplied, groupMarksByPage, sortMarksByPosition,
-  rectsOverlap, mergeOverlappingMarks, createAuditEntry, generateReport, exportMarksToJSON,
-  importMarksFromJSON, calculateMarkStatistics, verifyRedactions, checkHiddenText,
-  verifyMetadataScrubbing, createVerificationChecklist, generateVerificationReport
-  ```
-
-
----
-
-### `src/lib/redaction/patternMatcher.ts` - Pattern Matcher
-
-**Internal Dependencies:**
-| File | Imports | Type |
-|------|---------|------|
-| `./types` | `RedactionPattern, PatternMatch` | Import (type-only) |
-
-**Exports:**
-- Functions:
-
-  ```text
-  getAllPatterns, getPatternsByCategory, getPatternById, createCustomPattern, validatePattern,
-  findPatternMatches, findAllPatternMatches, findTextMatches, getMatchStatistics
-  ```
-
-- Constants: `BUILT_IN_PATTERNS`
-
----
-
-### `src/lib/redaction/redactionEngine.ts` - Redaction Engine
-
-**Internal Dependencies:**
-| File | Imports | Type |
-|------|---------|------|
-| `./types` | `RedactionMark, RedactionOptions, Rect, RedactionType, AuditLogEntry, RedactionReport` | Import (type-only) |
-| `./types` | `DEFAULT_REDACTION_OPTIONS` | Import |
-
-**Exports:**
-- Functions:
-
-  ```text
-  createAreaMark, createTextMark, createPatternMarks, updateMarkOptions, markAsApplied,
-  groupMarksByPage, sortMarksByPosition, rectsOverlap, mergeOverlappingMarks, createAuditEntry,
-  generateReport, exportMarksToJSON, importMarksFromJSON, calculateMarkStatistics
-  ```
-
-
----
-
-### `src/lib/redaction/redactionVerify.ts` - Redaction Verification
-
-**Internal Dependencies:**
-| File | Imports | Type |
-|------|---------|------|
-| `./types` | `VerificationResult, VerificationIssue, RedactionMark` | Import (type-only) |
-
-**Exports:**
-- Functions: `verifyRedactions`, `checkHiddenText`, `verifyMetadataScrubbing`, `createVerificationChecklist`, `generateVerificationReport`
-
----
-
-### `src/lib/redaction/types.ts` - Redaction Types
-
-**Exports:**
-- Interfaces:
-
-  ```text
-  Rect, RedactionMark, RedactionPattern, PatternMatch, RedactionOptions, VerificationResult,
-  VerificationIssue, AuditLogEntry, RedactionReport
-  ```
-
-- Types: `RedactionType`, `RedactionStatus`
-- Constants: `DEFAULT_REDACTION_OPTIONS`, `DEFAULT_OVERLAY_COLORS`
-
----
-
 ### `src/lib/scanner/documentDetection.ts` - Document Detection
 
 **Internal Dependencies:**
@@ -8399,7 +8251,6 @@ The codebase is organized into the following modules:
 | `./textStore` | `useTextStore` | Re-export |
 | `./ocrStore` | `useOCRStore` | Re-export |
 | `./formDesignerStore` | `useFormDesignerStore` | Re-export |
-| `./redactionStore` | `useRedactionStore` | Re-export |
 | `./recentFilesStore` | `useRecentFilesStore` | Re-export |
 | `./updateStore` | `useUpdateStore` | Re-export |
 | `./shortcutsStore` | `useShortcutsStore` | Re-export |
@@ -8412,9 +8263,9 @@ The codebase is organized into the following modules:
 
   ```text
   useDocumentStore, useAnnotationStore, useHistoryStore, useUIStore, useSettingsStore, useFormStore,
-  useSignatureStore, useTextStore, useOCRStore, useFormDesignerStore, useRedactionStore,
-  useRecentFilesStore, useUpdateStore, useShortcutsStore, useOfflineStore, initializeOfflineListeners,
-  usePrintStore, useSecurityStore
+  useSignatureStore, useTextStore, useOCRStore, useFormDesignerStore, useRecentFilesStore,
+  useUpdateStore, useShortcutsStore, useOfflineStore, initializeOfflineListeners, usePrintStore,
+  useSecurityStore
   ```
 
 
@@ -8535,18 +8386,6 @@ The codebase is organized into the following modules:
 **Exports:**
 - Functions: `initializeRecentFiles`, `subscribeToFileOpenedEvents`
 - Constants: `useRecentFilesStore`
-
----
-
-### `src/stores/redactionStore.ts` - Redaction Store
-
-**External Dependencies:**
-| Package | Import |
-|---------|--------|
-| `zustand` | `create` |
-
-**Exports:**
-- Constants: `useRedactionStore`
 
 ---
 
@@ -8974,7 +8813,7 @@ The codebase is organized into the following modules:
 | `src/hooks/index` | 26 files | 0 files |
 | `electron/main/index` | 23 files | 0 files |
 | `electron/ipc/channels` | 0 files | 21 files |
-| `src/stores/index` | 17 files | 0 files |
+| `src/stores/index` | 16 files | 0 files |
 | `electron/ipc/types` | 0 files | 13 files |
 | `src/modules/optional/loadOptionalModule` | 8 files | 5 files |
 | `src/components/annotations/index` | 12 files | 0 files |
@@ -9124,7 +8963,7 @@ graph TD
         N54[CustomStampDialog]
         N55[DrawingAnnotation]
         N56[DrawingCanvas]
-        N57[...199 more]
+        N57[...195 more]
     end
 
     subgraph Constants
@@ -9168,7 +9007,7 @@ graph TD
         N83[batesNumber]
         N84[errorHandler]
         N85[errorReporter]
-        N86[...166 more]
+        N86[...161 more]
     end
 
     subgraph Modules
@@ -9205,7 +9044,7 @@ graph TD
         N111[formStore]
         N112[historyStore]
         N113[index]
-        N114[...17 more]
+        N114[...16 more]
     end
 
     subgraph Styles
@@ -9319,17 +9158,17 @@ graph TD
 
 | Category | Count |
 |----------|-------|
-| Total Source Files | 795 |
+| Total Source Files | 782 |
 | Subsystems | 23 |
-| Total Lines of Code | 179774 |
-| Total Exports | 3433 |
-| Total Re-exports | 805 |
+| Total Lines of Code | 176968 |
+| Total Exports | 3338 |
+| Total Re-exports | 759 |
 | Total Classes | 68 |
-| Total Interfaces | 690 |
-| Total Functions | 1455 |
+| Total Interfaces | 678 |
+| Total Functions | 1424 |
 | Total Type Guards | 61 |
 | Total Enums | 3 |
-| Type-only Imports | 95 |
+| Type-only Imports | 91 |
 | Runtime Cyclic Components | 0 |
 | Type-only Cyclic Components | 1 |
 | Files in Runtime Cycles | 0 |

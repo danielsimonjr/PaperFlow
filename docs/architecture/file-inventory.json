@@ -1,25 +1,25 @@
 {
-  "totalFiles": 795,
+  "totalFiles": 782,
   "byDisposition": {
     "reachable": 40,
     "build-entry": 3,
     "test-only": 1,
-    "orphan": 516,
-    "test": 219,
+    "orphan": 506,
+    "test": 216,
     "tool": 8,
     "config": 8,
     "bench": 0,
     "example": 0
   },
   "byArea": {
-    "src": 560,
+    "src": 550,
     "config": 8,
     "tools": 8,
-    "tests": 219
+    "tests": 216
   },
   "byPackage": {
-    "(root)": 309,
-    "paperflow": 486
+    "(root)": 306,
+    "paperflow": 476
   },
   "files": [
     {
@@ -1596,34 +1596,6 @@
       "area": "src",
       "disposition": "orphan",
       "loc": 5
-    },
-    {
-      "file": "src/components/redaction/PatternSearchDialog.tsx",
-      "package": "paperflow",
-      "area": "src",
-      "disposition": "orphan",
-      "loc": 42
-    },
-    {
-      "file": "src/components/redaction/RedactionToolbar.tsx",
-      "package": "paperflow",
-      "area": "src",
-      "disposition": "orphan",
-      "loc": 33
-    },
-    {
-      "file": "src/components/redaction/RedactionVerify.tsx",
-      "package": "paperflow",
-      "area": "src",
-      "disposition": "orphan",
-      "loc": 44
-    },
-    {
-      "file": "src/components/redaction/index.ts",
-      "package": "paperflow",
-      "area": "src",
-      "disposition": "orphan",
-      "loc": 3
     },
     {
       "file": "src/components/scanner/BatchScanWorkflow.tsx",
@@ -3292,41 +3264,6 @@
       "loc": 221
     },
     {
-      "file": "src/lib/redaction/index.ts",
-      "package": "paperflow",
-      "area": "src",
-      "disposition": "orphan",
-      "loc": 62
-    },
-    {
-      "file": "src/lib/redaction/patternMatcher.ts",
-      "package": "paperflow",
-      "area": "src",
-      "disposition": "orphan",
-      "loc": 346
-    },
-    {
-      "file": "src/lib/redaction/redactionEngine.ts",
-      "package": "paperflow",
-      "area": "src",
-      "disposition": "orphan",
-      "loc": 358
-    },
-    {
-      "file": "src/lib/redaction/redactionVerify.ts",
-      "package": "paperflow",
-      "area": "src",
-      "disposition": "orphan",
-      "loc": 316
-    },
-    {
-      "file": "src/lib/redaction/types.ts",
-      "package": "paperflow",
-      "area": "src",
-      "disposition": "orphan",
-      "loc": 195
-    },
-    {
       "file": "src/lib/scanner/documentDetection.ts",
       "package": "paperflow",
       "area": "src",
@@ -3730,7 +3667,7 @@
       "package": "paperflow",
       "area": "src",
       "disposition": "orphan",
-      "loc": 31
+      "loc": 30
     },
     {
       "file": "src/stores/kioskStore.ts",
@@ -3787,13 +3724,6 @@
       "area": "src",
       "disposition": "orphan",
       "loc": 143
-    },
-    {
-      "file": "src/stores/redactionStore.ts",
-      "package": "paperflow",
-      "area": "src",
-      "disposition": "orphan",
-      "loc": 317
     },
     {
       "file": "src/stores/scannerStore.ts",
@@ -5308,20 +5238,6 @@
       "loc": 83
     },
     {
-      "file": "tests/unit/lib/redaction/patternMatcher.test.ts",
-      "package": "(root)",
-      "area": "tests",
-      "disposition": "test",
-      "loc": 246
-    },
-    {
-      "file": "tests/unit/lib/redaction/redactionEngine.test.ts",
-      "package": "(root)",
-      "area": "tests",
-      "disposition": "test",
-      "loc": 289
-    },
-    {
       "file": "tests/unit/lib/scanner/documentDetection.test.ts",
       "package": "(root)",
       "area": "tests",
@@ -5474,13 +5390,6 @@
       "area": "tests",
       "disposition": "test",
       "loc": 399
-    },
-    {
-      "file": "tests/unit/stores/redactionStore.test.ts",
-      "package": "(root)",
-      "area": "tests",
-      "disposition": "test",
-      "loc": 554
     },
     {
       "file": "tests/unit/stores/settingsStore.test.ts",

@@ -8,7 +8,7 @@ This report lists each source file that the map census finds, with a disposition
 
 **Language**: typescript
 
-**Total files**: 795
+**Total files**: 782
 
 ## Disposition counts
 
@@ -17,29 +17,29 @@ This report lists each source file that the map census finds, with a disposition
 | `reachable` | 40 | A `src`-area file that an entry root reaches. |
 | `build-entry` | 3 | A `src`-area file that is an entry root. |
 | `test-only` | 1 | A `src`-area file that only a test reaches. |
-| `orphan` | 516 | A `src`-area file that nothing reaches. Delete it, or wire it to a root. |
-| `test` | 219 | A file in a `test/` or `tests/` folder, or a `*.test.ts` or `*.spec.ts` file. |
+| `orphan` | 506 | A `src`-area file that nothing reaches. Delete it, or wire it to a root. |
+| `test` | 216 | A file in a `test/` or `tests/` folder, or a `*.test.ts` or `*.spec.ts` file. |
 | `tool` | 8 | A file in a `tools/` or `scripts/` folder outside `src/`. |
 | `config` | 8 | A `*.config.*` file of TypeScript or JavaScript. |
 | `example` | 0 | A file in `examples/` or `docs/`. |
 | `bench` | 0 | A file in `bench/` or `benchmarks/`, or a `*.bench.*` file. |
-| **Total** | **795** | |
+| **Total** | **782** | |
 
 ## Per-area counts
 
 | Area | Files |
 | --- | --: |
 | `config` | 8 |
-| `src` | 560 |
-| `tests` | 219 |
+| `src` | 550 |
+| `tests` | 216 |
 | `tools` | 8 |
 
 ## Per-package counts
 
 | Package | Files |
 | --- | --: |
-| `(root)` | 309 |
-| `paperflow` | 486 |
+| `(root)` | 306 |
+| `paperflow` | 476 |
 
 ## All files
 
@@ -270,10 +270,6 @@ This report lists each source file that the map census finds, with a disposition
 | `src/components/print/PrinterStatus.tsx` | paperflow | src | orphan | 165 |
 | `src/components/print/ScaleOptions.tsx` | paperflow | src | orphan | 77 |
 | `src/components/print/index.ts` | paperflow | src | orphan | 5 |
-| `src/components/redaction/PatternSearchDialog.tsx` | paperflow | src | orphan | 42 |
-| `src/components/redaction/RedactionToolbar.tsx` | paperflow | src | orphan | 33 |
-| `src/components/redaction/RedactionVerify.tsx` | paperflow | src | orphan | 44 |
-| `src/components/redaction/index.ts` | paperflow | src | orphan | 3 |
 | `src/components/scanner/BatchScanWorkflow.tsx` | paperflow | src | orphan | 430 |
 | `src/components/scanner/ColorModeSelector.tsx` | paperflow | src | orphan | 155 |
 | `src/components/scanner/CropTool.tsx` | paperflow | src | orphan | 289 |
@@ -512,11 +508,6 @@ This report lists each source file that the map census finds, with a disposition
 | `src/lib/print/printQueue.ts` | paperflow | src | orphan | 380 |
 | `src/lib/print/printRenderer.ts` | paperflow | src | orphan | 317 |
 | `src/lib/print/virtualPrinter.ts` | paperflow | src | orphan | 221 |
-| `src/lib/redaction/index.ts` | paperflow | src | orphan | 62 |
-| `src/lib/redaction/patternMatcher.ts` | paperflow | src | orphan | 346 |
-| `src/lib/redaction/redactionEngine.ts` | paperflow | src | orphan | 358 |
-| `src/lib/redaction/redactionVerify.ts` | paperflow | src | orphan | 316 |
-| `src/lib/redaction/types.ts` | paperflow | src | orphan | 195 |
 | `src/lib/scanner/documentDetection.ts` | paperflow | src | orphan | 549 |
 | `src/lib/scanner/imageCompression.ts` | paperflow | src | orphan | 409 |
 | `src/lib/scanner/perspectiveCorrection.ts` | paperflow | src | orphan | 419 |
@@ -574,7 +565,7 @@ This report lists each source file that the map census finds, with a disposition
 | `src/stores/formDesignerStore.ts` | paperflow | src | orphan | 444 |
 | `src/stores/formStore.ts` | paperflow | src | orphan | 297 |
 | `src/stores/historyStore.ts` | paperflow | src | orphan | 82 |
-| `src/stores/index.ts` | paperflow | src | orphan | 31 |
+| `src/stores/index.ts` | paperflow | src | orphan | 30 |
 | `src/stores/kioskStore.ts` | paperflow | src | orphan | 576 |
 | `src/stores/lanStore.ts` | paperflow | src | orphan | 575 |
 | `src/stores/licenseStore.ts` | paperflow | src | orphan | 310 |
@@ -583,7 +574,6 @@ This report lists each source file that the map census finds, with a disposition
 | `src/stores/offlineStore.ts` | paperflow | src | orphan | 301 |
 | `src/stores/printStore.ts` | paperflow | src | orphan | 443 |
 | `src/stores/recentFilesStore.ts` | paperflow | src | orphan | 143 |
-| `src/stores/redactionStore.ts` | paperflow | src | orphan | 317 |
 | `src/stores/scannerStore.ts` | paperflow | src | orphan | 334 |
 | `src/stores/securityStore.ts` | paperflow | src | orphan | 246 |
 | `src/stores/settingsStore.ts` | paperflow | src | orphan | 255 |
@@ -800,8 +790,6 @@ This report lists each source file that the map census finds, with a disposition
 | `tests/unit/lib/print/imposition.test.ts` | (root) | tests | test | 227 |
 | `tests/unit/lib/print/pdfRenderer.test.ts` | (root) | tests | test | 153 |
 | `tests/unit/lib/print/printRenderer.test.ts` | (root) | tests | test | 83 |
-| `tests/unit/lib/redaction/patternMatcher.test.ts` | (root) | tests | test | 246 |
-| `tests/unit/lib/redaction/redactionEngine.test.ts` | (root) | tests | test | 289 |
 | `tests/unit/lib/scanner/documentDetection.test.ts` | (root) | tests | test | 305 |
 | `tests/unit/lib/scanner/scannerProvider.test.ts` | (root) | tests | test | 243 |
 | `tests/unit/lib/security/fido2Server.test.ts` | (root) | tests | test | 51 |
@@ -824,7 +812,6 @@ This report lists each source file that the map census finds, with a disposition
 | `tests/unit/stores/historyStore.test.ts` | (root) | tests | test | 173 |
 | `tests/unit/stores/nativeBatchStore.test.ts` | (root) | tests | test | 464 |
 | `tests/unit/stores/ocrStore.test.ts` | (root) | tests | test | 399 |
-| `tests/unit/stores/redactionStore.test.ts` | (root) | tests | test | 554 |
 | `tests/unit/stores/settingsStore.test.ts` | (root) | tests | test | 164 |
 | `tests/unit/stores/signatureStore.test.ts` | (root) | tests | test | 314 |
 | `tests/unit/stores/textStore.test.ts` | (root) | tests | test | 506 |

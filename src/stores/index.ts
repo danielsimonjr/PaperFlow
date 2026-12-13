@@ -17,7 +17,6 @@ export { useTextStore } from './textStore';
 // Advanced Stores (Phase 2)
 export { useOCRStore } from './ocrStore';
 export { useFormDesignerStore } from './formDesignerStore';
-export { useRedactionStore } from './redactionStore';
 
 // Desktop Stores (Phase 3)
 export { useRecentFilesStore } from './recentFilesStore';

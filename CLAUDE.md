@@ -85,7 +85,6 @@ npx vitest run -t "should load PDF"
 **Advanced Stores (Phase 2)**
 - `ocrStore`: OCR processing state and results
 - `formDesignerStore`: Form design mode state
-- `redactionStore`: Redaction marks and patterns
 - `comparisonStore`: Document comparison state
 - `batchStore`: Batch processing queue (web)
 
@@ -179,7 +178,6 @@ electron/
 
 **Advanced Modules (Phase 2)**
 - `lib/ocr/`: OCR engine, image preprocessing, language loading, batch processing, layout analysis
-- `lib/redaction/`: Pattern matching, redaction engine, verification
 - `lib/comparison/`: Text diff, comparison engine, report generation
 - `lib/batch/`: Watermarks, headers/footers, Bates numbering, PDF flattening, job queue
 - `lib/accessibility/`: PDF/UA checker, WCAG compliance, contrast calculation

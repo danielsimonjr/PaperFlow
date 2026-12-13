@@ -114,18 +114,6 @@ Saved signatures are:
 
 ## Phase 2 Security Considerations
 
-### Redaction Security
-
-PaperFlow implements true content redaction, not just visual overlays:
-
-- **True content removal**: Redacted content is permanently removed from the PDF structure, not merely covered with a black box
-- **Verification system**: After applying redactions, the system verifies that content has been completely removed from the document
-- **Metadata scrubbing**: Redaction includes removal of hidden metadata that could contain sensitive information (document properties, embedded objects, XMP data)
-- **Audit trail**: All redaction operations are logged for compliance tracking (timestamp, page, region coordinates, operator)
-- **Warning system**: Users are warned if redactions cannot be verified as complete; unverified redactions should not be considered secure
-
-**Important**: Always verify redactions before sharing documents. Use the built-in verification tool to confirm content removal.
-
 ### Form Script Security
 
 PaperFlow supports basic form calculations and validations with important security limitations:
