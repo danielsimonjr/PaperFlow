@@ -5,6 +5,14 @@ Sprint-level planning lives in `docs/planning/sprints/PHASE_X_SPRINT_Y_TODO.json
 
 ## Open
 
+- [ ] **Remove the redaction feature that cannot redact.** Remove `redactionStore`, `src/lib/redaction`,
+  `src/components/redaction`, their tests and the docs that claim content removal. Keep the policy and
+  license feature names.
+
+- [ ] **redaction: implement real content removal** (apply step that rewrites the PDF content stream
+  and strips metadata) before any UI is mounted. `docs/planning/PHASE_2_DEVELOPMENT_PLAN.md` Sprint 6
+  lists the apply step (`redactionApply.ts`) as open work. (size L)
+
 - [x] **Label the Enterprise and License optional modules as not functional in Settings.** The text says no setting reads the organization policy, and the license check gates no feature. No behaviour change.
 
 - [x] **Remove dead security code and state the known limits.** Remove the unused WebAuthn bridge,
