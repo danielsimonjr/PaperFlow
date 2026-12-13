@@ -2601,7 +2601,10 @@
           {
             "file": "./security",
             "imports": [
-              "setupContentSecurityPolicy"
+              "setupContentSecurityPolicy",
+              "installSecurityGuards",
+              "applySecurityDefaults",
+              "createAppUrlMatcher"
             ]
           },
           {
@@ -3170,34 +3173,68 @@
             "imports": [
               "app",
               "BrowserWindow",
-              "session"
+              "session",
+              "shell"
+            ]
+          },
+          {
+            "package": "electron",
+            "imports": [
+              "WebContents"
             ]
           }
         ],
-        "nodeDependencies": [],
+        "nodeDependencies": [
+          {
+            "module": "path",
+            "imports": [
+              "default"
+            ]
+          },
+          {
+            "module": "url",
+            "imports": [
+              "fileURLToPath"
+            ]
+          }
+        ],
         "internalDependencies": [],
         "workspaceDependencies": [],
         "exports": [
           "PRODUCTION_CSP",
           "DEVELOPMENT_CSP",
           "setupContentSecurityPolicy",
-          "ALLOWED_PERMISSIONS",
+          "SECURITY_CONFIG",
+          "createAppUrlMatcher",
+          "parseExternalUrl",
+          "isPermissionAllowed",
           "applySecurityDefaults",
           "validateWebContentsConfig",
           "preventNewWindows",
-          "preventUntrustedNavigation"
+          "preventUntrustedNavigation",
+          "guardWebContents",
+          "installSecurityGuards"
+        ],
+        "interfaces": [
+          "AppLocation",
+          "GuardDeps"
         ],
         "functions": [
           "setupContentSecurityPolicy",
+          "createAppUrlMatcher",
+          "parseExternalUrl",
+          "isPermissionAllowed",
           "applySecurityDefaults",
           "validateWebContentsConfig",
           "preventNewWindows",
-          "preventUntrustedNavigation"
+          "preventUntrustedNavigation",
+          "guardWebContents",
+          "installSecurityGuards"
         ],
         "constants": [
           "PRODUCTION_CSP",
           "DEVELOPMENT_CSP",
-          "ALLOWED_PERMISSIONS"
+          "SECURITY_CONFIG"
         ]
       },
       "electron/main/updater.ts": {

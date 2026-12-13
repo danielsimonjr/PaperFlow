@@ -1,7 +1,7 @@
 {
   "metadata": {
     "totalSourceFiles": 549,
-    "totalTestFiles": 210,
+    "totalTestFiles": 211,
     "testedCount": 14,
     "untestedCount": 535,
     "coveragePercent": "2.6",
@@ -628,7 +628,8 @@
     "electron/main/scanner/scannerBridge.ts": [],
     "electron/main/security.ts": [
       "tests/electron/csp.test.ts",
-      "tests/electron/security.test.ts"
+      "tests/electron/security.test.ts",
+      "tests/electron/securityGuards.test.ts"
     ],
     "electron/main/updater.ts": [],
     "electron/main/updates/differential.ts": [],
@@ -1199,6 +1200,9 @@
       "electron/ipc/safeStorageHandlers.ts"
     ],
     "tests/electron/security.test.ts": [
+      "electron/main/security.ts"
+    ],
+    "tests/electron/securityGuards.test.ts": [
       "electron/main/security.ts"
     ],
     "tests/electron/shortcuts.test.ts": [

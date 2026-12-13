@@ -9,7 +9,7 @@
 | Metric | Count |
 |--------|-------|
 | Total Source Files | 549 |
-| Total Test Files | 210 |
+| Total Test Files | 211 |
 | Source Files with Tests | 14 |
 | Source Files without Tests | 535 |
 | Coverage (raw, direct-import) | **2.6%** |
@@ -623,7 +623,7 @@ The following 535 source files are not directly imported by any test file:
 | `ipc/pathSandbox.ts` | `pathSandbox.test.ts` |
 | `ipc/safeStorageHandlers.ts` | `safeStorageBridge.test.ts` |
 | `ipc/types.ts` | `updater.test.ts` |
-| `main/security.ts` | `csp.test.ts`, `security.test.ts` |
+| `main/security.ts` | `csp.test.ts`, `security.test.ts`, `securityGuards.test.ts` |
 | `main/windowManager.ts` | `windowManager.test.ts` |
 | `main/windowState.ts` | `windowManager.test.ts` |
 | `electron/menuTemplate.ts` | `menu.test.ts` |
@@ -666,6 +666,7 @@ The following 535 source files are not directly imported by any test file:
 | `electron/recentFiles.test.ts` | 0 files |
 | `electron/safeStorageBridge.test.ts` | 2 files |
 | `electron/security.test.ts` | 1 files |
+| `electron/securityGuards.test.ts` | 1 files |
 | `electron/shortcuts.test.ts` | 1 files |
 | `electron/tray.test.ts` | 1 files |
 | `electron/updater.test.ts` | 1 files |

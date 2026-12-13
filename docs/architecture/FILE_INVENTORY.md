@@ -8,7 +8,7 @@ This report lists each source file that the map census finds, with a disposition
 
 **Language**: typescript
 
-**Total files**: 782
+**Total files**: 783
 
 ## Disposition counts
 
@@ -18,12 +18,12 @@ This report lists each source file that the map census finds, with a disposition
 | `build-entry` | 3 | A `src`-area file that is an entry root. |
 | `test-only` | 1 | A `src`-area file that only a test reaches. |
 | `orphan` | 506 | A `src`-area file that nothing reaches. Delete it, or wire it to a root. |
-| `test` | 216 | A file in a `test/` or `tests/` folder, or a `*.test.ts` or `*.spec.ts` file. |
+| `test` | 217 | A file in a `test/` or `tests/` folder, or a `*.test.ts` or `*.spec.ts` file. |
 | `tool` | 8 | A file in a `tools/` or `scripts/` folder outside `src/`. |
 | `config` | 8 | A `*.config.*` file of TypeScript or JavaScript. |
 | `example` | 0 | A file in `examples/` or `docs/`. |
 | `bench` | 0 | A file in `bench/` or `benchmarks/`, or a `*.bench.*` file. |
-| **Total** | **782** | |
+| **Total** | **783** | |
 
 ## Per-area counts
 
@@ -31,14 +31,14 @@ This report lists each source file that the map census finds, with a disposition
 | --- | --: |
 | `config` | 8 |
 | `src` | 550 |
-| `tests` | 216 |
+| `tests` | 217 |
 | `tools` | 8 |
 
 ## Per-package counts
 
 | Package | Files |
 | --- | --: |
-| `(root)` | 306 |
+| `(root)` | 307 |
 | `paperflow` | 476 |
 
 ## All files
@@ -75,7 +75,7 @@ This report lists each source file that the map census finds, with a disposition
 | `electron/linuxLauncher.ts` | (root) | src | orphan | 250 |
 | `electron/main/fileLock.ts` | (root) | src | orphan | 305 |
 | `electron/main/folderWatcher.ts` | (root) | src | orphan | 317 |
-| `electron/main/index.ts` | (root) | src | build-entry | 351 |
+| `electron/main/index.ts` | (root) | src | build-entry | 367 |
 | `electron/main/lifecycle.ts` | (root) | src | reachable | 173 |
 | `electron/main/networkStatus.ts` | (root) | src | orphan | 267 |
 | `electron/main/print/printDialog.ts` | (root) | src | orphan | 209 |
@@ -87,7 +87,7 @@ This report lists each source file that the map census finds, with a disposition
 | `electron/main/print/spoolerIntegration.ts` | (root) | src | orphan | 249 |
 | `electron/main/print/types.ts` | (root) | src | orphan | 311 |
 | `electron/main/scanner/scannerBridge.ts` | (root) | src | orphan | 282 |
-| `electron/main/security.ts` | (root) | src | reachable | 229 |
+| `electron/main/security.ts` | (root) | src | reachable | 421 |
 | `electron/main/updater.ts` | (root) | src | reachable | 429 |
 | `electron/main/updates/differential.ts` | (root) | src | orphan | 186 |
 | `electron/main/watcherOptimizations.ts` | (root) | src | orphan | 304 |
@@ -633,7 +633,8 @@ This report lists each source file that the map census finds, with a disposition
 | `tests/electron/platform.test.ts` | (root) | tests | test | 200 |
 | `tests/electron/recentFiles.test.ts` | (root) | tests | test | 241 |
 | `tests/electron/safeStorageBridge.test.ts` | (root) | tests | test | 189 |
-| `tests/electron/security.test.ts` | (root) | tests | test | 134 |
+| `tests/electron/security.test.ts` | (root) | tests | test | 70 |
+| `tests/electron/securityGuards.test.ts` | (root) | tests | test | 414 |
 | `tests/electron/setup.ts` | (root) | tests | test | 204 |
 | `tests/electron/shortcuts.test.ts` | (root) | tests | test | 312 |
 | `tests/electron/tray.test.ts` | (root) | tests | test | 269 |

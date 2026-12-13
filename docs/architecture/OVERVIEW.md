@@ -885,7 +885,7 @@ Check: `repo-tools check . --docs=docs/architecture`
 
 | Claim | Value | Source |
 |---|---|---|
-| totalFiles | 782 | repo-tools map (file-inventory.json, whole repository: TypeScript and JavaScript source files) |
+| totalFiles | 783 | repo-tools map (file-inventory.json, whole repository: TypeScript and JavaScript source files) |
 
 The per-folder file counts in the Directory Structure section come from the same `file-inventory.json`. They are not `repo-tools check` metrics.
 

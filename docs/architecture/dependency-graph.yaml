@@ -2,9 +2,9 @@ metadata:
   name: paperflow
   schemaVersion: 2.0.0
   language: typescript
-  totalFiles: 782
+  totalFiles: 783
   totalModules: 4
-  totalExports: 3338
+  totalExports: 3346
 modules:
   src:
     cli/config-schema-check.ts:
@@ -795,6 +795,9 @@ modules:
         - file: electron/main/security.ts
           imports:
             - setupContentSecurityPolicy
+            - installSecurityGuards
+            - applySecurityDefaults
+            - createAppUrlMatcher
           typeOnly: false
         - file: electron/ipc/handlers.ts
           imports:
@@ -1093,17 +1096,27 @@ modules:
     electron/main/security.ts:
       externalDependencies:
         - electron
-      nodeDependencies: []
+      nodeDependencies:
+        - path
+        - url
       internalDependencies: []
       exports:
         - PRODUCTION_CSP
         - DEVELOPMENT_CSP
         - setupContentSecurityPolicy
-        - ALLOWED_PERMISSIONS
+        - SECURITY_CONFIG
+        - AppLocation
+        - ExternalOpener
+        - GuardDeps
+        - createAppUrlMatcher
+        - parseExternalUrl
+        - isPermissionAllowed
         - applySecurityDefaults
         - validateWebContentsConfig
         - preventNewWindows
         - preventUntrustedNavigation
+        - guardWebContents
+        - installSecurityGuards
     electron/main/updater.ts:
       externalDependencies:
         - electron
@@ -10394,8 +10407,24 @@ modules:
       internalDependencies:
         - file: tests/electron/setup.ts
           imports:
-            - mockApp
             - mockBrowserWindow
+            - resetMocks
+          typeOnly: false
+        - file: electron/main/security.ts
+          imports:
+            - '*'
+          typeOnly: false
+      exports: []
+    tests/electron/securityGuards.test.ts:
+      externalDependencies:
+        - vitest
+      nodeDependencies:
+        - path
+        - url
+      internalDependencies:
+        - file: tests/electron/setup.ts
+          imports:
+            - mockApp
             - mockSession
             - resetMocks
           typeOnly: false
@@ -11899,11 +11928,11 @@ modules:
       internalDependencies: []
       exports: []
 statistics:
-  totalTypeScriptFiles: 782
-  totalSourceFiles: 782
+  totalTypeScriptFiles: 783
+  totalSourceFiles: 783
   totalModules: 4
-  totalLinesOfCode: 176968
-  totalExports: 3338
+  totalLinesOfCode: 177526
+  totalExports: 3346
   entryRoots: 4
   reachableFiles: 43
   dormantFiles: 507
@@ -11920,9 +11949,9 @@ statistics:
   runtimeFilesInCycles: 0
   typeOnlyFilesInCycles: 4
   totalClasses: 68
-  totalInterfaces: 678
-  totalFunctions: 1424
-  totalTypeGuards: 61
+  totalInterfaces: 680
+  totalFunctions: 1429
+  totalTypeGuards: 62
   totalEnums: 3
   totalConstants: 222
   totalReExports: 759

@@ -29,7 +29,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Security
 
-- `WebAuthnBridge.setupProtocolHandler` no longer grants every permission. Its handler replaces the session handler of `applySecurityDefaults`, so it now grants `usb` and `hid` plus the shared `ALLOWED_PERMISSIONS` list (exported from `electron/main/security.ts`) and denies the rest. New test `tests/electron/webauthnPermissions.test.ts`.
+- **The Electron security defaults now run.** `applySecurityDefaults`, `preventNewWindows` and `preventUntrustedNavigation` had no caller, so the app set no permission handler and no guard for popups or navigation. The main process now guards every web contents, including a window created after startup (`app.on('web-contents-created')`).
+  - **Links and popups:** `window.open` and `target="_blank"` never create an Electron window. An http, https or mailto link opens in the system browser or mail client. Every other scheme (file, javascript, data, blob, paperflow, tel), a URL with credentials and a malformed URL are blocked.
+  - **Navigation:** navigation away from the app (will-navigate, will-frame-navigate, will-redirect) is blocked. The app may navigate only to its own page: the built index file, or the exact origin of the dev server in a dev run. An http, https or mailto target of a main-frame navigation opens outside the app instead. A `webview` cannot attach.
+  - **Permissions:** the request handler and the check handler deny every permission unless it is listed in `SECURITY_CONFIG` (`electron/main/security.ts`), and only for the app page. The listed permissions are clipboard write, video-only camera access (camera signature) and fullscreen (kiosk). Clipboard read, notifications, audio, geolocation, HID, USB, pointer lock and every other permission are denied.
+  - **Changed in `applySecurityDefaults`:** it no longer sets a certificate handler (the old handler returned error `-2` for every certificate of a packaged app, and accepted every certificate in a dev run) and no longer filters requests (the filter blocked every host except three CDNs, including the update feed). Chromium verifies every certificate. The Content Security Policy is unchanged.
 
 
 ### Security

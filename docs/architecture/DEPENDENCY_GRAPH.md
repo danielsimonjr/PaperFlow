@@ -1114,7 +1114,7 @@ The codebase is organized into the following modules:
 |------|---------|------|
 | `./windowManager` | `WindowManager` | Import |
 | `./lifecycle` | `setupLifecycle, requestSingleInstanceLock` | Import |
-| `./security` | `setupContentSecurityPolicy` | Import |
+| `./security` | `setupContentSecurityPolicy, installSecurityGuards, applySecurityDefaults, createAppUrlMatcher` | Import |
 | `../ipc/handlers` | `setupIpcHandlers` | Import |
 | `../ipc/channels` | `IPC_CHANNELS` | Import |
 | `./updater` | `initializeUpdater, cleanupUpdater` | Import |
@@ -1363,11 +1363,27 @@ The codebase is organized into the following modules:
 **External Dependencies:**
 | Package | Import |
 |---------|--------|
-| `electron` | `app, BrowserWindow, session` |
+| `electron` | `app, BrowserWindow, session, shell` |
+| `electron` | `WebContents` |
+
+**Node.js Built-in Dependencies:**
+| Module | Import |
+|--------|--------|
+| `path` | `default` |
+| `url` | `fileURLToPath` |
 
 **Exports:**
-- Functions: `setupContentSecurityPolicy`, `applySecurityDefaults`, `validateWebContentsConfig`, `preventNewWindows`, `preventUntrustedNavigation`
-- Constants: `PRODUCTION_CSP`, `DEVELOPMENT_CSP`, `ALLOWED_PERMISSIONS`
+- Interfaces: `AppLocation`, `GuardDeps`
+- Types: `ExternalOpener`
+- Functions:
+
+  ```text
+  setupContentSecurityPolicy, createAppUrlMatcher, parseExternalUrl, isPermissionAllowed,
+  applySecurityDefaults, validateWebContentsConfig, preventNewWindows, preventUntrustedNavigation,
+  guardWebContents, installSecurityGuards
+  ```
+
+- Constants: `PRODUCTION_CSP`, `DEVELOPMENT_CSP`, `SECURITY_CONFIG`
 
 ---
 
@@ -9158,15 +9174,15 @@ graph TD
 
 | Category | Count |
 |----------|-------|
-| Total Source Files | 782 |
+| Total Source Files | 783 |
 | Subsystems | 23 |
-| Total Lines of Code | 176968 |
-| Total Exports | 3338 |
+| Total Lines of Code | 177526 |
+| Total Exports | 3346 |
 | Total Re-exports | 759 |
 | Total Classes | 68 |
-| Total Interfaces | 678 |
-| Total Functions | 1424 |
-| Total Type Guards | 61 |
+| Total Interfaces | 680 |
+| Total Functions | 1429 |
+| Total Type Guards | 62 |
 | Total Enums | 3 |
 | Type-only Imports | 91 |
 | Runtime Cyclic Components | 0 |

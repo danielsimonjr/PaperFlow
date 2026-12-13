@@ -1,12 +1,12 @@
 /**
  * Security configuration tests
  *
- * Covers CSP hardening (no script-src unsafe-inline/unsafe-eval in production)
- * and certificate verification gating on app.isPackaged (not NODE_ENV).
+ * Covers CSP hardening (no script-src unsafe-inline/unsafe-eval in production);
+ * (certificate handling is covered in securityGuards.test.ts: the app sets no certificate handler).
  */
 
 import { describe, it, expect, beforeEach, vi } from 'vitest';
-import { mockApp, mockBrowserWindow, mockSession, resetMocks } from './setup';
+import { mockBrowserWindow, resetMocks } from './setup';
 
 // Re-import the module under test fresh per describe block.
 async function importSecurity() {
@@ -66,69 +66,5 @@ describe('Production CSP', () => {
   it('development CSP is permissive (smoke check that dev/prod differ)', () => {
     expect(capturedDevHeaders).toMatch(/'unsafe-eval'/);
     expect(capturedHeaders).not.toMatch(/'unsafe-eval'/);
-  });
-});
-
-describe('Certificate verification gating', () => {
-  beforeEach(() => {
-    resetMocks();
-  });
-
-  it('accepts all certs when app.isPackaged is false (dev)', async () => {
-    mockApp.isPackaged = false;
-    let capturedCallback: ((code: number) => void) | undefined;
-    mockSession.defaultSession.setCertificateVerifyProc = vi.fn(
-      (proc: (req: unknown, cb: (code: number) => void) => void) => {
-        proc({}, (code: number) => {
-          capturedCallback = () => undefined;
-          // Capture what the proc passed to callback
-          (capturedCallback as unknown as { code: number }).code = code;
-        });
-      }
-    );
-
-    const { applySecurityDefaults } = await importSecurity();
-    applySecurityDefaults();
-
-    expect((capturedCallback as unknown as { code: number }).code).toBe(0);
-  });
-
-  it('uses Chromium default verification when app.isPackaged is true (prod)', async () => {
-    mockApp.isPackaged = true;
-    let capturedCode: number | undefined;
-    mockSession.defaultSession.setCertificateVerifyProc = vi.fn(
-      (proc: (req: unknown, cb: (code: number) => void) => void) => {
-        proc({}, (code: number) => {
-          capturedCode = code;
-        });
-      }
-    );
-
-    const { applySecurityDefaults } = await importSecurity();
-    applySecurityDefaults();
-
-    expect(capturedCode).toBe(-2);
-  });
-
-  it('does NOT trust NODE_ENV for certificate gating', async () => {
-    // Even with NODE_ENV=development, packaged builds must use default verification.
-    const originalEnv = process.env['NODE_ENV'];
-    process.env['NODE_ENV'] = 'development';
-    mockApp.isPackaged = true;
-
-    let capturedCode: number | undefined;
-    mockSession.defaultSession.setCertificateVerifyProc = vi.fn(
-      (proc: (req: unknown, cb: (code: number) => void) => void) => {
-        proc({}, (code: number) => {
-          capturedCode = code;
-        });
-      }
-    );
-
-    const { applySecurityDefaults } = await importSecurity();
-    applySecurityDefaults();
-
-    expect(capturedCode).toBe(-2);
-    process.env['NODE_ENV'] = originalEnv;
   });
 });

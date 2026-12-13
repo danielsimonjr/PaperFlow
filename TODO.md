@@ -5,7 +5,7 @@ Sprint-level planning lives in `docs/planning/sprints/PHASE_X_SPRINT_Y_TODO.json
 
 ## Open
 
-- [ ] **Wire the Electron security defaults.** `applySecurityDefaults`, `preventNewWindows` and
+- [x] **Wire the Electron security defaults.** `applySecurityDefaults`, `preventNewWindows` and
   `preventUntrustedNavigation` have no caller, so the app sets no permission handler and no guard for
   popups or navigation. Install them for every web contents; open only http, https and mailto links
   outside the app; deny every other scheme and every navigation away from the app; deny permissions

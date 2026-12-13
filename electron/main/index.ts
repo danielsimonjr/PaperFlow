@@ -10,7 +10,12 @@ import path from 'path';
 import { fileURLToPath } from 'url';
 import { WindowManager } from './windowManager';
 import { setupLifecycle, requestSingleInstanceLock } from './lifecycle';
-import { setupContentSecurityPolicy } from './security';
+import {
+  setupContentSecurityPolicy,
+  installSecurityGuards,
+  applySecurityDefaults,
+  createAppUrlMatcher,
+} from './security';
 import { setupIpcHandlers } from '../ipc/handlers';
 import { IPC_CHANNELS } from '../ipc/channels';
 import { initializeUpdater, cleanupUpdater } from './updater';
@@ -162,8 +167,19 @@ async function initialize(): Promise<void> {
   // Set up app lifecycle handlers
   setupLifecycle(app, windowManager);
 
+  // Guard every web contents that the app creates, from the first window on. The listener also
+  // covers a window or a hidden window that the app creates later.
+  const appLocation = {
+    devServerUrl: VITE_DEV_SERVER_URL,
+    indexHtmlPath: path.join(DIST_PATH, 'index.html'),
+  };
+  installSecurityGuards(appLocation);
+
   // Wait for app ready
   await app.whenReady();
+
+  // Deny every permission that the app does not use, on the default session.
+  applySecurityDefaults(createAppUrlMatcher(appLocation));
 
   // Set up security headers for all sessions
   session.defaultSession.webRequest.onHeadersReceived((details, callback) => {

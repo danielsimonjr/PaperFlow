@@ -1,11 +1,11 @@
 {
-  "totalFiles": 782,
+  "totalFiles": 783,
   "byDisposition": {
     "reachable": 40,
     "build-entry": 3,
     "test-only": 1,
     "orphan": 506,
-    "test": 216,
+    "test": 217,
     "tool": 8,
     "config": 8,
     "bench": 0,
@@ -15,10 +15,10 @@
     "src": 550,
     "config": 8,
     "tools": 8,
-    "tests": 216
+    "tests": 217
   },
   "byPackage": {
-    "(root)": 306,
+    "(root)": 307,
     "paperflow": 476
   },
   "files": [
@@ -237,7 +237,7 @@
       "package": "(root)",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 351
+      "loc": 367
     },
     {
       "file": "electron/main/lifecycle.ts",
@@ -321,7 +321,7 @@
       "package": "(root)",
       "area": "src",
       "disposition": "reachable",
-      "loc": 229
+      "loc": 421
     },
     {
       "file": "electron/main/updater.ts",
@@ -4143,7 +4143,14 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 134
+      "loc": 70
+    },
+    {
+      "file": "tests/electron/securityGuards.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 414
     },
     {
       "file": "tests/electron/setup.ts",
