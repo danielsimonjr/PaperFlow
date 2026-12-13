@@ -41,7 +41,6 @@ function fakeContents() {
     setWindowOpenHandler: vi.fn(function (this: { windowOpenHandler?: AnyFn }, fn: AnyFn) {
       this.windowOpenHandler = fn;
     }),
-    getWebPreferences: vi.fn(() => ({ contextIsolation: true, nodeIntegration: false, sandbox: true })),
   };
 }
 
@@ -375,12 +374,35 @@ describe('installSecurityGuards', () => {
     expect(later.setWindowOpenHandler).toHaveBeenCalledTimes(1);
   });
 
-  it('warns when the web preferences are not secure and keeps the contents guarded', async () => {
+  it('guards a web contents that has no getWebPreferences method (Electron 42 has none)', async () => {
     const security = await importSecurity();
-    const warn = vi.spyOn(console, 'warn').mockImplementation(() => undefined);
     const contents = fakeContents();
-    contents.getWebPreferences.mockReturnValue({ contextIsolation: false } as never);
-    expect(security.validateWebContentsConfig(contents as never)).toBe(false);
+    expect(() =>
+      security.guardWebContents(contents as never, { isAppUrl: () => false, openExternal: vi.fn() })
+    ).not.toThrow();
+    expect(contents.setWindowOpenHandler).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe('validateWebPreferences', () => {
+  it('accepts the secure preferences and the Electron defaults', async () => {
+    const { validateWebPreferences } = await importSecurity();
+    expect(validateWebPreferences({ contextIsolation: true, nodeIntegration: false, sandbox: true })).toBe(true);
+    expect(validateWebPreferences({ plugins: true })).toBe(true);
+    expect(validateWebPreferences(undefined)).toBe(true);
+  });
+
+  it.each([
+    { contextIsolation: false },
+    { nodeIntegration: true },
+    { nodeIntegrationInWorker: true },
+    { sandbox: false },
+    { webviewTag: true },
+    { allowRunningInsecureContent: true },
+  ])('warns and returns false for %o', async (prefs) => {
+    const { validateWebPreferences } = await importSecurity();
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => undefined);
+    expect(validateWebPreferences(prefs)).toBe(false);
     expect(warn).toHaveBeenCalled();
     warn.mockRestore();
   });

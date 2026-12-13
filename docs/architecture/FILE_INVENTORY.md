@@ -87,12 +87,12 @@ This report lists each source file that the map census finds, with a disposition
 | `electron/main/print/spoolerIntegration.ts` | (root) | src | orphan | 249 |
 | `electron/main/print/types.ts` | (root) | src | orphan | 311 |
 | `electron/main/scanner/scannerBridge.ts` | (root) | src | orphan | 282 |
-| `electron/main/security.ts` | (root) | src | reachable | 421 |
+| `electron/main/security.ts` | (root) | src | reachable | 422 |
 | `electron/main/updater.ts` | (root) | src | reachable | 429 |
 | `electron/main/updates/differential.ts` | (root) | src | orphan | 186 |
 | `electron/main/watcherOptimizations.ts` | (root) | src | orphan | 304 |
 | `electron/main/watcherService.ts` | (root) | src | orphan | 473 |
-| `electron/main/windowManager.ts` | (root) | src | reachable | 290 |
+| `electron/main/windowManager.ts` | (root) | src | reachable | 292 |
 | `electron/main/windowState.ts` | (root) | src | reachable | 155 |
 | `electron/menu.ts` | (root) | src | reachable | 233 |
 | `electron/menuTemplate.ts` | (root) | src | reachable | 643 |
@@ -634,7 +634,7 @@ This report lists each source file that the map census finds, with a disposition
 | `tests/electron/recentFiles.test.ts` | (root) | tests | test | 241 |
 | `tests/electron/safeStorageBridge.test.ts` | (root) | tests | test | 189 |
 | `tests/electron/security.test.ts` | (root) | tests | test | 70 |
-| `tests/electron/securityGuards.test.ts` | (root) | tests | test | 414 |
+| `tests/electron/securityGuards.test.ts` | (root) | tests | test | 439 |
 | `tests/electron/setup.ts` | (root) | tests | test | 204 |
 | `tests/electron/shortcuts.test.ts` | (root) | tests | test | 312 |
 | `tests/electron/tray.test.ts` | (root) | tests | test | 269 |

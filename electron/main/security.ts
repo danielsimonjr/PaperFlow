@@ -6,7 +6,7 @@
  */
 
 import { app, BrowserWindow, session, shell } from 'electron';
-import type { WebContents } from 'electron';
+import type { WebContents, WebPreferences } from 'electron';
 import path from 'path';
 import { fileURLToPath } from 'url';
 
@@ -272,35 +272,37 @@ export function applySecurityDefaults(isAppUrl: (url: string) => boolean): void 
 }
 
 /**
- * Validate that webContents configuration is secure
+ * Validate the web preferences that a window is created with.
+ *
+ * A web contents has no method that returns its preferences, so the check runs on the options
+ * before `new BrowserWindow`. An option that is not set has the Electron default, which is secure.
+ * The function logs each issue and returns false when it finds one. It does not block the window.
  */
-export function validateWebContentsConfig(contents: Pick<WebContents, 'getWebPreferences'>): boolean {
-  const options = contents.getWebPreferences();
-
+export function validateWebPreferences(options: WebPreferences | undefined): boolean {
+  const prefs = options ?? {};
   const issues: string[] = [];
 
-  // Check for required security settings
-  if (!options.contextIsolation) {
+  if (prefs.contextIsolation === false) {
     issues.push('contextIsolation should be enabled');
   }
 
-  if (options.nodeIntegration) {
+  if (prefs.nodeIntegration) {
     issues.push('nodeIntegration should be disabled');
   }
 
-  if (options.nodeIntegrationInWorker) {
+  if (prefs.nodeIntegrationInWorker) {
     issues.push('nodeIntegrationInWorker should be disabled');
   }
 
-  if (!options.sandbox) {
+  if (prefs.sandbox === false) {
     issues.push('sandbox should be enabled');
   }
 
-  if (options.webviewTag) {
+  if (prefs.webviewTag) {
     issues.push('webviewTag should be disabled');
   }
 
-  if (options.allowRunningInsecureContent) {
+  if (prefs.allowRunningInsecureContent) {
     issues.push('allowRunningInsecureContent should be disabled');
   }
 
@@ -392,11 +394,10 @@ export function preventUntrustedNavigation(
 }
 
 /**
- * Install every guard on one web contents: the web preferences check, the window.open handler,
- * the navigation guards, the webview ban and the permission handlers.
+ * Install every guard on one web contents: the window.open handler, the navigation guards, the
+ * webview ban and the permission handlers.
  */
 export function guardWebContents(contents: WebContents, deps: GuardDeps): void {
-  validateWebContentsConfig(contents);
   preventNewWindows(contents, deps.openExternal);
   preventUntrustedNavigation(contents, deps.isAppUrl, deps.openExternal);
   contents.on('will-attach-webview', ((event: { preventDefault: () => void }) => {

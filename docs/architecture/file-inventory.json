@@ -321,7 +321,7 @@
       "package": "(root)",
       "area": "src",
       "disposition": "reachable",
-      "loc": 421
+      "loc": 422
     },
     {
       "file": "electron/main/updater.ts",
@@ -356,7 +356,7 @@
       "package": "(root)",
       "area": "src",
       "disposition": "reachable",
-      "loc": 290
+      "loc": 292
     },
     {
       "file": "electron/main/windowState.ts",
@@ -4150,7 +4150,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 414
+      "loc": 439
     },
     {
       "file": "tests/electron/setup.ts",

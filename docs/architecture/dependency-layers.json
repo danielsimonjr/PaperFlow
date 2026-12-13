@@ -3180,7 +3180,8 @@
           {
             "package": "electron",
             "imports": [
-              "WebContents"
+              "WebContents",
+              "WebPreferences"
             ]
           }
         ],
@@ -3209,7 +3210,7 @@
           "parseExternalUrl",
           "isPermissionAllowed",
           "applySecurityDefaults",
-          "validateWebContentsConfig",
+          "validateWebPreferences",
           "preventNewWindows",
           "preventUntrustedNavigation",
           "guardWebContents",
@@ -3225,7 +3226,7 @@
           "parseExternalUrl",
           "isPermissionAllowed",
           "applySecurityDefaults",
-          "validateWebContentsConfig",
+          "validateWebPreferences",
           "preventNewWindows",
           "preventUntrustedNavigation",
           "guardWebContents",
@@ -3486,6 +3487,12 @@
         ],
         "nodeDependencies": [],
         "internalDependencies": [
+          {
+            "file": "./security",
+            "imports": [
+              "validateWebPreferences"
+            ]
+          },
           {
             "file": "./windowState",
             "imports": [

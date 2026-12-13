@@ -1364,7 +1364,7 @@ The codebase is organized into the following modules:
 | Package | Import |
 |---------|--------|
 | `electron` | `app, BrowserWindow, session, shell` |
-| `electron` | `WebContents` |
+| `electron` | `WebContents, WebPreferences` |
 
 **Node.js Built-in Dependencies:**
 | Module | Import |
@@ -1379,7 +1379,7 @@ The codebase is organized into the following modules:
 
   ```text
   setupContentSecurityPolicy, createAppUrlMatcher, parseExternalUrl, isPermissionAllowed,
-  applySecurityDefaults, validateWebContentsConfig, preventNewWindows, preventUntrustedNavigation,
+  applySecurityDefaults, validateWebPreferences, preventNewWindows, preventUntrustedNavigation,
   guardWebContents, installSecurityGuards
   ```
 
@@ -1489,6 +1489,7 @@ The codebase is organized into the following modules:
 **Internal Dependencies:**
 | File | Imports | Type |
 |------|---------|------|
+| `./security` | `validateWebPreferences` | Import |
 | `./windowState` | `WindowState, loadWindowState, saveWindowState, getDefaultWindowState` | Import |
 
 **Exports:**
@@ -9176,7 +9177,7 @@ graph TD
 |----------|-------|
 | Total Source Files | 783 |
 | Subsystems | 23 |
-| Total Lines of Code | 177526 |
+| Total Lines of Code | 177554 |
 | Total Exports | 3346 |
 | Total Re-exports | 759 |
 | Total Classes | 68 |

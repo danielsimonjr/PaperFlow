@@ -1112,7 +1112,7 @@ modules:
         - parseExternalUrl
         - isPermissionAllowed
         - applySecurityDefaults
-        - validateWebContentsConfig
+        - validateWebPreferences
         - preventNewWindows
         - preventUntrustedNavigation
         - guardWebContents
@@ -1212,6 +1212,10 @@ modules:
         - electron
       nodeDependencies: []
       internalDependencies:
+        - file: electron/main/security.ts
+          imports:
+            - validateWebPreferences
+          typeOnly: false
         - file: electron/main/windowState.ts
           imports:
             - WindowState
@@ -11931,7 +11935,7 @@ statistics:
   totalTypeScriptFiles: 783
   totalSourceFiles: 783
   totalModules: 4
-  totalLinesOfCode: 177526
+  totalLinesOfCode: 177554
   totalExports: 3346
   entryRoots: 4
   reachableFiles: 43

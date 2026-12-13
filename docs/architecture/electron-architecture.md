@@ -215,7 +215,7 @@ The entry point sets these headers for all sessions. Lines 169 to 179 of `electr
 | `webview` | A `webview` cannot attach. |
 | Permissions | The request handler and the check handler deny every permission that is not in `SECURITY_CONFIG.permissions`. Only the app page can get a permission. |
 
-`SECURITY_CONFIG` holds the allowed external schemes and the allowed permissions. Each permission names the code that needs it. The app page is the built `index.html` file, or the exact origin of the dev server in a dev run. `parseExternalUrl` uses the URL parser, and it rejects a URL with credentials. `validateWebContentsConfig` logs a warning when the web preferences are not secure.
+`SECURITY_CONFIG` holds the allowed external schemes and the allowed permissions. Each permission names the code that needs it. The app page is the built `index.html` file, or the exact origin of the dev server in a dev run. `parseExternalUrl` uses the URL parser, and it rejects a URL with credentials. `validateWebPreferences` logs a warning when the web preferences of a new window are not secure. A web contents has no method that returns its preferences, so `WindowManager.createWindow` runs the check on the options before it creates the window.
 
 ## IPC Communication
 
