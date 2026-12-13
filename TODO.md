@@ -5,7 +5,7 @@ Sprint-level planning lives in `docs/planning/sprints/PHASE_X_SPRINT_Y_TODO.json
 
 ## Open
 
-- [ ] **Remove the redaction feature that cannot redact.** Remove `redactionStore`, `src/lib/redaction`,
+- [x] **Remove the redaction feature that cannot redact.** Remove `redactionStore`, `src/lib/redaction`,
   `src/components/redaction`, their tests and the docs that claim content removal. Keep the policy and
   license feature names.
 

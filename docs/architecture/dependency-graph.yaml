@@ -2,9 +2,9 @@ metadata:
   name: paperflow
   schemaVersion: 2.0.0
   language: typescript
-  totalFiles: 795
+  totalFiles: 782
   totalModules: 4
-  totalExports: 3433
+  totalExports: 3338
 modules:
   src:
     cli/config-schema-check.ts:
@@ -3546,50 +3546,6 @@ modules:
         - ScaleType
         - OrientationOptions
         - Orientation
-    src/components/redaction/PatternSearchDialog.tsx:
-      externalDependencies:
-        - react
-      nodeDependencies: []
-      internalDependencies: []
-      exports:
-        - PatternSearchDialogProps
-        - PatternSearchDialog
-    src/components/redaction/RedactionToolbar.tsx:
-      externalDependencies:
-        - react
-      nodeDependencies: []
-      internalDependencies: []
-      exports:
-        - RedactionToolbarProps
-        - RedactionToolbar
-    src/components/redaction/RedactionVerify.tsx:
-      externalDependencies:
-        - react
-      nodeDependencies: []
-      internalDependencies: []
-      exports:
-        - RedactionVerifyProps
-        - RedactionVerify
-    src/components/redaction/index.ts:
-      externalDependencies: []
-      nodeDependencies: []
-      internalDependencies:
-        - file: src/components/redaction/RedactionToolbar.tsx
-          imports:
-            - RedactionToolbar
-          typeOnly: false
-        - file: src/components/redaction/PatternSearchDialog.tsx
-          imports:
-            - PatternSearchDialog
-          typeOnly: false
-        - file: src/components/redaction/RedactionVerify.tsx
-          imports:
-            - RedactionVerify
-          typeOnly: false
-      exports:
-        - RedactionToolbar
-        - PatternSearchDialog
-        - RedactionVerify
     src/components/scanner/BatchScanWorkflow.tsx:
       externalDependencies:
         - '@components/ui/Button'
@@ -8555,196 +8511,6 @@ modules:
         - VIRTUAL_PRINTER_NAME
         - VIRTUAL_PRINTER_INFO
         - VirtualPrinter
-    src/lib/redaction/index.ts:
-      externalDependencies: []
-      nodeDependencies: []
-      internalDependencies:
-        - file: src/lib/redaction/types.ts
-          imports:
-            - Rect
-            - RedactionType
-            - RedactionStatus
-            - RedactionMark
-            - RedactionPattern
-            - PatternMatch
-            - RedactionOptions
-            - VerificationResult
-            - VerificationIssue
-            - AuditLogEntry
-            - RedactionReport
-          typeOnly: true
-        - file: src/lib/redaction/types.ts
-          imports:
-            - DEFAULT_REDACTION_OPTIONS
-            - DEFAULT_OVERLAY_COLORS
-          typeOnly: false
-        - file: src/lib/redaction/patternMatcher.ts
-          imports:
-            - BUILT_IN_PATTERNS
-            - getAllPatterns
-            - getPatternsByCategory
-            - getPatternById
-            - createCustomPattern
-            - validatePattern
-            - findPatternMatches
-            - findAllPatternMatches
-            - findTextMatches
-            - getMatchStatistics
-          typeOnly: false
-        - file: src/lib/redaction/redactionEngine.ts
-          imports:
-            - createAreaMark
-            - createTextMark
-            - createPatternMarks
-            - updateMarkOptions
-            - markAsApplied
-            - groupMarksByPage
-            - sortMarksByPosition
-            - rectsOverlap
-            - mergeOverlappingMarks
-            - createAuditEntry
-            - generateReport
-            - exportMarksToJSON
-            - importMarksFromJSON
-            - calculateMarkStatistics
-          typeOnly: false
-        - file: src/lib/redaction/redactionVerify.ts
-          imports:
-            - verifyRedactions
-            - checkHiddenText
-            - verifyMetadataScrubbing
-            - createVerificationChecklist
-            - generateVerificationReport
-          typeOnly: false
-      exports:
-        - Rect
-        - RedactionType
-        - RedactionStatus
-        - RedactionMark
-        - RedactionPattern
-        - PatternMatch
-        - RedactionOptions
-        - VerificationResult
-        - VerificationIssue
-        - AuditLogEntry
-        - RedactionReport
-        - DEFAULT_REDACTION_OPTIONS
-        - DEFAULT_OVERLAY_COLORS
-        - BUILT_IN_PATTERNS
-        - getAllPatterns
-        - getPatternsByCategory
-        - getPatternById
-        - createCustomPattern
-        - validatePattern
-        - findPatternMatches
-        - findAllPatternMatches
-        - findTextMatches
-        - getMatchStatistics
-        - createAreaMark
-        - createTextMark
-        - createPatternMarks
-        - updateMarkOptions
-        - markAsApplied
-        - groupMarksByPage
-        - sortMarksByPosition
-        - rectsOverlap
-        - mergeOverlappingMarks
-        - createAuditEntry
-        - generateReport
-        - exportMarksToJSON
-        - importMarksFromJSON
-        - calculateMarkStatistics
-        - verifyRedactions
-        - checkHiddenText
-        - verifyMetadataScrubbing
-        - createVerificationChecklist
-        - generateVerificationReport
-    src/lib/redaction/patternMatcher.ts:
-      externalDependencies: []
-      nodeDependencies: []
-      internalDependencies:
-        - file: src/lib/redaction/types.ts
-          imports:
-            - RedactionPattern
-            - PatternMatch
-          typeOnly: true
-      exports:
-        - BUILT_IN_PATTERNS
-        - getAllPatterns
-        - getPatternsByCategory
-        - getPatternById
-        - createCustomPattern
-        - validatePattern
-        - findPatternMatches
-        - findAllPatternMatches
-        - findTextMatches
-        - getMatchStatistics
-    src/lib/redaction/redactionEngine.ts:
-      externalDependencies: []
-      nodeDependencies: []
-      internalDependencies:
-        - file: src/lib/redaction/types.ts
-          imports:
-            - RedactionMark
-            - RedactionOptions
-            - Rect
-            - RedactionType
-            - AuditLogEntry
-            - RedactionReport
-          typeOnly: true
-        - file: src/lib/redaction/types.ts
-          imports:
-            - DEFAULT_REDACTION_OPTIONS
-          typeOnly: false
-      exports:
-        - createAreaMark
-        - createTextMark
-        - createPatternMarks
-        - updateMarkOptions
-        - markAsApplied
-        - groupMarksByPage
-        - sortMarksByPosition
-        - rectsOverlap
-        - mergeOverlappingMarks
-        - createAuditEntry
-        - generateReport
-        - exportMarksToJSON
-        - importMarksFromJSON
-        - calculateMarkStatistics
-    src/lib/redaction/redactionVerify.ts:
-      externalDependencies: []
-      nodeDependencies: []
-      internalDependencies:
-        - file: src/lib/redaction/types.ts
-          imports:
-            - VerificationResult
-            - VerificationIssue
-            - RedactionMark
-          typeOnly: true
-      exports:
-        - verifyRedactions
-        - checkHiddenText
-        - verifyMetadataScrubbing
-        - createVerificationChecklist
-        - generateVerificationReport
-    src/lib/redaction/types.ts:
-      externalDependencies: []
-      nodeDependencies: []
-      internalDependencies: []
-      exports:
-        - Rect
-        - RedactionType
-        - RedactionStatus
-        - RedactionMark
-        - RedactionPattern
-        - PatternMatch
-        - RedactionOptions
-        - VerificationResult
-        - VerificationIssue
-        - AuditLogEntry
-        - RedactionReport
-        - DEFAULT_REDACTION_OPTIONS
-        - DEFAULT_OVERLAY_COLORS
     src/lib/scanner/documentDetection.ts:
       externalDependencies: []
       nodeDependencies: []
@@ -9457,10 +9223,6 @@ modules:
           imports:
             - useFormDesignerStore
           typeOnly: false
-        - file: src/stores/redactionStore.ts
-          imports:
-            - useRedactionStore
-          typeOnly: false
         - file: src/stores/recentFilesStore.ts
           imports:
             - useRecentFilesStore
@@ -9497,7 +9259,6 @@ modules:
         - useTextStore
         - useOCRStore
         - useFormDesignerStore
-        - useRedactionStore
         - useRecentFilesStore
         - useUpdateStore
         - useShortcutsStore
@@ -9605,13 +9366,6 @@ modules:
         - useRecentFilesStore
         - initializeRecentFiles
         - subscribeToFileOpenedEvents
-    src/stores/redactionStore.ts:
-      externalDependencies:
-        - zustand
-      nodeDependencies: []
-      internalDependencies: []
-      exports:
-        - useRedactionStore
     src/stores/scannerStore.ts:
       externalDependencies:
         - '@lib/scanner/types'
@@ -11930,18 +11684,6 @@ modules:
       nodeDependencies: []
       internalDependencies: []
       exports: []
-    tests/unit/lib/redaction/patternMatcher.test.ts:
-      externalDependencies:
-        - vitest
-      nodeDependencies: []
-      internalDependencies: []
-      exports: []
-    tests/unit/lib/redaction/redactionEngine.test.ts:
-      externalDependencies:
-        - vitest
-      nodeDependencies: []
-      internalDependencies: []
-      exports: []
     tests/unit/lib/scanner/documentDetection.test.ts:
       externalDependencies:
         - '@lib/scanner/documentDetection'
@@ -12097,12 +11839,6 @@ modules:
       nodeDependencies: []
       internalDependencies: []
       exports: []
-    tests/unit/stores/redactionStore.test.ts:
-      externalDependencies:
-        - vitest
-      nodeDependencies: []
-      internalDependencies: []
-      exports: []
     tests/unit/stores/settingsStore.test.ts:
       externalDependencies:
         - '@stores/settingsStore'
@@ -12163,33 +11899,33 @@ modules:
       internalDependencies: []
       exports: []
 statistics:
-  totalTypeScriptFiles: 795
-  totalSourceFiles: 795
+  totalTypeScriptFiles: 782
+  totalSourceFiles: 782
   totalModules: 4
-  totalLinesOfCode: 179774
-  totalExports: 3433
+  totalLinesOfCode: 176968
+  totalExports: 3338
   entryRoots: 4
   reachableFiles: 43
-  dormantFiles: 517
-  orphanedFiles: 516
+  dormantFiles: 507
+  orphanedFiles: 506
   testOnlyFiles: 1
   runtimeCircularDeps: 0
   typeOnlyCircularDeps: 3
-  totalTypeOnlyImports: 95
-  noImporterFileCount: 244
-  unusedExportsCount: 1302
+  totalTypeOnlyImports: 91
+  noImporterFileCount: 242
+  unusedExportsCount: 1299
   circularDepsTruncated: false
   runtimeCyclicComponents: 0
   typeOnlyCyclicComponents: 1
   runtimeFilesInCycles: 0
   typeOnlyFilesInCycles: 4
   totalClasses: 68
-  totalInterfaces: 690
-  totalFunctions: 1455
+  totalInterfaces: 678
+  totalFunctions: 1424
   totalTypeGuards: 61
   totalEnums: 3
-  totalConstants: 226
-  totalReExports: 805
+  totalConstants: 222
+  totalReExports: 759
 reachability:
   roots:
     - electron/main/index.ts
@@ -12197,7 +11933,7 @@ reachability:
     - tests/setup.ts
     - src/main.tsx
   reachableCount: 43
-  dormantCount: 517
+  dormantCount: 507
   orphaned:
     - cli/config-schema-check.ts
     - cli/validate-config.ts
@@ -12374,10 +12110,6 @@ reachability:
     - src/components/print/PrinterStatus.tsx
     - src/components/print/ScaleOptions.tsx
     - src/components/print/index.ts
-    - src/components/redaction/PatternSearchDialog.tsx
-    - src/components/redaction/RedactionToolbar.tsx
-    - src/components/redaction/RedactionVerify.tsx
-    - src/components/redaction/index.ts
     - src/components/scanner/BatchScanWorkflow.tsx
     - src/components/scanner/ColorModeSelector.tsx
     - src/components/scanner/CropTool.tsx
@@ -12615,11 +12347,6 @@ reachability:
     - src/lib/print/printQueue.ts
     - src/lib/print/printRenderer.ts
     - src/lib/print/virtualPrinter.ts
-    - src/lib/redaction/index.ts
-    - src/lib/redaction/patternMatcher.ts
-    - src/lib/redaction/redactionEngine.ts
-    - src/lib/redaction/redactionVerify.ts
-    - src/lib/redaction/types.ts
     - src/lib/scanner/documentDetection.ts
     - src/lib/scanner/imageCompression.ts
     - src/lib/scanner/perspectiveCorrection.ts
@@ -12685,7 +12412,6 @@ reachability:
     - src/stores/offlineStore.ts
     - src/stores/printStore.ts
     - src/stores/recentFilesStore.ts
-    - src/stores/redactionStore.ts
     - src/stores/scannerStore.ts
     - src/stores/securityStore.ts
     - src/stores/settingsStore.ts

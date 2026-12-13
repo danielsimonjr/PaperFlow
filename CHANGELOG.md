@@ -16,6 +16,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Removed
 
+- The redaction feature that could not redact: `redactionStore`, `src/lib/redaction`, `src/components/redaction` (3 empty panels) and their tests. `applyRedactions` only changed a status flag, and no code removed content or metadata from a PDF. The docs that claimed content removal (security notes, user guide, design docs) are removed or corrected. The policy name `enableRedaction` and the license feature `redaction` stay; they are names, not an implementation. Real redaction stays open work in `TODO.md`.
 - The unused WebAuthn bridge (`electron/main/security/webauthnBridge.ts`), its preload (`electron/preload/webauthnPreload.ts`), the 3 `WEBAUTHN_*` IPC channel names and their test. No code imported, built or handled them.
 - The unused grace-period methods of `LicenseStorage` (`saveGracePeriod`, `loadGracePeriod`, `clearGracePeriod`) and their storage key. No code called them.
 

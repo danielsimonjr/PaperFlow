@@ -8,16 +8,16 @@
 
 | Metric | Count |
 |--------|-------|
-| Total Source Files | 559 |
-| Total Test Files | 213 |
+| Total Source Files | 549 |
+| Total Test Files | 210 |
 | Source Files with Tests | 14 |
-| Source Files without Tests | 545 |
-| Coverage (raw, direct-import) | **2.5%** |
+| Source Files without Tests | 535 |
+| Coverage (raw, direct-import) | **2.6%** |
 ---
 
 ## Source Files Not Imported By A Test
 
-The following 545 source files are not directly imported by any test file:
+The following 535 source files are not directly imported by any test file:
 
 ### root/
 
@@ -250,10 +250,6 @@ The following 545 source files are not directly imported by any test file:
 - `src/components/print/PrinterStatus.tsx` → Expected test: `tests/unit/components/PrinterStatus.tsx.test.ts`
 - `src/components/print/ScaleOptions.tsx` → Expected test: `tests/unit/components/ScaleOptions.tsx.test.ts`
 - `src/components/print/index.ts` → Expected test: `tests/unit/components/index.test.ts`
-- `src/components/redaction/PatternSearchDialog.tsx` → Expected test: `tests/unit/components/PatternSearchDialog.tsx.test.ts`
-- `src/components/redaction/RedactionToolbar.tsx` → Expected test: `tests/unit/components/RedactionToolbar.tsx.test.ts`
-- `src/components/redaction/RedactionVerify.tsx` → Expected test: `tests/unit/components/RedactionVerify.tsx.test.ts`
-- `src/components/redaction/index.ts` → Expected test: `tests/unit/components/index.test.ts`
 - `src/components/scanner/BatchScanWorkflow.tsx` → Expected test: `tests/unit/components/BatchScanWorkflow.tsx.test.ts`
 - `src/components/scanner/ColorModeSelector.tsx` → Expected test: `tests/unit/components/ColorModeSelector.tsx.test.ts`
 - `src/components/scanner/CropTool.tsx` → Expected test: `tests/unit/components/CropTool.tsx.test.ts`
@@ -506,11 +502,6 @@ The following 545 source files are not directly imported by any test file:
 - `src/lib/print/printQueue.ts` → Expected test: `tests/unit/lib/printQueue.test.ts`
 - `src/lib/print/printRenderer.ts` → Expected test: `tests/unit/lib/printRenderer.test.ts`
 - `src/lib/print/virtualPrinter.ts` → Expected test: `tests/unit/lib/virtualPrinter.test.ts`
-- `src/lib/redaction/index.ts` → Expected test: `tests/unit/lib/index.test.ts`
-- `src/lib/redaction/patternMatcher.ts` → Expected test: `tests/unit/lib/patternMatcher.test.ts`
-- `src/lib/redaction/redactionEngine.ts` → Expected test: `tests/unit/lib/redactionEngine.test.ts`
-- `src/lib/redaction/redactionVerify.ts` → Expected test: `tests/unit/lib/redactionVerify.test.ts`
-- `src/lib/redaction/types.ts` → Expected test: `tests/unit/lib/types.test.ts`
 - `src/lib/scanner/documentDetection.ts` → Expected test: `tests/unit/lib/documentDetection.test.ts`
 - `src/lib/scanner/imageCompression.ts` → Expected test: `tests/unit/lib/imageCompression.test.ts`
 - `src/lib/scanner/perspectiveCorrection.ts` → Expected test: `tests/unit/lib/perspectiveCorrection.test.ts`
@@ -585,7 +576,6 @@ The following 545 source files are not directly imported by any test file:
 - `src/stores/offlineStore.ts` → Expected test: `tests/unit/stores/offlineStore.test.ts`
 - `src/stores/printStore.ts` → Expected test: `tests/unit/stores/printStore.test.ts`
 - `src/stores/recentFilesStore.ts` → Expected test: `tests/unit/stores/recentFilesStore.test.ts`
-- `src/stores/redactionStore.ts` → Expected test: `tests/unit/stores/redactionStore.test.ts`
 - `src/stores/scannerStore.ts` → Expected test: `tests/unit/stores/scannerStore.test.ts`
 - `src/stores/securityStore.ts` → Expected test: `tests/unit/stores/securityStore.test.ts`
 - `src/stores/settingsStore.ts` → Expected test: `tests/unit/stores/settingsStore.test.ts`
@@ -828,8 +818,6 @@ The following 545 source files are not directly imported by any test file:
 | `print/imposition.test.ts` | 0 files |
 | `print/pdfRenderer.test.ts` | 0 files |
 | `print/printRenderer.test.ts` | 0 files |
-| `redaction/patternMatcher.test.ts` | 0 files |
-| `redaction/redactionEngine.test.ts` | 0 files |
 | `scanner/documentDetection.test.ts` | 0 files |
 | `scanner/scannerProvider.test.ts` | 0 files |
 | `security/fido2Server.test.ts` | 0 files |
@@ -852,7 +840,6 @@ The following 545 source files are not directly imported by any test file:
 | `stores/historyStore.test.ts` | 0 files |
 | `stores/nativeBatchStore.test.ts` | 0 files |
 | `stores/ocrStore.test.ts` | 0 files |
-| `stores/redactionStore.test.ts` | 0 files |
 | `stores/settingsStore.test.ts` | 0 files |
 | `stores/signatureStore.test.ts` | 0 files |
 | `stores/textStore.test.ts` | 0 files |

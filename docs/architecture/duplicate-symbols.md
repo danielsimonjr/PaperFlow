@@ -17,11 +17,11 @@ A name is listed here when two or more distinct files across the monorepo define
 
 | Category | Count |
 | --- | --: |
-| **TRUE_DUPLICATE** (actionable) | 77 |
+| **TRUE_DUPLICATE** (actionable) | 76 |
 | DISPATCH_VARIANT | 0 |
 | ALIAS_DELEGATION | 0 |
 | ALLOWLISTED | 0 |
-| _Total flagged names_ | 77 |
+| _Total flagged names_ | 76 |
 
 ## Summary — types (interface/type/enum)
 
@@ -73,7 +73,6 @@ A name is listed here when two or more distinct files across the monorepo define
 | `formatDate` | function | `src/lib/forms/formatting.ts` (unknown, internal, PLAIN)<br>`src/lib/signatures/dateUtils.ts` (unknown, internal, PLAIN) | `internal-only` |
 | `formatShortcut` | function | `src/lib/electron/platform.ts` (unknown, internal, PLAIN)<br>`src/utils/platform.ts` (unknown, internal, PLAIN) | `internal-only` |
 | `generateFileId` | function | `src/lib/batch/jobQueue.ts` (unknown, internal, PLAIN)<br>`src/lib/storage/fileHandler.ts` (unknown, internal, PLAIN) | `internal-only` |
-| `generateReport` | function | `src/lib/comparison/reportGenerator.ts` (unknown, internal, PLAIN)<br>`src/lib/redaction/redactionEngine.ts` (unknown, internal, PLAIN) | `internal-only` |
 | `getAltKey` | function | `src/lib/electron/platform.ts` (unknown, internal, PLAIN)<br>`src/utils/platform.ts` (unknown, internal, PLAIN) | `internal-only` |
 | `getCrashDumpsDirectory` | function | `electron/crashReporter.ts` (unknown, internal, PLAIN)<br>`electron/windowsCrashReporter.ts` (unknown, internal, PLAIN) | `internal-only` |
 | `getDefaultPrinter` | function | `electron/print.ts` (unknown, internal, PLAIN)<br>`src/lib/electron/print.ts` (unknown, internal, PLAIN) | `internal-only` |
@@ -138,7 +137,6 @@ _None._
 | `UpdateChannel` | type | `electron/ipc/types.ts` (unknown, internal, PLAIN)<br>`electron/main/updater.ts` (unknown, internal, PLAIN)<br>`server/update/types.ts` (unknown, internal, PLAIN)<br>`src/types/electronTypes.ts` (unknown, internal, PLAIN)<br>`src/types/enterpriseConfig.ts` (unknown, internal, PLAIN) | `internal-only` |
 | `MergeResult` | interface | `src/lib/batch/operations/batchMerge.ts` (unknown, internal, PLAIN)<br>`src/lib/enterprise/configMerger.ts` (unknown, internal, PLAIN)<br>`src/lib/fileWatch/mergeStrategy.ts` (unknown, internal, PLAIN)<br>`src/lib/offline/conflictResolver.ts` (unknown, internal, PLAIN) | `internal-only` |
 | `PrintOptions` | interface | `electron/main/print/types.ts` (unknown, internal, PLAIN)<br>`electron/print.ts` (unknown, internal, PLAIN)<br>`src/lib/electron/print.ts` (unknown, internal, PLAIN)<br>`src/lib/print/executePrint.ts` (unknown, internal, PLAIN) | `internal-only` |
-| `Rect` | interface | `src/lib/comparison/types.ts` (unknown, internal, PLAIN)<br>`src/lib/redaction/types.ts` (unknown, internal, PLAIN)<br>`src/stores/formDesignerStore.ts` (unknown, internal, PLAIN)<br>`src/utils/coordinates.ts` (unknown, internal, PLAIN) | `internal-only` |
 | `SaveDialogOptions` | interface | `electron/dialogs.ts` (unknown, internal, PLAIN)<br>`electron/ipc/types.ts` (unknown, internal, PLAIN)<br>`src/lib/electron/dialogs.ts` (unknown, internal, PLAIN)<br>`src/types/electronTypes.ts` (unknown, internal, PLAIN) | `internal-only` |
 | `SaveDialogResult` | interface | `electron/dialogs.ts` (unknown, internal, PLAIN)<br>`electron/ipc/types.ts` (unknown, internal, PLAIN)<br>`src/lib/electron/dialogs.ts` (unknown, internal, PLAIN)<br>`src/types/electronTypes.ts` (unknown, internal, PLAIN) | `internal-only` |
 | `CompressionResult` | interface | `src/lib/batch/operations/batchCompress.ts` (unknown, internal, PLAIN)<br>`src/lib/export/compressPdf.ts` (unknown, internal, PLAIN)<br>`src/lib/scanner/imageCompression.ts` (unknown, internal, PLAIN) | `internal-only` |
@@ -153,6 +151,7 @@ _None._
 | `PrinterInfo` | interface | `electron/print.ts` (unknown, internal, PLAIN)<br>`src/lib/electron/print.ts` (unknown, internal, PLAIN)<br>`src/stores/printStore.ts` (unknown, internal, PLAIN) | `internal-only` |
 | `QuietHoursConfig` | interface | `electron/ipc/types.ts` (unknown, internal, PLAIN)<br>`electron/notifications.ts` (unknown, internal, PLAIN)<br>`src/types/electronTypes.ts` (unknown, internal, PLAIN) | `internal-only` |
 | `RecentFile` | interface | `electron/ipc/types.ts` (unknown, internal, PLAIN)<br>`src/lib/storage/indexeddb.ts` (unknown, internal, PLAIN)<br>`src/types/electronTypes.ts` (unknown, internal, PLAIN) | `internal-only` |
+| `Rect` | interface | `src/lib/comparison/types.ts` (unknown, internal, PLAIN)<br>`src/stores/formDesignerStore.ts` (unknown, internal, PLAIN)<br>`src/utils/coordinates.ts` (unknown, internal, PLAIN) | `internal-only` |
 | `TrayStatus` | type | `electron/ipc/types.ts` (unknown, internal, PLAIN)<br>`electron/tray.ts` (unknown, internal, PLAIN)<br>`src/types/electronTypes.ts` (unknown, internal, PLAIN) | `internal-only` |
 | `UpdateCheckFrequency` | type | `electron/ipc/types.ts` (unknown, internal, PLAIN)<br>`electron/main/updater.ts` (unknown, internal, PLAIN)<br>`src/types/electronTypes.ts` (unknown, internal, PLAIN) | `internal-only` |
 | `UpdateSettings` | interface | `electron/ipc/types.ts` (unknown, internal, PLAIN)<br>`electron/main/updater.ts` (unknown, internal, PLAIN)<br>`src/types/electronTypes.ts` (unknown, internal, PLAIN) | `internal-only` |

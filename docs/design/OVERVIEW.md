@@ -106,7 +106,6 @@ Mobile is designed separately with touch-first interactions:
 - Export to Word, PowerPoint, Excel
 - OCR (100 pages/month)
 - Form creation
-- Redaction tools
 - Cloud storage (5 GB)
 
 ### Pro Lifetime ($149.99 one-time)
@@ -151,19 +150,6 @@ Comprehensive form creation tools for building interactive PDF forms from scratc
 | Conditional Logic | Show/hide/enable/disable fields based on conditions |
 | Validation Rules | Required fields, format validation, custom rules |
 | Form Actions | Submit buttons, reset functionality, scripting support |
-
-### Redaction Tools
-
-Permanently remove sensitive information with verification and compliance features.
-
-| Feature | Description |
-|---------|-------------|
-| Manual Redaction | Select areas or text for redaction |
-| Pattern Detection | Auto-detect SSN, phone numbers, emails, credit card numbers |
-| Custom Patterns | Define regex patterns for domain-specific data |
-| Verification Mode | Review all redactions before applying |
-| Metadata Scrubbing | Remove hidden metadata, comments, and revision history |
-| Audit Trail | Log redaction actions for compliance documentation |
 
 ### Document Comparison
 

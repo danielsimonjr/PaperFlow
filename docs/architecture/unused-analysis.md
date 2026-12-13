@@ -6,12 +6,12 @@
 
 ## Summary
 
-- **Files with no in-repo importer**: 244
-- **Dormant files**: 517
-  - **Orphaned (reachable from nothing)**: 516
+- **Files with no in-repo importer**: 242
+- **Dormant files**: 507
+  - **Orphaned (reachable from nothing)**: 506
   - **Test-only (only a test reaches them)**: 1
-- **Potentially unused exports**: 1302
-  - **Unreferenced anywhere**: 548
+- **Potentially unused exports**: 1299
+  - **Unreferenced anywhere**: 545
   - **Referenced in their own module**: 754
   - **Not classified**: 0
 
@@ -202,10 +202,6 @@ Source files that no root and no test reaches. Verify each one before you delete
 - `src/components/print/PrinterStatus.tsx`
 - `src/components/print/ScaleOptions.tsx`
 - `src/components/print/index.ts`
-- `src/components/redaction/PatternSearchDialog.tsx`
-- `src/components/redaction/RedactionToolbar.tsx`
-- `src/components/redaction/RedactionVerify.tsx`
-- `src/components/redaction/index.ts`
 - `src/components/scanner/BatchScanWorkflow.tsx`
 - `src/components/scanner/ColorModeSelector.tsx`
 - `src/components/scanner/CropTool.tsx`
@@ -443,11 +439,6 @@ Source files that no root and no test reaches. Verify each one before you delete
 - `src/lib/print/printQueue.ts`
 - `src/lib/print/printRenderer.ts`
 - `src/lib/print/virtualPrinter.ts`
-- `src/lib/redaction/index.ts`
-- `src/lib/redaction/patternMatcher.ts`
-- `src/lib/redaction/redactionEngine.ts`
-- `src/lib/redaction/redactionVerify.ts`
-- `src/lib/redaction/types.ts`
 - `src/lib/scanner/documentDetection.ts`
 - `src/lib/scanner/imageCompression.ts`
 - `src/lib/scanner/perspectiveCorrection.ts`
@@ -513,7 +504,6 @@ Source files that no root and no test reaches. Verify each one before you delete
 - `src/stores/offlineStore.ts`
 - `src/stores/printStore.ts`
 - `src/stores/recentFilesStore.ts`
-- `src/stores/redactionStore.ts`
 - `src/stores/scannerStore.ts`
 - `src/stores/securityStore.ts`
 - `src/stores/settingsStore.ts`
@@ -637,7 +627,6 @@ No file of this repository imports these files. Do not use the list as a deletio
 - `src/components/print/PrintQualitySelector.tsx`
 - `src/components/print/PrinterStatus.tsx`
 - `src/components/print/index.ts`
-- `src/components/redaction/index.ts`
 - `src/components/scanner/BatchScanWorkflow.tsx`
 - `src/components/scanner/ColorModeSelector.tsx`
 - `src/components/scanner/CropTool.tsx`
@@ -740,7 +729,6 @@ No file of this repository imports these files. Do not use the list as a deletio
 - `src/lib/print/presets.ts`
 - `src/lib/print/printQueue.ts`
 - `src/lib/print/virtualPrinter.ts`
-- `src/lib/redaction/index.ts`
 - `src/lib/scanner/documentDetection.ts`
 - `src/lib/scanner/imageCompression.ts`
 - `src/lib/scanner/perspectiveCorrection.ts`
@@ -884,9 +872,6 @@ No other file imports these names, and their own module does not use them.
 - `src/components/offline/OfflineBanner.tsx`: `OfflineBanner`
 - `src/components/offline/OfflineIndicator.tsx`: `OfflineIndicator`
 - `src/components/offline/OfflineSettings.tsx`: `OfflineSettings`
-- `src/components/redaction/PatternSearchDialog.tsx`: `PatternSearchDialogProps`
-- `src/components/redaction/RedactionToolbar.tsx`: `RedactionToolbarProps`
-- `src/components/redaction/RedactionVerify.tsx`: `RedactionVerifyProps`
 - `src/components/settings/AutoReloadSettings.tsx`: `AutoReloadSettings`
 - `src/components/sidebar/OutlinePanel.tsx`: `OutlinePanel`
 - `src/components/sidebar/ThumbnailSidebar.tsx`: `ThumbnailSidebar`
@@ -1185,9 +1170,6 @@ No other file imports these names, and their own module does not use them.
 - `src/components/offline/OfflineBanner.tsx` `OfflineBanner`: Checked for a dynamic import() call with a LITERAL string specifier resolving to 'src/components/offline/OfflineBanner.tsx' across the whole repo and found none. This scan can only see import() calls with a literal string specifier -- a dynamic import built from a variable or template literal (e.g. import(`./cmds/${name}.js`)) is invisible to it, so 'found none' means no LITERAL match was found, NOT that nothing imports this. 'OfflineBanner' may still be consumed via such a call. Also verify against consumption this scan cannot see at all (docs examples, published API surface, a runtime-built path/`new Worker(...)`) before deleting.
 - `src/components/offline/OfflineIndicator.tsx` `OfflineIndicator`: Checked for a dynamic import() call with a LITERAL string specifier resolving to 'src/components/offline/OfflineIndicator.tsx' across the whole repo and found none. This scan can only see import() calls with a literal string specifier -- a dynamic import built from a variable or template literal (e.g. import(`./cmds/${name}.js`)) is invisible to it, so 'found none' means no LITERAL match was found, NOT that nothing imports this. 'OfflineIndicator' may still be consumed via such a call. Also verify against consumption this scan cannot see at all (docs examples, published API surface, a runtime-built path/`new Worker(...)`) before deleting.
 - `src/components/offline/OfflineSettings.tsx` `OfflineSettings`: Checked for a dynamic import() call with a LITERAL string specifier resolving to 'src/components/offline/OfflineSettings.tsx' across the whole repo and found none. This scan can only see import() calls with a literal string specifier -- a dynamic import built from a variable or template literal (e.g. import(`./cmds/${name}.js`)) is invisible to it, so 'found none' means no LITERAL match was found, NOT that nothing imports this. 'OfflineSettings' may still be consumed via such a call. Also verify against consumption this scan cannot see at all (docs examples, published API surface, a runtime-built path/`new Worker(...)`) before deleting.
-- `src/components/redaction/PatternSearchDialog.tsx` `PatternSearchDialogProps`: Checked for a dynamic import() call with a LITERAL string specifier resolving to 'src/components/redaction/PatternSearchDialog.tsx' across the whole repo and found none. This scan can only see import() calls with a literal string specifier -- a dynamic import built from a variable or template literal (e.g. import(`./cmds/${name}.js`)) is invisible to it, so 'found none' means no LITERAL match was found, NOT that nothing imports this. 'PatternSearchDialogProps' may still be consumed via such a call. Also verify against consumption this scan cannot see at all (docs examples, published API surface, a runtime-built path/`new Worker(...)`) before deleting.
-- `src/components/redaction/RedactionToolbar.tsx` `RedactionToolbarProps`: Checked for a dynamic import() call with a LITERAL string specifier resolving to 'src/components/redaction/RedactionToolbar.tsx' across the whole repo and found none. This scan can only see import() calls with a literal string specifier -- a dynamic import built from a variable or template literal (e.g. import(`./cmds/${name}.js`)) is invisible to it, so 'found none' means no LITERAL match was found, NOT that nothing imports this. 'RedactionToolbarProps' may still be consumed via such a call. Also verify against consumption this scan cannot see at all (docs examples, published API surface, a runtime-built path/`new Worker(...)`) before deleting.
-- `src/components/redaction/RedactionVerify.tsx` `RedactionVerifyProps`: Checked for a dynamic import() call with a LITERAL string specifier resolving to 'src/components/redaction/RedactionVerify.tsx' across the whole repo and found none. This scan can only see import() calls with a literal string specifier -- a dynamic import built from a variable or template literal (e.g. import(`./cmds/${name}.js`)) is invisible to it, so 'found none' means no LITERAL match was found, NOT that nothing imports this. 'RedactionVerifyProps' may still be consumed via such a call. Also verify against consumption this scan cannot see at all (docs examples, published API surface, a runtime-built path/`new Worker(...)`) before deleting.
 - `src/components/settings/AutoReloadSettings.tsx` `AutoReloadSettings`: Checked for a dynamic import() call with a LITERAL string specifier resolving to 'src/components/settings/AutoReloadSettings.tsx' across the whole repo and found none. This scan can only see import() calls with a literal string specifier -- a dynamic import built from a variable or template literal (e.g. import(`./cmds/${name}.js`)) is invisible to it, so 'found none' means no LITERAL match was found, NOT that nothing imports this. 'AutoReloadSettings' may still be consumed via such a call. Also verify against consumption this scan cannot see at all (docs examples, published API surface, a runtime-built path/`new Worker(...)`) before deleting.
 - `src/components/sidebar/OutlinePanel.tsx` `OutlinePanel`: Checked for a dynamic import() call with a LITERAL string specifier resolving to 'src/components/sidebar/OutlinePanel.tsx' across the whole repo and found none. This scan can only see import() calls with a literal string specifier -- a dynamic import built from a variable or template literal (e.g. import(`./cmds/${name}.js`)) is invisible to it, so 'found none' means no LITERAL match was found, NOT that nothing imports this. 'OutlinePanel' may still be consumed via such a call. Also verify against consumption this scan cannot see at all (docs examples, published API surface, a runtime-built path/`new Worker(...)`) before deleting.
 - `src/components/sidebar/ThumbnailSidebar.tsx` `ThumbnailSidebar`: Checked for a dynamic import() call with a LITERAL string specifier resolving to 'src/components/sidebar/ThumbnailSidebar.tsx' across the whole repo and found none. This scan can only see import() calls with a literal string specifier -- a dynamic import built from a variable or template literal (e.g. import(`./cmds/${name}.js`)) is invisible to it, so 'found none' means no LITERAL match was found, NOT that nothing imports this. 'ThumbnailSidebar' may still be consumed via such a call. Also verify against consumption this scan cannot see at all (docs examples, published API surface, a runtime-built path/`new Worker(...)`) before deleting.

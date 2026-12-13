@@ -7,11 +7,11 @@
     "`unreferencedAnywhereNotes`'s dynamic-import check (`_dynamic_import_referrers`) only sees `import(...)` calls with a LITERAL string specifier. A dynamic import built from a variable or template literal (e.g. `import(`./cmds/${name}.js`)`, a command-dispatcher pattern) is invisible to it -- 'found none' in a note means no LITERAL match was found, NOT that nothing imports the file."
   ],
   "summary": {
-    "unusedExportCount": 1302,
-    "unreferencedAnywhereCount": 548,
+    "unusedExportCount": 1299,
+    "unreferencedAnywhereCount": 545,
     "referencedInModuleCount": 754,
     "unclassifiedExportCount": 0,
-    "noImporterFileCount": 244
+    "noImporterFileCount": 242
   },
   "unreferencedAnywhere": {
     "electron/autoSave.ts": [
@@ -351,15 +351,6 @@
     ],
     "src/components/offline/OfflineSettings.tsx": [
       "OfflineSettings"
-    ],
-    "src/components/redaction/PatternSearchDialog.tsx": [
-      "PatternSearchDialogProps"
-    ],
-    "src/components/redaction/RedactionToolbar.tsx": [
-      "RedactionToolbarProps"
-    ],
-    "src/components/redaction/RedactionVerify.tsx": [
-      "RedactionVerifyProps"
     ],
     "src/components/settings/AutoReloadSettings.tsx": [
       "AutoReloadSettings"
@@ -1307,15 +1298,6 @@
     },
     "src/components/offline/OfflineSettings.tsx": {
       "OfflineSettings": "Checked for a dynamic import() call with a LITERAL string specifier resolving to 'src/components/offline/OfflineSettings.tsx' across the whole repo and found none. This scan can only see import() calls with a literal string specifier -- a dynamic import built from a variable or template literal (e.g. import(`./cmds/${name}.js`)) is invisible to it, so 'found none' means no LITERAL match was found, NOT that nothing imports this. 'OfflineSettings' may still be consumed via such a call. Also verify against consumption this scan cannot see at all (docs examples, published API surface, a runtime-built path/`new Worker(...)`) before deleting."
-    },
-    "src/components/redaction/PatternSearchDialog.tsx": {
-      "PatternSearchDialogProps": "Checked for a dynamic import() call with a LITERAL string specifier resolving to 'src/components/redaction/PatternSearchDialog.tsx' across the whole repo and found none. This scan can only see import() calls with a literal string specifier -- a dynamic import built from a variable or template literal (e.g. import(`./cmds/${name}.js`)) is invisible to it, so 'found none' means no LITERAL match was found, NOT that nothing imports this. 'PatternSearchDialogProps' may still be consumed via such a call. Also verify against consumption this scan cannot see at all (docs examples, published API surface, a runtime-built path/`new Worker(...)`) before deleting."
-    },
-    "src/components/redaction/RedactionToolbar.tsx": {
-      "RedactionToolbarProps": "Checked for a dynamic import() call with a LITERAL string specifier resolving to 'src/components/redaction/RedactionToolbar.tsx' across the whole repo and found none. This scan can only see import() calls with a literal string specifier -- a dynamic import built from a variable or template literal (e.g. import(`./cmds/${name}.js`)) is invisible to it, so 'found none' means no LITERAL match was found, NOT that nothing imports this. 'RedactionToolbarProps' may still be consumed via such a call. Also verify against consumption this scan cannot see at all (docs examples, published API surface, a runtime-built path/`new Worker(...)`) before deleting."
-    },
-    "src/components/redaction/RedactionVerify.tsx": {
-      "RedactionVerifyProps": "Checked for a dynamic import() call with a LITERAL string specifier resolving to 'src/components/redaction/RedactionVerify.tsx' across the whole repo and found none. This scan can only see import() calls with a literal string specifier -- a dynamic import built from a variable or template literal (e.g. import(`./cmds/${name}.js`)) is invisible to it, so 'found none' means no LITERAL match was found, NOT that nothing imports this. 'RedactionVerifyProps' may still be consumed via such a call. Also verify against consumption this scan cannot see at all (docs examples, published API surface, a runtime-built path/`new Worker(...)`) before deleting."
     },
     "src/components/settings/AutoReloadSettings.tsx": {
       "AutoReloadSettings": "Checked for a dynamic import() call with a LITERAL string specifier resolving to 'src/components/settings/AutoReloadSettings.tsx' across the whole repo and found none. This scan can only see import() calls with a literal string specifier -- a dynamic import built from a variable or template literal (e.g. import(`./cmds/${name}.js`)) is invisible to it, so 'found none' means no LITERAL match was found, NOT that nothing imports this. 'AutoReloadSettings' may still be consumed via such a call. Also verify against consumption this scan cannot see at all (docs examples, published API surface, a runtime-built path/`new Worker(...)`) before deleting."
@@ -3248,7 +3230,6 @@
     "src/components/print/PrintQualitySelector.tsx",
     "src/components/print/PrinterStatus.tsx",
     "src/components/print/index.ts",
-    "src/components/redaction/index.ts",
     "src/components/scanner/BatchScanWorkflow.tsx",
     "src/components/scanner/ColorModeSelector.tsx",
     "src/components/scanner/CropTool.tsx",
@@ -3351,7 +3332,6 @@
     "src/lib/print/presets.ts",
     "src/lib/print/printQueue.ts",
     "src/lib/print/virtualPrinter.ts",
-    "src/lib/redaction/index.ts",
     "src/lib/scanner/documentDetection.ts",
     "src/lib/scanner/imageCompression.ts",
     "src/lib/scanner/perspectiveCorrection.ts",

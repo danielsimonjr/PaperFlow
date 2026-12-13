@@ -40,7 +40,7 @@ PaperFlow is a PDF editor. It runs as a Progressive Web Application (PWA) in a b
 src/
 ├── components/     # 209 files in 31 folders
 ├── core/           # Core feature catalog, the product boundary
-├── stores/         # 26 Zustand store modules
+├── stores/         # 25 Zustand store modules
 ├── lib/            # 173 files in 29 folders
 ├── hooks/          # 26 hook modules
 ├── types/          # 12 files
@@ -61,7 +61,7 @@ electron/
 | Category   | Count | Purpose                                    |
 |------------|-------|--------------------------------------------|
 | Core       | 8     | Document state, UI, history, settings      |
-| Advanced   | 5     | OCR, forms, redaction, comparison, batch   |
+| Advanced   | 4     | OCR, forms, comparison, batch              |
 | Desktop    | 9     | Updates, file watch, print, scanner, sync  |
 | Enterprise | 4     | Policy, licensing, LAN, kiosk mode         |
 
@@ -327,13 +327,12 @@ The store uses the `persist` middleware with the name `paperflow-document`. It p
 | signatureStore  | Saved signatures and placements      |
 | textStore       | Text editing state                   |
 
-**Advanced Stores (5)**
+**Advanced Stores (4)**
 
 | Store            | Purpose                        |
 |------------------|--------------------------------|
 | ocrStore         | OCR processing and results     |
 | formDesignerStore| Form design mode               |
-| redactionStore   | Redaction marks and patterns   |
 | comparisonStore  | Document comparison state      |
 | batchStore       | Batch processing queue (web)   |
 
@@ -1312,8 +1311,8 @@ Check: `repo-tools check . --docs=docs/architecture`
 
 | Claim | Value | Source |
 |-------|-------|--------|
-| totalFiles | 795 | file-inventory.json |
-| totalExports | 3433 | dependency-graph.json |
-| totalFunctions | 1455 | dependency-graph.json |
+| totalFiles | 782 | file-inventory.json |
+| totalExports | 3338 | dependency-graph.json |
+| totalFunctions | 1424 | dependency-graph.json |
 | totalClasses | 68 | dependency-graph.json |
-| totalInterfaces | 690 | dependency-graph.json |
+| totalInterfaces | 678 | dependency-graph.json |

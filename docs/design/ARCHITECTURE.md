@@ -86,7 +86,6 @@ paperflow/
 │   │   ├── forms/             # Form field components
 │   │   ├── signatures/        # Signature handling
 │   │   ├── pages/             # Page management
-│   │   ├── redaction/         # Redaction tools (Phase 2)
 │   │   ├── batch/             # Batch processing (Phase 2)
 │   │   ├── comparison/        # Document comparison (Phase 2)
 │   │   └── accessibility/     # Accessibility tools (Phase 2)
@@ -99,7 +98,6 @@ paperflow/
 │   │   ├── storage/           # IndexedDB operations
 │   │   ├── export/            # Export functionality
 │   │   ├── ocr/               # OCR processing (Phase 2)
-│   │   ├── redaction/         # Redaction engine (Phase 2)
 │   │   ├── comparison/        # Document comparison (Phase 2)
 │   │   ├── batch/             # Batch processing (Phase 2)
 │   │   └── accessibility/     # Accessibility checking (Phase 2)
@@ -217,7 +215,6 @@ paperflow/
 |-------|---------|
 | `ocrStore` | OCR processing state, results, language selection, preprocessing options |
 | `formDesignerStore` | Form design mode, field selection, clipboard, grid settings |
-| `redactionStore` | Redaction marks, patterns, verification, audit log |
 | `comparisonStore` | Document comparison state, results, view modes |
 | `batchStore` | Batch processing queue, operations, progress tracking |
 | `accessibilityStore` | Accessibility check results |
@@ -245,7 +242,6 @@ paperflow/
 | Module | Purpose |
 |--------|---------|
 | `lib/ocr/` | Tesseract.js OCR engine, image preprocessing, language loading, batch processing, layout analysis, export formats (hOCR, plain text, HTML) |
-| `lib/redaction/` | Pattern matching (SSN, phone, email, credit cards), redaction engine, verification, metadata scrubbing |
 | `lib/comparison/` | Text diff algorithm, comparison engine, report generation (text, HTML, JSON, PDF) |
 | `lib/batch/` | Batch processor, watermarks, headers/footers, Bates numbering, PDF flattening |
 | `lib/accessibility/` | PDF/UA checker, WCAG 2.1 compliance, contrast calculation, tag analysis |
@@ -270,7 +266,6 @@ paperflow/
 ### Phase 2 Components
 | Directory | Components |
 |-----------|------------|
-| `components/redaction/` | RedactionToolbar, PatternSearchDialog, RedactionVerify |
 | `components/batch/` | BatchPanel, WatermarkDialog, HeaderFooterDialog, BatesNumberDialog, FlattenDialog |
 | `components/comparison/` | ComparisonDialog, SideBySideView, OverlayView, ComparisonReport |
 | `components/accessibility/` | AccessibilityPanel, IssueList, AccessibilityReport |

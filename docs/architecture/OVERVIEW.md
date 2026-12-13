@@ -32,7 +32,6 @@ All PDF processing happens locally by default - documents never leave the user's
 | **Forms** | Form Design | Create and edit interactive PDF form fields | 2 |
 | **Signatures** | Digital Signatures | Draw, type, or upload signatures; signature field placement | 1 |
 | **OCR** | Text Recognition | Tesseract.js-powered OCR for scanned documents | 2 |
-| **Security** | Redaction | Pattern-based and manual content redaction | 2 |
 | **Comparison** | Document Diff | Side-by-side comparison with change highlighting | 2 |
 | **Batch** | Bulk Operations | Watermarks, headers/footers, Bates numbering, compression | 2 |
 | **Accessibility** | PDF/UA Compliance | Accessibility checking and WCAG compliance validation | 2 |
@@ -55,7 +54,7 @@ All PDF processing happens locally by default - documents never leave the user's
 |                           UI LAYER (React)                              |
 |  +------------------------------------------------------------------+  |
 |  |  Pages: Home, Viewer, Settings                                    |  |
-|  |  Components: 209 files                                            |  |
+|  |  Components: 205 files                                            |  |
 |  |    - viewer/     PDF rendering (PDFViewer, PageCanvas)            |  |
 |  |    - annotations/ Markup tools (Highlight, StickyNote, Drawing)   |  |
 |  |    - forms/      Form fields (TextField, Checkbox, Dropdown)      |  |
@@ -345,7 +344,7 @@ interface DateFormField extends BaseFormField {
 ```
 paperflow/
 ├── src/                          # Web application source
-│   ├── components/               # React components (209 files)
+│   ├── components/               # React components (205 files)
 │   │   ├── ui/                   # Reusable primitives
 │   │   │   ├── Button.tsx        # Button with variants
 │   │   │   ├── Dialog.tsx        # Modal dialog
@@ -393,7 +392,7 @@ paperflow/
 │   │       ├── PolicyStatusIndicator.tsx
 │   │       └── ConfigurationViewer.tsx
 │   │
-│   ├── stores/                   # Zustand state stores (27 files)
+│   ├── stores/                   # Zustand state stores (26 files)
 │   │   ├── documentStore.ts      # PDF document state
 │   │   ├── annotationStore.ts    # Annotation state
 │   │   ├── historyStore.ts       # Undo/redo
@@ -412,7 +411,7 @@ paperflow/
 │   │   ├── useOfflineSync.ts     # Offline sync
 │   │   └── useConnectionStatus.ts # Network status
 │   │
-│   ├── lib/                      # Core libraries (173 files)
+│   ├── lib/                      # Core libraries (168 files)
 │   │   ├── pdf/                  # PDF operations
 │   │   │   ├── renderer.ts       # PDF.js wrapper
 │   │   │   ├── saver.ts          # pdf-lib save operations
@@ -497,7 +496,7 @@ paperflow/
 │       ├── menu.ts               # Native menus
 │       └── shortcuts.ts          # Global shortcuts
 │
-├── tests/                        # Test suites (184 files)
+├── tests/                        # Test suites (181 files)
 │   ├── unit/                     # Unit tests (Vitest)
 │   ├── integration/              # Integration tests
 │   └── e2e/                      # E2E tests (Playwright)
@@ -886,7 +885,7 @@ Check: `repo-tools check . --docs=docs/architecture`
 
 | Claim | Value | Source |
 |---|---|---|
-| totalFiles | 795 | repo-tools map (file-inventory.json, whole repository: TypeScript and JavaScript source files) |
+| totalFiles | 782 | repo-tools map (file-inventory.json, whole repository: TypeScript and JavaScript source files) |
 
 The per-folder file counts in the Directory Structure section come from the same `file-inventory.json`. They are not `repo-tools check` metrics.
 

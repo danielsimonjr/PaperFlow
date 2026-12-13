@@ -381,55 +381,6 @@ User initiates OCR         →  Identify pages needing OCR
                            →  Mark document modified
 ```
 
-### Redaction Flow
-
-Secure removal of sensitive information with audit trail support.
-
-```
-┌─────────────┐     ┌─────────────┐     ┌─────────────────┐
-│   Pattern   │ ──► │    Match    │ ──► │     Mark        │
-│   Search    │     │  Detection  │     │   Creation      │
-└─────────────┘     └─────────────┘     └────────┬────────┘
-                                                 │
-                                                 ▼
-┌─────────────┐     ┌─────────────┐     ┌─────────────────┐
-│  Audit Log  │ ◄── │ Verification│ ◄── │   User Review   │
-│  (export)   │     │  (applied)  │     │   & Approval    │
-└─────────────┘     └──────┬──────┘     └─────────────────┘
-                           │
-                           ▼
-                    ┌─────────────┐
-                    │   Apply     │
-                    │  Redaction  │
-                    └─────────────┘
-```
-
-```
-Redaction Process              System Response
-─────────────────────────────────────────────────────────────
-Define search pattern      →  Parse regex/text pattern
-                           →  Search all pages for matches
-                           →  Return match locations
-
-Mark for redaction         →  Create redaction annotation
-                           →  Show visual preview (strikethrough)
-                           →  Store in redactionStore
-
-User reviews marks         →  Display all pending redactions
-                           →  Allow approve/reject per mark
-                           →  Allow manual area selection
-
-Apply redactions           →  Remove underlying content (permanent)
-                           →  Fill areas with solid color
-                           →  Remove from text layer
-                           →  Update search index
-
-Generate audit log         →  Record redaction locations
-                           →  Record original text (if permitted)
-                           →  Timestamp and user info
-                           →  Export as JSON/PDF report
-```
-
 ### Document Comparison Flow
 
 Side-by-side comparison of two PDF documents with change highlighting.

@@ -1,19 +1,19 @@
 {
   "metadata": {
-    "totalSourceFiles": 559,
-    "totalTestFiles": 213,
+    "totalSourceFiles": 549,
+    "totalTestFiles": 210,
     "testedCount": 14,
-    "untestedCount": 545,
-    "coveragePercent": "2.5",
+    "untestedCount": 535,
+    "coveragePercent": "2.6",
     "effectiveCoverage": {
       "policyLoaded": false,
-      "activeFiles": 559,
+      "activeFiles": 549,
       "testedActive": 14,
-      "activeUntested": 545,
+      "activeUntested": 535,
       "excludedTotal": 0,
-      "percent": "2.5",
+      "percent": "2.6",
       "breakdown": {
-        "active_untested": 545
+        "active_untested": 535
       }
     }
   },
@@ -222,10 +222,6 @@
     "src/components/print/PrinterStatus.tsx",
     "src/components/print/ScaleOptions.tsx",
     "src/components/print/index.ts",
-    "src/components/redaction/PatternSearchDialog.tsx",
-    "src/components/redaction/RedactionToolbar.tsx",
-    "src/components/redaction/RedactionVerify.tsx",
-    "src/components/redaction/index.ts",
     "src/components/scanner/BatchScanWorkflow.tsx",
     "src/components/scanner/ColorModeSelector.tsx",
     "src/components/scanner/CropTool.tsx",
@@ -463,11 +459,6 @@
     "src/lib/print/printQueue.ts",
     "src/lib/print/printRenderer.ts",
     "src/lib/print/virtualPrinter.ts",
-    "src/lib/redaction/index.ts",
-    "src/lib/redaction/patternMatcher.ts",
-    "src/lib/redaction/redactionEngine.ts",
-    "src/lib/redaction/redactionVerify.ts",
-    "src/lib/redaction/types.ts",
     "src/lib/scanner/documentDetection.ts",
     "src/lib/scanner/imageCompression.ts",
     "src/lib/scanner/perspectiveCorrection.ts",
@@ -534,7 +525,6 @@
     "src/stores/offlineStore.ts",
     "src/stores/printStore.ts",
     "src/stores/recentFilesStore.ts",
-    "src/stores/redactionStore.ts",
     "src/stores/scannerStore.ts",
     "src/stores/securityStore.ts",
     "src/stores/settingsStore.ts",
@@ -826,10 +816,6 @@
     "src/components/print/PrinterStatus.tsx": [],
     "src/components/print/ScaleOptions.tsx": [],
     "src/components/print/index.ts": [],
-    "src/components/redaction/PatternSearchDialog.tsx": [],
-    "src/components/redaction/RedactionToolbar.tsx": [],
-    "src/components/redaction/RedactionVerify.tsx": [],
-    "src/components/redaction/index.ts": [],
     "src/components/scanner/BatchScanWorkflow.tsx": [],
     "src/components/scanner/ColorModeSelector.tsx": [],
     "src/components/scanner/CropTool.tsx": [],
@@ -1070,11 +1056,6 @@
     "src/lib/print/printQueue.ts": [],
     "src/lib/print/printRenderer.ts": [],
     "src/lib/print/virtualPrinter.ts": [],
-    "src/lib/redaction/index.ts": [],
-    "src/lib/redaction/patternMatcher.ts": [],
-    "src/lib/redaction/redactionEngine.ts": [],
-    "src/lib/redaction/redactionVerify.ts": [],
-    "src/lib/redaction/types.ts": [],
     "src/lib/scanner/documentDetection.ts": [],
     "src/lib/scanner/imageCompression.ts": [],
     "src/lib/scanner/perspectiveCorrection.ts": [],
@@ -1141,7 +1122,6 @@
     "src/stores/offlineStore.ts": [],
     "src/stores/printStore.ts": [],
     "src/stores/recentFilesStore.ts": [],
-    "src/stores/redactionStore.ts": [],
     "src/stores/scannerStore.ts": [],
     "src/stores/securityStore.ts": [],
     "src/stores/settingsStore.ts": [],
@@ -1382,8 +1362,6 @@
     "tests/unit/lib/print/imposition.test.ts": [],
     "tests/unit/lib/print/pdfRenderer.test.ts": [],
     "tests/unit/lib/print/printRenderer.test.ts": [],
-    "tests/unit/lib/redaction/patternMatcher.test.ts": [],
-    "tests/unit/lib/redaction/redactionEngine.test.ts": [],
     "tests/unit/lib/scanner/documentDetection.test.ts": [],
     "tests/unit/lib/scanner/scannerProvider.test.ts": [],
     "tests/unit/lib/security/fido2Server.test.ts": [],
@@ -1406,7 +1384,6 @@
     "tests/unit/stores/historyStore.test.ts": [],
     "tests/unit/stores/nativeBatchStore.test.ts": [],
     "tests/unit/stores/ocrStore.test.ts": [],
-    "tests/unit/stores/redactionStore.test.ts": [],
     "tests/unit/stores/settingsStore.test.ts": [],
     "tests/unit/stores/signatureStore.test.ts": [],
     "tests/unit/stores/textStore.test.ts": [],
@@ -2231,22 +2208,6 @@
     },
     {
       "file": "src/components/print/index.ts",
-      "category": null
-    },
-    {
-      "file": "src/components/redaction/PatternSearchDialog.tsx",
-      "category": null
-    },
-    {
-      "file": "src/components/redaction/RedactionToolbar.tsx",
-      "category": null
-    },
-    {
-      "file": "src/components/redaction/RedactionVerify.tsx",
-      "category": null
-    },
-    {
-      "file": "src/components/redaction/index.ts",
       "category": null
     },
     {
@@ -3198,26 +3159,6 @@
       "category": null
     },
     {
-      "file": "src/lib/redaction/index.ts",
-      "category": null
-    },
-    {
-      "file": "src/lib/redaction/patternMatcher.ts",
-      "category": null
-    },
-    {
-      "file": "src/lib/redaction/redactionEngine.ts",
-      "category": null
-    },
-    {
-      "file": "src/lib/redaction/redactionVerify.ts",
-      "category": null
-    },
-    {
-      "file": "src/lib/redaction/types.ts",
-      "category": null
-    },
-    {
       "file": "src/lib/scanner/documentDetection.ts",
       "category": null
     },
@@ -3479,10 +3420,6 @@
     },
     {
       "file": "src/stores/recentFilesStore.ts",
-      "category": null
-    },
-    {
-      "file": "src/stores/redactionStore.ts",
       "category": null
     },
     {
