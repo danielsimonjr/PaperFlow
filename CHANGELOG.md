@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- The Enterprise and License optional modules are labelled in Settings: no setting reads the organization policy, and the license check gates no feature. Text only; no behaviour change.
 - The Scanner optional module is labelled in Settings and on its toolbar button: the dialog lists sample scanners and cannot scan yet. Text only; no behaviour change.
 - The README states the known limits of the unfinished features. The README no longer claims true redaction.
 - The Batch optional module is labelled in Settings and on its toolbar button: it shows the dashboard and cannot create or run a job yet. Text only; no behaviour change.

@@ -142,6 +142,7 @@ export const OPTIONAL_MODULES: readonly OptionalModule[] = [
     summary: 'Managed policy, locked settings, and configuration export.',
     stores: ['enterprisePolicyStore'],
     defaultEnabled: false,
+    notice: 'Not functional yet: no setting reads the organization policy.',
   },
   {
     id: 'license',
@@ -149,6 +150,7 @@ export const OPTIONAL_MODULES: readonly OptionalModule[] = [
     summary: 'License storage, feature gating, and hardware fingerprint checks.',
     stores: ['licenseStore'],
     defaultEnabled: false,
+    notice: 'Format check only: the licence gates no feature.',
   },
   {
     id: 'kiosk',
