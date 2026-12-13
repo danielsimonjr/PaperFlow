@@ -156,11 +156,6 @@ export const IPC_CHANNELS = {
   SCANNER_CANCEL: 'scanner-cancel',
   SCANNER_BATCH_SCAN: 'scanner-batch-scan',
 
-  // WebAuthn operations
-  WEBAUTHN_IS_AVAILABLE: 'webauthn-is-available',
-  WEBAUTHN_IS_PLATFORM_AVAILABLE: 'webauthn-is-platform-available',
-  WEBAUTHN_GET_AUTHENTICATORS: 'webauthn-get-authenticators',
-
   // Update operations (extended)
   UPDATE_CHECK: 'update-check',
   UPDATE_INSTALL: 'update-install',

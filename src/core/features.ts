@@ -170,6 +170,7 @@ export const OPTIONAL_MODULES: readonly OptionalModule[] = [
     summary: 'Scan pages from a connected scanner.',
     stores: ['scannerStore'],
     defaultEnabled: false,
+    notice: 'Not functional yet: the dialog lists sample scanners and cannot scan.',
   },
   {
     id: 'batch',

@@ -7,11 +7,11 @@
     "`unreferencedAnywhereNotes`'s dynamic-import check (`_dynamic_import_referrers`) only sees `import(...)` calls with a LITERAL string specifier. A dynamic import built from a variable or template literal (e.g. `import(`./cmds/${name}.js`)`, a command-dispatcher pattern) is invisible to it -- 'found none' in a note means no LITERAL match was found, NOT that nothing imports the file."
   ],
   "summary": {
-    "unusedExportCount": 1306,
-    "unreferencedAnywhereCount": 549,
-    "referencedInModuleCount": 757,
+    "unusedExportCount": 1302,
+    "unreferencedAnywhereCount": 548,
+    "referencedInModuleCount": 754,
     "unclassifiedExportCount": 0,
-    "noImporterFileCount": 245
+    "noImporterFileCount": 244
   },
   "unreferencedAnywhere": {
     "electron/autoSave.ts": [
@@ -142,9 +142,6 @@
       "getActiveBlockers",
       "withPowerSaveBlocking",
       "withPowerSaveBlockingAndProgress"
-    ],
-    "electron/preload/webauthnPreload.ts": [
-      "exposeWebAuthnAPI"
     ],
     "electron/protocol.ts": [
       "clearPendingProtocolUrl",
@@ -1101,9 +1098,6 @@
       "getActiveBlockers": "Checked for a dynamic import() call with a LITERAL string specifier resolving to 'electron/powerSave.ts' across the whole repo and found none. This scan can only see import() calls with a literal string specifier -- a dynamic import built from a variable or template literal (e.g. import(`./cmds/${name}.js`)) is invisible to it, so 'found none' means no LITERAL match was found, NOT that nothing imports this. 'getActiveBlockers' may still be consumed via such a call. Also verify against consumption this scan cannot see at all (docs examples, published API surface, a runtime-built path/`new Worker(...)`) before deleting.",
       "withPowerSaveBlocking": "Checked for a dynamic import() call with a LITERAL string specifier resolving to 'electron/powerSave.ts' across the whole repo and found none. This scan can only see import() calls with a literal string specifier -- a dynamic import built from a variable or template literal (e.g. import(`./cmds/${name}.js`)) is invisible to it, so 'found none' means no LITERAL match was found, NOT that nothing imports this. 'withPowerSaveBlocking' may still be consumed via such a call. Also verify against consumption this scan cannot see at all (docs examples, published API surface, a runtime-built path/`new Worker(...)`) before deleting.",
       "withPowerSaveBlockingAndProgress": "Checked for a dynamic import() call with a LITERAL string specifier resolving to 'electron/powerSave.ts' across the whole repo and found none. This scan can only see import() calls with a literal string specifier -- a dynamic import built from a variable or template literal (e.g. import(`./cmds/${name}.js`)) is invisible to it, so 'found none' means no LITERAL match was found, NOT that nothing imports this. 'withPowerSaveBlockingAndProgress' may still be consumed via such a call. Also verify against consumption this scan cannot see at all (docs examples, published API surface, a runtime-built path/`new Worker(...)`) before deleting."
-    },
-    "electron/preload/webauthnPreload.ts": {
-      "exposeWebAuthnAPI": "Checked for a dynamic import() call with a LITERAL string specifier resolving to 'electron/preload/webauthnPreload.ts' across the whole repo and found none. This scan can only see import() calls with a literal string specifier -- a dynamic import built from a variable or template literal (e.g. import(`./cmds/${name}.js`)) is invisible to it, so 'found none' means no LITERAL match was found, NOT that nothing imports this. 'exposeWebAuthnAPI' may still be consumed via such a call. Also verify against consumption this scan cannot see at all (docs examples, published API surface, a runtime-built path/`new Worker(...)`) before deleting."
     },
     "electron/protocol.ts": {
       "clearPendingProtocolUrl": "Checked for a dynamic import() call with a LITERAL string specifier resolving to 'electron/protocol.ts' across the whole repo and found none. This scan can only see import() calls with a literal string specifier -- a dynamic import built from a variable or template literal (e.g. import(`./cmds/${name}.js`)) is invisible to it, so 'found none' means no LITERAL match was found, NOT that nothing imports this. 'clearPendingProtocolUrl' may still be consumed via such a call. Also verify against consumption this scan cannot see at all (docs examples, published API surface, a runtime-built path/`new Worker(...)`) before deleting.",
@@ -2116,9 +2110,6 @@
     "electron/preload/networkPreload.ts": [
       "NetworkAPI"
     ],
-    "electron/preload/webauthnPreload.ts": [
-      "webauthnAPI"
-    ],
     "electron/print.ts": [
       "PrintPreviewResult",
       "PrintResult",
@@ -2724,7 +2715,6 @@
       "StoredLicenseData"
     ],
     "src/lib/license/licenseValidator.ts": [
-      "decodeLicenseKey",
       "getExpiryWarning",
       "isFeatureAvailable",
       "isValidKeyFormat",
@@ -2819,7 +2809,6 @@
     "src/lib/print/nupLayout.ts": [
       "NUpConfig",
       "NUpInfo",
-      "NUpLayout",
       "NUpLayoutResult",
       "PageCell",
       "SheetLayout"
@@ -3193,7 +3182,6 @@
     "electron/main/scanner/scannerBridge.ts",
     "electron/main/updates/differential.ts",
     "electron/preload/networkPreload.ts",
-    "electron/preload/webauthnPreload.ts",
     "electron/taskbarOverlay.ts",
     "electron/taskbarProgress.ts",
     "electron/thumbnailToolbar.ts",

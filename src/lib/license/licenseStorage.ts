@@ -30,7 +30,6 @@ import type { LocalBinding } from './licenseBinding';
 const STORAGE_KEYS = {
   LICENSE: 'paperflow-license',
   CACHE: 'paperflow-license-cache',
-  GRACE: 'paperflow-license-grace',
   HMAC_SEED: 'paperflow-license-hmac-seed',
 } as const;
 
@@ -339,7 +338,7 @@ function tryReadLegacy(b64: string): LegacyV1Body | null {
 // ---------------------------------------------------------------------------
 
 /**
- * The module stores the license record and the license cache in local storage, and the grace period as plain JSON.
+ * The module stores the license record and the license cache in local storage.
  * The license record has an HMAC integrity check. The module encrypts the license record and the license cache with the
  * OS safe storage when the OS safe storage is available, and only base64-encodes them otherwise.
  */
@@ -449,27 +448,6 @@ export class LicenseStorage {
 
   clearCache(): void {
     localStorage.removeItem(STORAGE_KEYS.CACHE);
-  }
-
-  saveGracePeriod(data: { startedAt: number; endsAt: number; reason: string }): void {
-    try {
-      localStorage.setItem(STORAGE_KEYS.GRACE, JSON.stringify(data));
-    } catch {
-      /* ignore */
-    }
-  }
-
-  loadGracePeriod(): { startedAt: number; endsAt: number; reason: string } | null {
-    try {
-      const data = localStorage.getItem(STORAGE_KEYS.GRACE);
-      return data ? JSON.parse(data) : null;
-    } catch {
-      return null;
-    }
-  }
-
-  clearGracePeriod(): void {
-    localStorage.removeItem(STORAGE_KEYS.GRACE);
   }
 
   hasStoredLicense(): boolean {

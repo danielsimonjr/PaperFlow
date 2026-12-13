@@ -154,7 +154,7 @@ UI Components → Zustand Stores → Core Libraries (PDF.js/pdf-lib) → Indexed
 ```
 electron/
 ├── main/           # Main process (index.ts, windowManager, lifecycle, security, updater)
-├── preload/        # Preload scripts (index.ts, networkPreload, webauthnPreload)
+├── preload/        # Preload scripts (index.ts, networkPreload)
 ├── ipc/            # IPC handlers and types (channels, handlers, fileHandlers)
 ├── workers/        # Worker threads (workerPool, pdfWorker)
 └── *.ts            # Feature modules (tray, menu, shortcuts, etc.)

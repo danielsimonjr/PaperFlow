@@ -69,14 +69,11 @@ electron/
 │   │   └── types.ts               PrintMargins, PageRange, DuplexMode, PrintDPI
 │   ├── scanner/
 │   │   └── scannerBridge.ts       ScannerBridge, setupScannerBridge (no import)
-│   ├── security/
-│   │   └── webauthnBridge.ts      WebAuthnBridge (no import)
 │   └── updates/
 │       └── differential.ts        DifferentialUpdater (no import)
 ├── preload/
 │   ├── index.ts                   Main preload, built to index.cjs
-│   ├── networkPreload.ts          NetworkAPI (no import)
-│   └── webauthnPreload.ts         webauthnAPI, exposeWebAuthnAPI (no import)
+│   └── networkPreload.ts          NetworkAPI (no import)
 ├── ipc/
 │   ├── channels.ts                IPC_CHANNELS, IPC_EVENTS
 │   ├── types.ts                   Payload types and ElectronAPI
@@ -258,9 +255,9 @@ The tray listens for the `click`, `double-click`, and `right-click` events.
 - macOS Touch Bar: `electron/touchbar/touchBarManager.ts` defines `initializeTouchBar`. No file imports it.
 - Linux launcher: `electron/linuxLauncher.ts` defines `LinuxLauncherManager`. No file imports it.
 
-## Scanner and WebAuthn Bridges
+## Scanner Bridge
 
-`electron/main/scanner/scannerBridge.ts` and `electron/main/security/webauthnBridge.ts` define the scanner and WebAuthn bridges. No file imports them. The WebAuthn preload script `electron/preload/webauthnPreload.ts` also has no import.
+`electron/main/scanner/scannerBridge.ts` defines the scanner bridge. No file imports it. The bridge returns sample data.
 
 ## Build Configuration
 

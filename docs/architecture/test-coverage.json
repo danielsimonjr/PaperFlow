@@ -1,19 +1,19 @@
 {
   "metadata": {
-    "totalSourceFiles": 561,
-    "totalTestFiles": 214,
-    "testedCount": 15,
-    "untestedCount": 546,
-    "coveragePercent": "2.7",
+    "totalSourceFiles": 559,
+    "totalTestFiles": 213,
+    "testedCount": 14,
+    "untestedCount": 545,
+    "coveragePercent": "2.5",
     "effectiveCoverage": {
       "policyLoaded": false,
-      "activeFiles": 561,
-      "testedActive": 15,
-      "activeUntested": 546,
+      "activeFiles": 559,
+      "testedActive": 14,
+      "activeUntested": 545,
       "excludedTotal": 0,
-      "percent": "2.7",
+      "percent": "2.5",
       "breakdown": {
-        "active_untested": 546
+        "active_untested": 545
       }
     }
   },
@@ -62,7 +62,6 @@
     "electron/powerSave.ts",
     "electron/preload/index.ts",
     "electron/preload/networkPreload.ts",
-    "electron/preload/webauthnPreload.ts",
     "electron/print.ts",
     "electron/protocol.ts",
     "electron/recentFiles.ts",
@@ -573,7 +572,6 @@
     "electron/ipc/safeStorageHandlers.ts",
     "electron/ipc/types.ts",
     "electron/main/security.ts",
-    "electron/main/security/webauthnBridge.ts",
     "electron/main/windowManager.ts",
     "electron/main/windowState.ts",
     "electron/menuTemplate.ts",
@@ -638,9 +636,6 @@
     "electron/main/print/spoolerIntegration.ts": [],
     "electron/main/print/types.ts": [],
     "electron/main/scanner/scannerBridge.ts": [],
-    "electron/main/security/webauthnBridge.ts": [
-      "tests/electron/webauthnPermissions.test.ts"
-    ],
     "electron/main/security.ts": [
       "tests/electron/csp.test.ts",
       "tests/electron/security.test.ts"
@@ -665,7 +660,6 @@
     "electron/powerSave.ts": [],
     "electron/preload/index.ts": [],
     "electron/preload/networkPreload.ts": [],
-    "electron/preload/webauthnPreload.ts": [],
     "electron/print.ts": [],
     "electron/protocol.ts": [],
     "electron/recentFiles.ts": [],
@@ -1236,9 +1230,6 @@
     "tests/electron/updater.test.ts": [
       "electron/ipc/types.ts"
     ],
-    "tests/electron/webauthnPermissions.test.ts": [
-      "electron/main/security/webauthnBridge.ts"
-    ],
     "tests/electron/windowManager.test.ts": [
       "electron/main/windowManager.ts",
       "electron/main/windowState.ts"
@@ -1600,10 +1591,6 @@
     },
     {
       "file": "electron/preload/networkPreload.ts",
-      "category": null
-    },
-    {
-      "file": "electron/preload/webauthnPreload.ts",
       "category": null
     },
     {

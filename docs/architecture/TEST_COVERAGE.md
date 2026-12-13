@@ -8,16 +8,16 @@
 
 | Metric | Count |
 |--------|-------|
-| Total Source Files | 561 |
-| Total Test Files | 214 |
-| Source Files with Tests | 15 |
-| Source Files without Tests | 546 |
-| Coverage (raw, direct-import) | **2.7%** |
+| Total Source Files | 559 |
+| Total Test Files | 213 |
+| Source Files with Tests | 14 |
+| Source Files without Tests | 545 |
+| Coverage (raw, direct-import) | **2.5%** |
 ---
 
 ## Source Files Not Imported By A Test
 
-The following 546 source files are not directly imported by any test file:
+The following 545 source files are not directly imported by any test file:
 
 ### root/
 
@@ -89,7 +89,6 @@ The following 546 source files are not directly imported by any test file:
 
 - `electron/preload/index.ts` → Expected test: `tests/unit/preload/index.test.ts`
 - `electron/preload/networkPreload.ts` → Expected test: `tests/unit/preload/networkPreload.test.ts`
-- `electron/preload/webauthnPreload.ts` → Expected test: `tests/unit/preload/webauthnPreload.test.ts`
 
 ### touchbar/
 
@@ -635,7 +634,6 @@ The following 546 source files are not directly imported by any test file:
 | `ipc/safeStorageHandlers.ts` | `safeStorageBridge.test.ts` |
 | `ipc/types.ts` | `updater.test.ts` |
 | `main/security.ts` | `csp.test.ts`, `security.test.ts` |
-| `security/webauthnBridge.ts` | `webauthnPermissions.test.ts` |
 | `main/windowManager.ts` | `windowManager.test.ts` |
 | `main/windowState.ts` | `windowManager.test.ts` |
 | `electron/menuTemplate.ts` | `menu.test.ts` |
@@ -681,7 +679,6 @@ The following 546 source files are not directly imported by any test file:
 | `electron/shortcuts.test.ts` | 1 files |
 | `electron/tray.test.ts` | 1 files |
 | `electron/updater.test.ts` | 1 files |
-| `electron/webauthnPermissions.test.ts` | 1 files |
 | `electron/windowManager.test.ts` | 2 files |
 | `enterprise/configMerger.test.ts` | 0 files |
 | `enterprise/configParser.test.ts` | 0 files |

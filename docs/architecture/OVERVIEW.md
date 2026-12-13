@@ -471,13 +471,11 @@ paperflow/
 │   │   ├── updater.ts            # Auto-update integration
 │   │   ├── print/                # Native print integration
 │   │   ├── scanner/              # Scanner bridge
-│   │   ├── security/             # WebAuthn bridge
 │   │   └── updates/              # Differential updates
 │   │
 │   ├── preload/                  # Preload scripts
 │   │   ├── index.ts              # Main preload (electronAPI)
-│   │   ├── networkPreload.ts     # Network status
-│   │   └── webauthnPreload.ts    # WebAuthn API
+│   │   └── networkPreload.ts     # Network status
 │   │
 │   ├── ipc/                      # IPC handlers
 │   │   ├── channels.ts           # Channel name constants
@@ -888,7 +886,7 @@ Check: `repo-tools check . --docs=docs/architecture`
 
 | Claim | Value | Source |
 |---|---|---|
-| totalFiles | 798 | repo-tools map (file-inventory.json, whole repository: TypeScript and JavaScript source files) |
+| totalFiles | 795 | repo-tools map (file-inventory.json, whole repository: TypeScript and JavaScript source files) |
 
 The per-folder file counts in the Directory Structure section come from the same `file-inventory.json`. They are not `repo-tools check` metrics.
 

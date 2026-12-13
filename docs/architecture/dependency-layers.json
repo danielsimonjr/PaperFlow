@@ -3162,47 +3162,6 @@
           "SCANNER_CHANNELS"
         ]
       },
-      "electron/main/security/webauthnBridge.ts": {
-        "description": "Electron WebAuthn Bridge",
-        "externalDependencies": [
-          {
-            "package": "electron",
-            "imports": [
-              "BrowserWindow",
-              "ipcMain",
-              "session"
-            ]
-          }
-        ],
-        "nodeDependencies": [],
-        "internalDependencies": [
-          {
-            "file": "../../ipc/channels",
-            "imports": [
-              "IPC_CHANNELS"
-            ]
-          },
-          {
-            "file": "../security",
-            "imports": [
-              "ALLOWED_PERMISSIONS"
-            ]
-          }
-        ],
-        "workspaceDependencies": [],
-        "exports": [
-          "WebAuthnBridge",
-          "getWebAuthnBridge",
-          "initializeWebAuthnBridge"
-        ],
-        "classes": [
-          "WebAuthnBridge"
-        ],
-        "functions": [
-          "getWebAuthnBridge",
-          "initializeWebAuthnBridge"
-        ]
-      },
       "electron/main/security.ts": {
         "description": "Security Configuration",
         "externalDependencies": [
@@ -3646,38 +3605,6 @@
         "exports": [],
         "interfaces": [
           "NetworkAPI"
-        ]
-      },
-      "electron/preload/webauthnPreload.ts": {
-        "description": "WebAuthn Preload",
-        "externalDependencies": [
-          {
-            "package": "electron",
-            "imports": [
-              "contextBridge",
-              "ipcRenderer"
-            ]
-          }
-        ],
-        "nodeDependencies": [],
-        "internalDependencies": [
-          {
-            "file": "../ipc/channels",
-            "imports": [
-              "IPC_CHANNELS"
-            ]
-          }
-        ],
-        "workspaceDependencies": [],
-        "exports": [
-          "webauthnAPI",
-          "exposeWebAuthnAPI"
-        ],
-        "functions": [
-          "exposeWebAuthnAPI"
-        ],
-        "constants": [
-          "webauthnAPI"
         ]
       }
     },
@@ -23516,7 +23443,6 @@
         "electron/main/print/spoolerIntegration.ts",
         "electron/main/print/types.ts",
         "electron/main/scanner/scannerBridge.ts",
-        "electron/main/security/webauthnBridge.ts",
         "electron/main/security.ts",
         "electron/main/updater.ts",
         "electron/main/updates/differential.ts",
@@ -23530,8 +23456,7 @@
       "name": "Electron/preload",
       "files": [
         "electron/preload/index.ts",
-        "electron/preload/networkPreload.ts",
-        "electron/preload/webauthnPreload.ts"
+        "electron/preload/networkPreload.ts"
       ]
     },
     {

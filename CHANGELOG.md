@@ -9,10 +9,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- The Scanner optional module is labelled in Settings and on its toolbar button: the dialog lists sample scanners and cannot scan yet. Text only; no behaviour change.
+- The README states the known limits of the unfinished features. The README no longer claims true redaction.
 - The Batch optional module is labelled in Settings and on its toolbar button: it shows the dashboard and cannot create or run a job yet. Text only; no behaviour change.
+
+### Removed
+
+- The unused WebAuthn bridge (`electron/main/security/webauthnBridge.ts`), its preload (`electron/preload/webauthnPreload.ts`), the 3 `WEBAUTHN_*` IPC channel names and their test. No code imported, built or handled them.
+- The unused grace-period methods of `LicenseStorage` (`saveGracePeriod`, `loadGracePeriod`, `clearGracePeriod`) and their storage key. No code called them.
 
 ### Fixed
 
+- Correction: the Phase 2 entry of this changelog claimed "permanent redaction with content removal". The release did not ship redaction.
 - OCR: a page that fails no longer disappears silently. The dialog finishes the other pages and reports the failed page numbers through the OCR error (shown by OCRProgress).
 - Enterprise policy: the control inside `LockedSettingWrapper` is `inert` while its setting is locked, so keyboard focus and input cannot change a policy-managed setting (the overlay blocked pointer clicks only).
 
@@ -1490,7 +1498,7 @@ If upgrading from the PWA version:
 
 ### Phase 2: Advanced Features Release
 
-This release completes Phase 2 development, adding professional-grade tools for OCR, form design, redaction, document comparison, batch processing, and accessibility compliance.
+This release completes Phase 2 development, adding professional-grade tools for OCR, form design, document comparison, batch processing, and accessibility compliance.
 
 ### Added
 
@@ -1513,10 +1521,7 @@ This release completes Phase 2 development, adding professional-grade tools for 
 #### Redaction Tools
 - Pattern-based redaction (SSN, credit cards, phone numbers, emails)
 - Custom regex pattern support
-- Search and redact across entire document
-- Redaction verification workflow
-- Metadata scrubbing (author, timestamps, comments)
-- Permanent redaction with content removal
+- Correction: this release did not ship redaction. No code removes content from a PDF or scrubs metadata. See Unreleased.
 
 #### Document Comparison
 - Text-based diff comparison
