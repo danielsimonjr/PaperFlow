@@ -13,33 +13,34 @@ This document provides a comprehensive dependency graph of all files, components
 ## Table of Contents
 
 1. [Overview](#overview)
-2. [Cli Dependencies](#cli-dependencies)
-3. [Electron Dependencies](#electron-dependencies)
-4. [Electron/ipc Dependencies](#electron-ipc-dependencies)
-5. [Electron/main Dependencies](#electron-main-dependencies)
-6. [Electron/preload Dependencies](#electron-preload-dependencies)
-7. [Electron/touchbar Dependencies](#electron-touchbar-dependencies)
-8. [Electron/workers Dependencies](#electron-workers-dependencies)
-9. [Public Dependencies](#public-dependencies)
-10. [Server/update Dependencies](#server-update-dependencies)
-11. [Root Dependencies](#root-dependencies)
-12. [Components Dependencies](#components-dependencies)
-13. [Constants Dependencies](#constants-dependencies)
-14. [Contexts Dependencies](#contexts-dependencies)
-15. [Core Dependencies](#core-dependencies)
-16. [Hooks Dependencies](#hooks-dependencies)
-17. [Lib Dependencies](#lib-dependencies)
-18. [Modules Dependencies](#modules-dependencies)
-19. [Pages Dependencies](#pages-dependencies)
-20. [Stores Dependencies](#stores-dependencies)
-21. [Styles Dependencies](#styles-dependencies)
-22. [Types Dependencies](#types-dependencies)
-23. [Utils Dependencies](#utils-dependencies)
-24. [Workers Dependencies](#workers-dependencies)
-25. [Dependency Matrix](#dependency-matrix)
-26. [Circular Dependency Analysis](#circular-dependency-analysis)
-27. [Visual Dependency Graph](#visual-dependency-graph)
-28. [Summary Statistics](#summary-statistics)
+2. [Package Dependencies](#package-dependencies)
+3. [Cli Dependencies](#cli-dependencies)
+4. [Electron Dependencies](#electron-dependencies)
+5. [Electron/ipc Dependencies](#electron-ipc-dependencies)
+6. [Electron/main Dependencies](#electron-main-dependencies)
+7. [Electron/preload Dependencies](#electron-preload-dependencies)
+8. [Electron/touchbar Dependencies](#electron-touchbar-dependencies)
+9. [Electron/workers Dependencies](#electron-workers-dependencies)
+10. [Public Dependencies](#public-dependencies)
+11. [Server/update Dependencies](#server-update-dependencies)
+12. [Root Dependencies](#root-dependencies)
+13. [Components Dependencies](#components-dependencies)
+14. [Constants Dependencies](#constants-dependencies)
+15. [Contexts Dependencies](#contexts-dependencies)
+16. [Core Dependencies](#core-dependencies)
+17. [Hooks Dependencies](#hooks-dependencies)
+18. [Lib Dependencies](#lib-dependencies)
+19. [Modules Dependencies](#modules-dependencies)
+20. [Pages Dependencies](#pages-dependencies)
+21. [Stores Dependencies](#stores-dependencies)
+22. [Styles Dependencies](#styles-dependencies)
+23. [Types Dependencies](#types-dependencies)
+24. [Utils Dependencies](#utils-dependencies)
+25. [Workers Dependencies](#workers-dependencies)
+26. [Dependency Matrix](#dependency-matrix)
+27. [Circular Dependency Analysis](#circular-dependency-analysis)
+28. [Visual Dependency Graph](#visual-dependency-graph)
+29. [Summary Statistics](#summary-statistics)
 
 ---
 
@@ -51,8 +52,8 @@ The codebase is organized into the following modules:
 - **cli**: 2 files
 - **electron**: 29 files
 - **electron/ipc**: 14 files
-- **electron/main**: 22 files
-- **electron/preload**: 3 files
+- **electron/main**: 21 files
+- **electron/preload**: 2 files
 - **electron/touchbar**: 1 file
 - **electron/workers**: 3 files
 - **public**: 1 file
@@ -1357,26 +1358,6 @@ The codebase is organized into the following modules:
 
 ---
 
-### `electron/main/security/webauthnBridge.ts` - Electron WebAuthn Bridge
-
-**External Dependencies:**
-| Package | Import |
-|---------|--------|
-| `electron` | `BrowserWindow, ipcMain, session` |
-
-**Internal Dependencies:**
-| File | Imports | Type |
-|------|---------|------|
-| `../../ipc/channels` | `IPC_CHANNELS` | Import |
-| `../security` | `ALLOWED_PERMISSIONS` | Import |
-
-**Exports:**
-- Classes: `WebAuthnBridge`
-- Functions: `getWebAuthnBridge`, `initializeWebAuthnBridge`
-- Default: `default`
-
----
-
 ### `electron/main/security.ts` - Security Configuration
 
 **External Dependencies:**
@@ -1552,25 +1533,6 @@ The codebase is organized into the following modules:
 
 **Exports:**
 - Interfaces: `NetworkAPI`
-
----
-
-### `electron/preload/webauthnPreload.ts` - WebAuthn Preload
-
-**External Dependencies:**
-| Package | Import |
-|---------|--------|
-| `electron` | `contextBridge, ipcRenderer` |
-
-**Internal Dependencies:**
-| File | Imports | Type |
-|------|---------|------|
-| `../ipc/channels` | `IPC_CHANNELS` | Import |
-
-**Exports:**
-- Functions: `exposeWebAuthnAPI`
-- Constants: `webauthnAPI`
-- Default: `default`
 
 ---
 
@@ -9010,8 +8972,8 @@ The codebase is organized into the following modules:
 | File | Imports From | Exports To |
 |------|--------------|------------|
 | `src/hooks/index` | 26 files | 0 files |
-| `electron/ipc/channels` | 0 files | 23 files |
 | `electron/main/index` | 23 files | 0 files |
+| `electron/ipc/channels` | 0 files | 21 files |
 | `src/stores/index` | 17 files | 0 files |
 | `electron/ipc/types` | 0 files | 13 files |
 | `src/modules/optional/loadOptionalModule` | 8 files | 5 files |
@@ -9118,163 +9080,162 @@ graph TD
         N31[printerDiscovery]
         N32[printerManager]
         N33[printerMonitor]
-        N34[...12 more]
+        N34[...11 more]
     end
 
     subgraph Electron/preload
         N35[index]
         N36[networkPreload]
-        N37[webauthnPreload]
     end
 
     subgraph Electron/touchbar
-        N38[touchBarManager]
+        N37[touchBarManager]
     end
 
     subgraph Electron/workers
-        N39[pdfWorker]
-        N40[workerManager]
-        N41[workerPool]
+        N38[pdfWorker]
+        N39[workerManager]
+        N40[workerPool]
     end
 
     subgraph Public
-        N42[pdf.worker.min.js]
+        N41[pdf.worker.min.js]
     end
 
     subgraph Server/update
-        N43[types]
+        N42[types]
     end
 
     subgraph Root
-        N44[App]
-        N45[main]
-        N46[sw]
-        N47[vite-env.d]
+        N43[App]
+        N44[main]
+        N45[sw]
+        N46[vite-env.d]
     end
 
     subgraph Components
-        N48[AccessibilityPanel]
-        N49[AccessibilityReport]
-        N50[IssueList]
-        N51[index]
-        N52[AnnotationLayer]
-        N53[AnnotationProperties]
-        N54[ArrowTool]
-        N55[CustomStampDialog]
-        N56[DrawingAnnotation]
-        N57[DrawingCanvas]
-        N58[...199 more]
+        N47[AccessibilityPanel]
+        N48[AccessibilityReport]
+        N49[IssueList]
+        N50[index]
+        N51[AnnotationLayer]
+        N52[AnnotationProperties]
+        N53[ArrowTool]
+        N54[CustomStampDialog]
+        N55[DrawingAnnotation]
+        N56[DrawingCanvas]
+        N57[...199 more]
     end
 
     subgraph Constants
-        N59[config]
-        N60[shortcuts]
-        N61[stamps]
-        N62[tools]
-        N63[version]
+        N58[config]
+        N59[shortcuts]
+        N60[stamps]
+        N61[tools]
+        N62[version]
     end
 
     subgraph Contexts
-        N64[PlatformContext]
+        N63[PlatformContext]
     end
 
     subgraph Core
-        N65[features]
+        N64[features]
     end
 
     subgraph Hooks
-        N66[index]
-        N67[useAnnotationShortcuts]
-        N68[useAnnounce]
-        N69[useAutoSave]
-        N70[useBeforeUnload]
-        N71[useClipboard]
-        N72[useConnectionStatus]
-        N73[useDropZone]
-        N74[useFileSystem]
-        N75[useFormFields]
-        N76[...17 more]
+        N65[index]
+        N66[useAnnotationShortcuts]
+        N67[useAnnounce]
+        N68[useAutoSave]
+        N69[useBeforeUnload]
+        N70[useClipboard]
+        N71[useConnectionStatus]
+        N72[useDropZone]
+        N73[useFileSystem]
+        N74[useFormFields]
+        N75[...17 more]
     end
 
     subgraph Lib
-        N77[checker]
-        N78[index]
-        N79[types]
-        N80[drawingGeometry]
-        N81[drawingSerializer]
-        N82[serializer]
-        N83[batchProcessor]
-        N84[batesNumber]
-        N85[errorHandler]
-        N86[errorReporter]
-        N87[...166 more]
+        N76[checker]
+        N77[index]
+        N78[types]
+        N79[drawingGeometry]
+        N80[drawingSerializer]
+        N81[serializer]
+        N82[batchProcessor]
+        N83[batesNumber]
+        N84[errorHandler]
+        N85[errorReporter]
+        N86[...166 more]
     end
 
     subgraph Modules
-        N88[OptionalModuleCommands]
-        N89[OptionalModuleHost]
-        N90[batch]
-        N91[comparison]
-        N92[enterprise]
-        N93[fileWatch]
-        N94[kiosk]
-        N95[lan]
-        N96[license]
-        N97[scanner]
-        N98[...1 more]
+        N87[OptionalModuleCommands]
+        N88[OptionalModuleHost]
+        N89[batch]
+        N90[comparison]
+        N91[enterprise]
+        N92[fileWatch]
+        N93[kiosk]
+        N94[lan]
+        N95[license]
+        N96[scanner]
+        N97[...1 more]
     end
 
     subgraph Pages
-        N99[Editor]
-        N100[Home]
-        N101[NotFound]
-        N102[Privacy]
-        N103[Settings]
-        N104[Terms]
+        N98[Editor]
+        N99[Home]
+        N100[NotFound]
+        N101[Privacy]
+        N102[Settings]
+        N103[Terms]
     end
 
     subgraph Stores
-        N105[annotationStore]
-        N106[batchStore]
-        N107[comparisonStore]
-        N108[documentStore]
-        N109[enterprisePolicyStore]
-        N110[fileWatchStore]
-        N111[formDesignerStore]
-        N112[formStore]
-        N113[historyStore]
-        N114[index]
-        N115[...17 more]
+        N104[annotationStore]
+        N105[batchStore]
+        N106[comparisonStore]
+        N107[documentStore]
+        N108[enterprisePolicyStore]
+        N109[fileWatchStore]
+        N110[formDesignerStore]
+        N111[formStore]
+        N112[historyStore]
+        N113[index]
+        N114[...17 more]
     end
 
     subgraph Styles
-        N116[theme]
+        N115[theme]
     end
 
     subgraph Types
-        N117[annotations]
-        N118[batch]
-        N119[electronTypes]
-        N120[enterpriseConfig]
-        N121[forms]
-        N122[index]
-        N123[kioskConfig]
-        N124[license]
-        N125[offline]
-        N126[pdf]
-        N127[...2 more]
+        N116[annotations]
+        N117[batch]
+        N118[electronTypes]
+        N119[enterpriseConfig]
+        N120[forms]
+        N121[index]
+        N122[kioskConfig]
+        N123[license]
+        N124[offline]
+        N125[pdf]
+        N126[...2 more]
     end
 
     subgraph Utils
-        N128[cn]
-        N129[coordinates]
-        N130[index]
-        N131[platform]
+        N127[cn]
+        N128[coordinates]
+        N129[index]
+        N130[platform]
     end
 
     subgraph Workers
-        N132[thumbnailWorker]
-        N133[thumbnailWorkerScript]
+        N131[thumbnailWorker]
+        N132[thumbnailWorkerScript]
     end
 
     N3 --> N13
@@ -9310,46 +9271,45 @@ graph TD
     N26 --> N15
     N26 --> N14
     N26 --> N11
-    N28 --> N125
+    N28 --> N124
     N30 --> N32
     N31 --> N32
     N33 --> N32
     N35 --> N13
-    N36 --> N125
-    N37 --> N13
-    N40 --> N41
-    N51 --> N48
-    N51 --> N50
-    N51 --> N49
-    N52 --> N56
-    N66 --> N74
-    N66 --> N69
-    N66 --> N73
-    N66 --> N70
-    N66 --> N67
-    N66 --> N75
-    N66 --> N71
-    N66 --> N68
-    N66 --> N72
-    N77 --> N79
-    N78 --> N79
-    N78 --> N77
-    N86 --> N85
-    N45 --> N44
-    N105 --> N113
-    N114 --> N108
-    N114 --> N105
-    N114 --> N113
-    N114 --> N112
-    N114 --> N111
-    N46 --> N125
-    N117 --> N122
-    N121 --> N122
-    N125 --> N122
-    N130 --> N128
-    N130 --> N129
-    N130 --> N131
-    N133 --> N132
+    N36 --> N124
+    N39 --> N40
+    N50 --> N47
+    N50 --> N49
+    N50 --> N48
+    N51 --> N55
+    N65 --> N73
+    N65 --> N68
+    N65 --> N72
+    N65 --> N69
+    N65 --> N66
+    N65 --> N74
+    N65 --> N70
+    N65 --> N67
+    N65 --> N71
+    N76 --> N78
+    N77 --> N78
+    N77 --> N76
+    N85 --> N84
+    N44 --> N43
+    N104 --> N112
+    N113 --> N107
+    N113 --> N104
+    N113 --> N112
+    N113 --> N111
+    N113 --> N110
+    N45 --> N124
+    N116 --> N121
+    N120 --> N121
+    N124 --> N121
+    N129 --> N127
+    N129 --> N128
+    N129 --> N130
+    N132 --> N131
 ```
 
 ---
@@ -9359,14 +9319,14 @@ graph TD
 
 | Category | Count |
 |----------|-------|
-| Total Source Files | 798 |
+| Total Source Files | 795 |
 | Subsystems | 23 |
-| Total Lines of Code | 180061 |
-| Total Exports | 3438 |
+| Total Lines of Code | 179757 |
+| Total Exports | 3433 |
 | Total Re-exports | 805 |
-| Total Classes | 69 |
+| Total Classes | 68 |
 | Total Interfaces | 690 |
-| Total Functions | 1458 |
+| Total Functions | 1455 |
 | Total Type Guards | 61 |
 | Total Enums | 3 |
 | Type-only Imports | 95 |

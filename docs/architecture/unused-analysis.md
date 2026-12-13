@@ -6,13 +6,13 @@
 
 ## Summary
 
-- **Files with no in-repo importer**: 245
-- **Dormant files**: 518
+- **Files with no in-repo importer**: 244
+- **Dormant files**: 517
   - **Orphaned (reachable from nothing)**: 516
-  - **Test-only (only a test reaches them)**: 2
-- **Potentially unused exports**: 1306
-  - **Unreferenced anywhere**: 549
-  - **Referenced in their own module**: 757
+  - **Test-only (only a test reaches them)**: 1
+- **Potentially unused exports**: 1302
+  - **Unreferenced anywhere**: 548
+  - **Referenced in their own module**: 754
   - **Not classified**: 0
 
 ## Caveats
@@ -50,7 +50,6 @@ Source files that no root and no test reaches. Verify each one before you delete
 - `electron/main/watcherOptimizations.ts`
 - `electron/main/watcherService.ts`
 - `electron/preload/networkPreload.ts`
-- `electron/preload/webauthnPreload.ts`
 - `electron/taskbarOverlay.ts`
 - `electron/taskbarProgress.ts`
 - `electron/thumbnailToolbar.ts`
@@ -541,6 +540,7 @@ Source files that no root and no test reaches. Verify each one before you delete
 - `src/utils/coordinates.ts`
 - `src/utils/index.ts`
 - `src/utils/platform.ts`
+- `src/vite-env.d.ts`
 - `src/workers/thumbnailWorker.ts`
 - `src/workers/thumbnailWorkerScript.ts`
 
@@ -548,7 +548,6 @@ Source files that no root and no test reaches. Verify each one before you delete
 
 Source files that only a test reaches. They ship nothing, but a test uses them.
 
-- `electron/main/security/webauthnBridge.ts`
 - `src/lib/electron/platform.ts`
 
 ## Files with no in-repo importer
@@ -572,7 +571,6 @@ No file of this repository imports these files. Do not use the list as a deletio
 - `electron/main/scanner/scannerBridge.ts`
 - `electron/main/updates/differential.ts`
 - `electron/preload/networkPreload.ts`
-- `electron/preload/webauthnPreload.ts`
 - `electron/taskbarOverlay.ts`
 - `electron/taskbarProgress.ts`
 - `electron/thumbnailToolbar.ts`
@@ -829,7 +827,6 @@ No other file imports these names, and their own module does not use them.
 - `electron/menu.ts`: `getDocumentMenu`, `getEditMenu`, `getFileMenu`, `getHelpMenu`, `getViewMenu`, `getWindowMenu`, `resetMenuState`
 - `electron/menuTemplate.ts`: `createAccelerator`
 - `electron/powerSave.ts`: `POWER_SAVE_CHANNELS`, `POWER_SAVE_EVENTS`, `PowerSaveOperations`, `createOperationBlocker`, `getActiveBlockers`, `withPowerSaveBlocking`, `withPowerSaveBlockingAndProgress`
-- `electron/preload/webauthnPreload.ts`: `exposeWebAuthnAPI`
 - `electron/protocol.ts`: `clearPendingProtocolUrl`, `deepLinks`, `getPendingProtocolUrl`, `registerProtocolSchemes`, `unregisterAsDefaultProtocolClient`
 - `electron/recentFiles.ts`: `clearCache`, `getMaxRecentFiles`
 - `electron/secureStorage.ts`: `CredentialKeys`, `verifyHash`
@@ -1093,7 +1090,6 @@ No other file imports these names, and their own module does not use them.
 - `electron/powerSave.ts` `getActiveBlockers`: Checked for a dynamic import() call with a LITERAL string specifier resolving to 'electron/powerSave.ts' across the whole repo and found none. This scan can only see import() calls with a literal string specifier -- a dynamic import built from a variable or template literal (e.g. import(`./cmds/${name}.js`)) is invisible to it, so 'found none' means no LITERAL match was found, NOT that nothing imports this. 'getActiveBlockers' may still be consumed via such a call. Also verify against consumption this scan cannot see at all (docs examples, published API surface, a runtime-built path/`new Worker(...)`) before deleting.
 - `electron/powerSave.ts` `withPowerSaveBlocking`: Checked for a dynamic import() call with a LITERAL string specifier resolving to 'electron/powerSave.ts' across the whole repo and found none. This scan can only see import() calls with a literal string specifier -- a dynamic import built from a variable or template literal (e.g. import(`./cmds/${name}.js`)) is invisible to it, so 'found none' means no LITERAL match was found, NOT that nothing imports this. 'withPowerSaveBlocking' may still be consumed via such a call. Also verify against consumption this scan cannot see at all (docs examples, published API surface, a runtime-built path/`new Worker(...)`) before deleting.
 - `electron/powerSave.ts` `withPowerSaveBlockingAndProgress`: Checked for a dynamic import() call with a LITERAL string specifier resolving to 'electron/powerSave.ts' across the whole repo and found none. This scan can only see import() calls with a literal string specifier -- a dynamic import built from a variable or template literal (e.g. import(`./cmds/${name}.js`)) is invisible to it, so 'found none' means no LITERAL match was found, NOT that nothing imports this. 'withPowerSaveBlockingAndProgress' may still be consumed via such a call. Also verify against consumption this scan cannot see at all (docs examples, published API surface, a runtime-built path/`new Worker(...)`) before deleting.
-- `electron/preload/webauthnPreload.ts` `exposeWebAuthnAPI`: Checked for a dynamic import() call with a LITERAL string specifier resolving to 'electron/preload/webauthnPreload.ts' across the whole repo and found none. This scan can only see import() calls with a literal string specifier -- a dynamic import built from a variable or template literal (e.g. import(`./cmds/${name}.js`)) is invisible to it, so 'found none' means no LITERAL match was found, NOT that nothing imports this. 'exposeWebAuthnAPI' may still be consumed via such a call. Also verify against consumption this scan cannot see at all (docs examples, published API surface, a runtime-built path/`new Worker(...)`) before deleting.
 - `electron/protocol.ts` `clearPendingProtocolUrl`: Checked for a dynamic import() call with a LITERAL string specifier resolving to 'electron/protocol.ts' across the whole repo and found none. This scan can only see import() calls with a literal string specifier -- a dynamic import built from a variable or template literal (e.g. import(`./cmds/${name}.js`)) is invisible to it, so 'found none' means no LITERAL match was found, NOT that nothing imports this. 'clearPendingProtocolUrl' may still be consumed via such a call. Also verify against consumption this scan cannot see at all (docs examples, published API surface, a runtime-built path/`new Worker(...)`) before deleting.
 - `electron/protocol.ts` `deepLinks`: Checked for a dynamic import() call with a LITERAL string specifier resolving to 'electron/protocol.ts' across the whole repo and found none. This scan can only see import() calls with a literal string specifier -- a dynamic import built from a variable or template literal (e.g. import(`./cmds/${name}.js`)) is invisible to it, so 'found none' means no LITERAL match was found, NOT that nothing imports this. 'deepLinks' may still be consumed via such a call. Also verify against consumption this scan cannot see at all (docs examples, published API surface, a runtime-built path/`new Worker(...)`) before deleting.
 - `electron/protocol.ts` `getPendingProtocolUrl`: Checked for a dynamic import() call with a LITERAL string specifier resolving to 'electron/protocol.ts' across the whole repo and found none. This scan can only see import() calls with a literal string specifier -- a dynamic import built from a variable or template literal (e.g. import(`./cmds/${name}.js`)) is invisible to it, so 'found none' means no LITERAL match was found, NOT that nothing imports this. 'getPendingProtocolUrl' may still be consumed via such a call. Also verify against consumption this scan cannot see at all (docs examples, published API surface, a runtime-built path/`new Worker(...)`) before deleting.
@@ -1605,7 +1601,6 @@ No other file imports these names, but their own module uses them.
 - `electron/notifications.ts`: `ExtendedNotificationOptions`, `NotificationAction`, `NotificationCallback`, `NotificationPreferences`, `NotificationType`, `QuietHoursConfig`
 - `electron/powerSave.ts`: `ActiveBlocker`, `PowerSaveBlockerType`, `isBlockerActive`, `startPowerSaveBlocker`, `stopPowerSaveBlocker`
 - `electron/preload/networkPreload.ts`: `NetworkAPI`
-- `electron/preload/webauthnPreload.ts`: `webauthnAPI`
 - `electron/print.ts`: `PrintPreviewResult`, `PrintResult`, `PrinterInfo`
 - `electron/protocol.ts`: `PROTOCOL_SCHEME`, `ProtocolAction`, `ProtocolHandlerResult`, `buildProtocolUrl`, `handleProtocolUrl`, `isDefaultProtocolClient`, `parseProtocolUrl`
 - `electron/recentFiles.ts`: `saveRecentFiles`, `updateRecentFilesMenu`
@@ -1737,7 +1732,7 @@ No other file imports these names, but their own module uses them.
 - `src/lib/license/licenseBinding.ts`: `ActivationManager`, `ActivationResult`, `BindingResult`, `generateBindingId`, `verifyLocalBinding`
 - `src/lib/license/licenseFormat.ts`: `DecodedLicenseData`, `LICENSE_PREFIXES`, `LICENSE_TYPE_CODES`, `calculateChecksum`, `decodeExpiry`, `decodeNumber`, `decodeSeats`, `encodeExpiry`, `encodeLicenseData`, `encodeNumber`, `encodeSeats`, `formatLicenseKey`, `generateSerialNumber`, `getEditionFeatures`, `parseLicenseKey`, `verifyChecksum`
 - `src/lib/license/licenseStorage.ts`: `LicenseCacheEntry`, `LicenseStorage`, `StoredLicenseData`
-- `src/lib/license/licenseValidator.ts`: `decodeLicenseKey`, `getExpiryWarning`, `isFeatureAvailable`, `isValidKeyFormat`, `validateLicenseKey`, `verifyChecksum`
+- `src/lib/license/licenseValidator.ts`: `getExpiryWarning`, `isFeatureAvailable`, `isValidKeyFormat`, `validateLicenseKey`, `verifyChecksum`
 - `src/lib/monitoring/releaseMetrics.ts`: `Metric`, `MetricPlatform`, `MetricType`, `ReleaseMetricsConfig`, `getReleaseMetrics`
 - `src/lib/offline/backgroundSync.ts`: `SYNC_TAGS`, `backgroundSync`, `getSyncStatus`, `requestSync`
 - `src/lib/offline/conflictResolver.ts`: `ConflictDetectionResult`, `MergeResult`, `detectConflict`
@@ -1752,7 +1747,7 @@ No other file imports these names, but their own module uses them.
 - `src/lib/print/bookletLayout.ts`: `BindingType`, `BookletConfig`, `BookletInfo`, `BookletLayout`, `BookletLayoutResult`, `CropMark`, `FoldGuide`
 - `src/lib/print/colorManagement.ts`: `CMYKColor`, `ColorManagement`, `ColorProfile`, `ColorSpace`, `RGBColor`, `RenderingIntent`
 - `src/lib/print/imposition.ts`: `BindingEdge`, `ImpositionResult`, `ImpositionType`, `PageOrder`, `PagePosition`, `PosterOptions`, `SheetSide`
-- `src/lib/print/nupLayout.ts`: `NUpConfig`, `NUpInfo`, `NUpLayout`, `NUpLayoutResult`, `PageCell`, `SheetLayout`
+- `src/lib/print/nupLayout.ts`: `NUpConfig`, `NUpInfo`, `NUpLayoutResult`, `PageCell`, `SheetLayout`
 - `src/lib/print/pdfRenderer.ts`: `PrintPDFRenderer`, `PrintRenderOptions`, `RenderedPage`
 - `src/lib/print/presets.ts`: `PrintPresetsManager`
 - `src/lib/print/printQueue.ts`: `PrintJobRequest`, `PrintQueue`, `PrintQueueCallback`, `PrintQueueEvent`, `QueueStatistics`

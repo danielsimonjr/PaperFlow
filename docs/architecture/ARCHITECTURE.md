@@ -127,7 +127,7 @@ Features scale based on platform capabilities:
 +------------------+------------------+------------------+
 ```
 
-The table lists platform capabilities. Some listed capabilities have no caller in the application. No rendered code path calls the native open or save dialog. No module in `electron/` imports the scanner bridge (`electron/main/scanner/scannerBridge.ts`) or the WebAuthn bridge (`electron/main/security/webauthnBridge.ts`). In `src`, no module outside `src/components/security/` refers to the hardware-key components.
+The table lists platform capabilities. Some listed capabilities have no caller in the application. No rendered code path calls the native open or save dialog. No module in `electron/` imports the scanner bridge (`electron/main/scanner/scannerBridge.ts`). In `src`, no module outside `src/components/security/` refers to the hardware-key components.
 
 ---
 
@@ -430,13 +430,11 @@ electron/
 │   ├── security.ts         # CSP configuration
 │   ├── updater.ts          # Auto-update integration
 │   ├── print/              # Native print services
-│   ├── scanner/            # Scanner bridge (TWAIN/WIA/SANE)
-│   └── security/           # WebAuthn bridge
+│   └── scanner/            # Scanner bridge (TWAIN/WIA/SANE)
 │
 ├── preload/
 │   ├── index.ts            # Main preload (contextBridge)
-│   ├── networkPreload.ts   # Network status detection
-│   └── webauthnPreload.ts  # WebAuthn API bridge
+│   └── networkPreload.ts   # Network status detection
 │
 ├── ipc/
 │   ├── channels.ts         # Channel name constants
@@ -1314,8 +1312,8 @@ Check: `repo-tools check . --docs=docs/architecture`
 
 | Claim | Value | Source |
 |-------|-------|--------|
-| totalFiles | 798 | file-inventory.json |
-| totalExports | 3438 | dependency-graph.json |
-| totalFunctions | 1458 | dependency-graph.json |
-| totalClasses | 69 | dependency-graph.json |
+| totalFiles | 795 | file-inventory.json |
+| totalExports | 3433 | dependency-graph.json |
+| totalFunctions | 1455 | dependency-graph.json |
+| totalClasses | 68 | dependency-graph.json |
 | totalInterfaces | 690 | dependency-graph.json |

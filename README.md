@@ -140,10 +140,7 @@ PaperFlow also includes a comprehensive set of PDF editing features spanning thr
 - Design custom form layouts
 
 #### Redaction Tools
-- **True Redaction** - Permanently remove sensitive content
-- **Pattern Search** - Find and redact by pattern (SSN, phone numbers, emails)
-- Preview redactions before applying
-- Secure removal with no data recovery
+- Not implemented. No screen marks content for redaction, and no code removes content from a PDF. See [Known limits](#known-limits).
 
 #### Document Comparison
 - **Side-by-Side View** - Compare two documents simultaneously
@@ -259,6 +256,14 @@ PaperFlow also includes a comprehensive set of PDF editing features spanning thr
 - **Touch-Friendly** - Optimized for touchscreens
 - **Remote Management** - Admin control and monitoring
 
+### Known limits
+
+- Redaction is not implemented. No code removes content or metadata from a PDF.
+- The hardware-key sign-in screens (`src/components/security`) are not mounted in the app.
+- The Scanner module is a sample. Its dialog lists sample scanners and cannot scan.
+- The license check validates the key format only. No feature depends on the license.
+- The Enterprise text "managed by your organization" is not backed by a policy check. No setting in the Settings page reads the policy.
+
 ### Why PaperFlow?
 
 - **Zero Installation (PWA)** - Works instantly in any modern browser
@@ -356,7 +361,6 @@ paperflow/
 │   │   ├── updater.ts
 │   │   ├── print/       # Native print integration
 │   │   ├── scanner/     # Scanner bridge
-│   │   ├── security/    # WebAuthn bridge
 │   │   └── updates/     # Auto-updater
 │   ├── preload/         # Preload scripts
 │   ├── ipc/             # IPC handlers and channels

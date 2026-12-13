@@ -5,6 +5,11 @@ Sprint-level planning lives in `docs/planning/sprints/PHASE_X_SPRINT_Y_TODO.json
 
 ## Open
 
+- [x] **Remove dead security code and state the known limits.** Remove the unused WebAuthn bridge,
+  its preload and its 3 IPC channel names. Remove the 3 unused grace-period methods of
+  `LicenseStorage`. Add a `notice` to the Scanner optional module. Correct the README and CHANGELOG
+  claims of true redaction, and add a "Known limits" list to the README.
+
 - [x] **Label the Batch optional module as not functional in Settings and the toolbar.** The text
   says the module shows the dashboard and cannot create or run a job. No behaviour change.
 

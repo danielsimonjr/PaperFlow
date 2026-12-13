@@ -117,6 +117,24 @@ describe('optional modules', () => {
     );
   });
 
+  it('labels the scanner module as a sample in settings and on the toolbar', () => {
+    const notice = getOptionalModule('scanner').notice;
+    expect(notice).toMatch(/lists sample scanners and cannot scan/);
+    const settings = render(
+      <MemoryRouter>
+        <Settings />
+      </MemoryRouter>
+    );
+    expect(screen.getByTestId('optional-notice-scanner')).toHaveTextContent(notice!);
+    settings.unmount();
+    useSettingsStore.getState().setOptionalModule('scanner', true);
+    render(<Toolbar />);
+    expect(screen.getByTestId('optional-command-scanner')).toHaveAttribute(
+      'title',
+      expect.stringContaining(notice!)
+    );
+  });
+
   it('toggles a module from the settings page', async () => {
     const user = userEvent.setup();
     render(

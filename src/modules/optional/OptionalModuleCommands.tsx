@@ -20,7 +20,11 @@ const COMMAND_META: Record<
     Icon: Layers,
     note: getOptionalModule('batch').notice,
   },
-  scanner: { label: 'Scanner', Icon: ScanLine },
+  scanner: {
+    label: 'Scanner',
+    Icon: ScanLine,
+    note: getOptionalModule('scanner').notice,
+  },
 };
 
 /**

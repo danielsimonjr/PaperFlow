@@ -3,9 +3,9 @@
     "name": "paperflow",
     "schemaVersion": "2.0.0",
     "language": "typescript",
-    "totalFiles": 798,
+    "totalFiles": 795,
     "totalModules": 4,
-    "totalExports": 3438
+    "totalExports": 3433
   },
   "modules": {
     "src": {
@@ -1516,33 +1516,6 @@
           "setupScannerBridge"
         ]
       },
-      "electron/main/security/webauthnBridge.ts": {
-        "externalDependencies": [
-          "electron"
-        ],
-        "nodeDependencies": [],
-        "internalDependencies": [
-          {
-            "file": "electron/ipc/channels.ts",
-            "imports": [
-              "IPC_CHANNELS"
-            ],
-            "typeOnly": false
-          },
-          {
-            "file": "electron/main/security.ts",
-            "imports": [
-              "ALLOWED_PERMISSIONS"
-            ],
-            "typeOnly": false
-          }
-        ],
-        "exports": [
-          "WebAuthnBridge",
-          "getWebAuthnBridge",
-          "initializeWebAuthnBridge"
-        ]
-      },
       "electron/main/security.ts": {
         "externalDependencies": [
           "electron"
@@ -1922,25 +1895,6 @@
         ],
         "exports": [
           "NetworkAPI"
-        ]
-      },
-      "electron/preload/webauthnPreload.ts": {
-        "externalDependencies": [
-          "electron"
-        ],
-        "nodeDependencies": [],
-        "internalDependencies": [
-          {
-            "file": "electron/ipc/channels.ts",
-            "imports": [
-              "IPC_CHANNELS"
-            ],
-            "typeOnly": false
-          }
-        ],
-        "exports": [
-          "webauthnAPI",
-          "exposeWebAuthnAPI"
         ]
       },
       "electron/print.ts": {
@@ -14232,29 +14186,6 @@
         ],
         "exports": []
       },
-      "tests/electron/webauthnPermissions.test.ts": {
-        "externalDependencies": [
-          "vitest"
-        ],
-        "nodeDependencies": [],
-        "internalDependencies": [
-          {
-            "file": "tests/electron/setup.ts",
-            "imports": [
-              "resetMocks"
-            ],
-            "typeOnly": false
-          },
-          {
-            "file": "electron/main/security/webauthnBridge.ts",
-            "imports": [
-              "*"
-            ],
-            "typeOnly": false
-          }
-        ],
-        "exports": []
-      },
       "tests/electron/windowManager.test.ts": {
         "externalDependencies": [
           "vitest"
@@ -16088,32 +16019,32 @@
     }
   },
   "statistics": {
-    "totalTypeScriptFiles": 798,
-    "totalSourceFiles": 798,
+    "totalTypeScriptFiles": 795,
+    "totalSourceFiles": 795,
     "totalModules": 4,
-    "totalLinesOfCode": 180061,
-    "totalExports": 3438,
+    "totalLinesOfCode": 179757,
+    "totalExports": 3433,
     "entryRoots": 4,
-    "reachableFiles": 44,
-    "dormantFiles": 518,
+    "reachableFiles": 43,
+    "dormantFiles": 517,
     "orphanedFiles": 516,
-    "testOnlyFiles": 2,
+    "testOnlyFiles": 1,
     "runtimeCircularDeps": 0,
     "typeOnlyCircularDeps": 3,
     "totalTypeOnlyImports": 95,
-    "noImporterFileCount": 245,
-    "unusedExportsCount": 1306,
+    "noImporterFileCount": 244,
+    "unusedExportsCount": 1302,
     "circularDepsTruncated": false,
     "runtimeCyclicComponents": 0,
     "typeOnlyCyclicComponents": 1,
     "runtimeFilesInCycles": 0,
     "typeOnlyFilesInCycles": 4,
-    "totalClasses": 69,
+    "totalClasses": 68,
     "totalInterfaces": 690,
-    "totalFunctions": 1458,
+    "totalFunctions": 1455,
     "totalTypeGuards": 61,
     "totalEnums": 3,
-    "totalConstants": 227,
+    "totalConstants": 226,
     "totalReExports": 805
   },
   "reachability": {
@@ -16123,8 +16054,8 @@
       "tests/setup.ts",
       "src/main.tsx"
     ],
-    "reachableCount": 44,
-    "dormantCount": 518,
+    "reachableCount": 43,
+    "dormantCount": 517,
     "orphaned": [
       "cli/config-schema-check.ts",
       "cli/validate-config.ts",
@@ -16149,7 +16080,6 @@
       "electron/main/watcherOptimizations.ts",
       "electron/main/watcherService.ts",
       "electron/preload/networkPreload.ts",
-      "electron/preload/webauthnPreload.ts",
       "electron/taskbarOverlay.ts",
       "electron/taskbarProgress.ts",
       "electron/thumbnailToolbar.ts",
@@ -16640,11 +16570,11 @@
       "src/utils/coordinates.ts",
       "src/utils/index.ts",
       "src/utils/platform.ts",
+      "src/vite-env.d.ts",
       "src/workers/thumbnailWorker.ts",
       "src/workers/thumbnailWorkerScript.ts"
     ],
     "testOnly": [
-      "electron/main/security/webauthnBridge.ts",
       "src/lib/electron/platform.ts"
     ]
   },

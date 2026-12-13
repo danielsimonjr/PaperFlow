@@ -651,7 +651,6 @@ electron/main/
 ├── networkStatus.ts         # Network status detection
 ├── print/                   # Native print integration
 ├── scanner/                 # Scanner bridge
-├── security/                # WebAuthn bridge
 ├── security.ts              # Security configuration
 ├── updater.ts               # Auto-updater (electron-updater)
 ├── updates/                 # Differential updates
@@ -666,8 +665,7 @@ electron/main/
 ```
 electron/preload/
 ├── index.ts             # Exposes the `electron` API through contextBridge
-├── networkPreload.ts    # Exposes the `electronNetwork` API
-└── webauthnPreload.ts   # Exposes the `electronWebAuthn` API
+└── networkPreload.ts    # Exposes the `electronNetwork` API
 ```
 
 ### IPC (`electron/ipc/`)
