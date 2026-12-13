@@ -343,7 +343,7 @@ This report lists each source file that the map census finds, with a disposition
 | `src/constants/tools.ts` | paperflow | src | orphan | 56 |
 | `src/constants/version.ts` | paperflow | src | orphan | 130 |
 | `src/contexts/PlatformContext.tsx` | paperflow | src | orphan | 330 |
-| `src/core/features.ts` | paperflow | src | orphan | 242 |
+| `src/core/features.ts` | paperflow | src | orphan | 244 |
 | `src/hooks/index.ts` | paperflow | src | orphan | 52 |
 | `src/hooks/useAnnotationShortcuts.ts` | paperflow | src | orphan | 134 |
 | `src/hooks/useAnnounce.ts` | paperflow | src | orphan | 34 |
@@ -812,7 +812,7 @@ This report lists each source file that the map census finds, with a disposition
 | `tests/unit/lib/storage/fileHandler.test.ts` | (root) | tests | test | 132 |
 | `tests/unit/lib/storage/stampStorage.test.ts` | (root) | tests | test | 145 |
 | `tests/unit/lib/thumbnails/cache.test.ts` | (root) | tests | test | 93 |
-| `tests/unit/modules/optionalModules.test.tsx` | (root) | tests | test | 280 |
+| `tests/unit/modules/optionalModules.test.tsx` | (root) | tests | test | 295 |
 | `tests/unit/pages/Privacy.test.tsx` | (root) | tests | test | 88 |
 | `tests/unit/pages/Terms.test.tsx` | (root) | tests | test | 107 |
 | `tests/unit/stores/annotationStore.test.ts` | (root) | tests | test | 308 |

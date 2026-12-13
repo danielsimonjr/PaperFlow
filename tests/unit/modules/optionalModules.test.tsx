@@ -135,6 +135,21 @@ describe('optional modules', () => {
     );
   });
 
+  it('labels the enterprise and license modules as unfinished in settings', () => {
+    const enterprise = getOptionalModule('enterprise').notice;
+    const license = getOptionalModule('license').notice;
+    expect(enterprise).toMatch(/no setting reads the organization policy/);
+    expect(license).toMatch(/gates no feature/);
+    render(
+      <MemoryRouter>
+        <Settings />
+      </MemoryRouter>
+    );
+    expect(screen.getByTestId('optional-notice-enterprise')).toHaveTextContent(enterprise!);
+    expect(screen.getByTestId('optional-notice-license')).toHaveTextContent(license!);
+    expect(screen.queryByTestId('optional-notice-kiosk')).not.toBeInTheDocument();
+  });
+
   it('toggles a module from the settings page', async () => {
     const user = userEvent.setup();
     render(

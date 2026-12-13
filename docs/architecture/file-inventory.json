@@ -2113,7 +2113,7 @@
       "package": "paperflow",
       "area": "src",
       "disposition": "orphan",
-      "loc": 242
+      "loc": 244
     },
     {
       "file": "src/hooks/index.ts",
@@ -5396,7 +5396,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 280
+      "loc": 295
     },
     {
       "file": "tests/unit/pages/Privacy.test.tsx",
