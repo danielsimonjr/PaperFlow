@@ -13,34 +13,33 @@ This document provides a comprehensive dependency graph of all files, components
 ## Table of Contents
 
 1. [Overview](#overview)
-2. [Package Dependencies](#package-dependencies)
-3. [Cli Dependencies](#cli-dependencies)
-4. [Electron Dependencies](#electron-dependencies)
-5. [Electron/ipc Dependencies](#electron-ipc-dependencies)
-6. [Electron/main Dependencies](#electron-main-dependencies)
-7. [Electron/preload Dependencies](#electron-preload-dependencies)
-8. [Electron/touchbar Dependencies](#electron-touchbar-dependencies)
-9. [Electron/workers Dependencies](#electron-workers-dependencies)
-10. [Public Dependencies](#public-dependencies)
-11. [Server/update Dependencies](#server-update-dependencies)
-12. [Root Dependencies](#root-dependencies)
-13. [Components Dependencies](#components-dependencies)
-14. [Constants Dependencies](#constants-dependencies)
-15. [Contexts Dependencies](#contexts-dependencies)
-16. [Core Dependencies](#core-dependencies)
-17. [Hooks Dependencies](#hooks-dependencies)
-18. [Lib Dependencies](#lib-dependencies)
-19. [Modules Dependencies](#modules-dependencies)
-20. [Pages Dependencies](#pages-dependencies)
-21. [Stores Dependencies](#stores-dependencies)
-22. [Styles Dependencies](#styles-dependencies)
-23. [Types Dependencies](#types-dependencies)
-24. [Utils Dependencies](#utils-dependencies)
-25. [Workers Dependencies](#workers-dependencies)
-26. [Dependency Matrix](#dependency-matrix)
-27. [Circular Dependency Analysis](#circular-dependency-analysis)
-28. [Visual Dependency Graph](#visual-dependency-graph)
-29. [Summary Statistics](#summary-statistics)
+2. [Cli Dependencies](#cli-dependencies)
+3. [Electron Dependencies](#electron-dependencies)
+4. [Electron/ipc Dependencies](#electron-ipc-dependencies)
+5. [Electron/main Dependencies](#electron-main-dependencies)
+6. [Electron/preload Dependencies](#electron-preload-dependencies)
+7. [Electron/touchbar Dependencies](#electron-touchbar-dependencies)
+8. [Electron/workers Dependencies](#electron-workers-dependencies)
+9. [Public Dependencies](#public-dependencies)
+10. [Server/update Dependencies](#server-update-dependencies)
+11. [Root Dependencies](#root-dependencies)
+12. [Components Dependencies](#components-dependencies)
+13. [Constants Dependencies](#constants-dependencies)
+14. [Contexts Dependencies](#contexts-dependencies)
+15. [Core Dependencies](#core-dependencies)
+16. [Hooks Dependencies](#hooks-dependencies)
+17. [Lib Dependencies](#lib-dependencies)
+18. [Modules Dependencies](#modules-dependencies)
+19. [Pages Dependencies](#pages-dependencies)
+20. [Stores Dependencies](#stores-dependencies)
+21. [Styles Dependencies](#styles-dependencies)
+22. [Types Dependencies](#types-dependencies)
+23. [Utils Dependencies](#utils-dependencies)
+24. [Workers Dependencies](#workers-dependencies)
+25. [Dependency Matrix](#dependency-matrix)
+26. [Circular Dependency Analysis](#circular-dependency-analysis)
+27. [Visual Dependency Graph](#visual-dependency-graph)
+28. [Summary Statistics](#summary-statistics)
 
 ---
 
@@ -9362,7 +9361,7 @@ graph TD
 |----------|-------|
 | Total Source Files | 798 |
 | Subsystems | 23 |
-| Total Lines of Code | 180023 |
+| Total Lines of Code | 180061 |
 | Total Exports | 3438 |
 | Total Re-exports | 805 |
 | Total Classes | 69 |

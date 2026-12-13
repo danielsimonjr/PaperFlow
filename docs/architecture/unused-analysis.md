@@ -7,12 +7,12 @@
 ## Summary
 
 - **Files with no in-repo importer**: 245
-- **Dormant files**: 519
-  - **Orphaned (reachable from nothing)**: 517
+- **Dormant files**: 518
+  - **Orphaned (reachable from nothing)**: 516
   - **Test-only (only a test reaches them)**: 2
-- **Potentially unused exports**: 1304
+- **Potentially unused exports**: 1306
   - **Unreferenced anywhere**: 549
-  - **Referenced in their own module**: 755
+  - **Referenced in their own module**: 757
   - **Not classified**: 0
 
 ## Caveats
@@ -541,7 +541,6 @@ Source files that no root and no test reaches. Verify each one before you delete
 - `src/utils/coordinates.ts`
 - `src/utils/index.ts`
 - `src/utils/platform.ts`
-- `src/vite-env.d.ts`
 - `src/workers/thumbnailWorker.ts`
 - `src/workers/thumbnailWorkerScript.ts`
 
@@ -1738,7 +1737,7 @@ No other file imports these names, but their own module uses them.
 - `src/lib/license/licenseBinding.ts`: `ActivationManager`, `ActivationResult`, `BindingResult`, `generateBindingId`, `verifyLocalBinding`
 - `src/lib/license/licenseFormat.ts`: `DecodedLicenseData`, `LICENSE_PREFIXES`, `LICENSE_TYPE_CODES`, `calculateChecksum`, `decodeExpiry`, `decodeNumber`, `decodeSeats`, `encodeExpiry`, `encodeLicenseData`, `encodeNumber`, `encodeSeats`, `formatLicenseKey`, `generateSerialNumber`, `getEditionFeatures`, `parseLicenseKey`, `verifyChecksum`
 - `src/lib/license/licenseStorage.ts`: `LicenseCacheEntry`, `LicenseStorage`, `StoredLicenseData`
-- `src/lib/license/licenseValidator.ts`: `getExpiryWarning`, `isFeatureAvailable`, `isValidKeyFormat`, `validateLicenseKey`, `verifyChecksum`
+- `src/lib/license/licenseValidator.ts`: `decodeLicenseKey`, `getExpiryWarning`, `isFeatureAvailable`, `isValidKeyFormat`, `validateLicenseKey`, `verifyChecksum`
 - `src/lib/monitoring/releaseMetrics.ts`: `Metric`, `MetricPlatform`, `MetricType`, `ReleaseMetricsConfig`, `getReleaseMetrics`
 - `src/lib/offline/backgroundSync.ts`: `SYNC_TAGS`, `backgroundSync`, `getSyncStatus`, `requestSync`
 - `src/lib/offline/conflictResolver.ts`: `ConflictDetectionResult`, `MergeResult`, `detectConflict`
@@ -1753,7 +1752,7 @@ No other file imports these names, but their own module uses them.
 - `src/lib/print/bookletLayout.ts`: `BindingType`, `BookletConfig`, `BookletInfo`, `BookletLayout`, `BookletLayoutResult`, `CropMark`, `FoldGuide`
 - `src/lib/print/colorManagement.ts`: `CMYKColor`, `ColorManagement`, `ColorProfile`, `ColorSpace`, `RGBColor`, `RenderingIntent`
 - `src/lib/print/imposition.ts`: `BindingEdge`, `ImpositionResult`, `ImpositionType`, `PageOrder`, `PagePosition`, `PosterOptions`, `SheetSide`
-- `src/lib/print/nupLayout.ts`: `NUpConfig`, `NUpInfo`, `NUpLayoutResult`, `PageCell`, `SheetLayout`
+- `src/lib/print/nupLayout.ts`: `NUpConfig`, `NUpInfo`, `NUpLayout`, `NUpLayoutResult`, `PageCell`, `SheetLayout`
 - `src/lib/print/pdfRenderer.ts`: `PrintPDFRenderer`, `PrintRenderOptions`, `RenderedPage`
 - `src/lib/print/presets.ts`: `PrintPresetsManager`
 - `src/lib/print/printQueue.ts`: `PrintJobRequest`, `PrintQueue`, `PrintQueueCallback`, `PrintQueueEvent`, `QueueStatistics`

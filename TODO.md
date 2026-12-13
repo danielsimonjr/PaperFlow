@@ -5,7 +5,7 @@ Sprint-level planning lives in `docs/planning/sprints/PHASE_X_SPRINT_Y_TODO.json
 
 ## Open
 
-- [ ] **Label the Batch optional module as not functional in Settings and the toolbar.** The text
+- [x] **Label the Batch optional module as not functional in Settings and the toolbar.** The text
   says the module shows the dashboard and cannot create or run a job. No behaviour change.
 
 - [ ] **Native batch: the dashboard is reachable behind the optional-module toggle, but it cannot

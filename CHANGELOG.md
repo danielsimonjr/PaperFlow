@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- The Batch optional module is labelled in Settings and on its toolbar button: it shows the dashboard and cannot create or run a job yet. Text only; no behaviour change.
+
 ### Fixed
 
 - OCR: a page that fails no longer disappears silently. The dialog finishes the other pages and reports the failed page numbers through the OCR error (shown by OCRProgress).

@@ -7,6 +7,7 @@ import { MemoryRouter } from 'react-router';
 import {
   OPTIONAL_MODULE_IDS,
   defaultOptionalModuleFlags,
+  getOptionalModule,
 } from '@/core/features';
 import { OptionalModuleHost } from '@/modules/optional/OptionalModuleHost';
 import { loadOptionalModule } from '@/modules/optional/loadOptionalModule';
@@ -95,6 +96,25 @@ describe('optional modules', () => {
         expect(text, file).not.toContain(name);
       }
     }
+  });
+
+  it('labels the batch module as not functional in settings and on the toolbar', () => {
+    const notice = getOptionalModule('batch').notice;
+    expect(notice).toMatch(/cannot create or run a job/);
+    const settings = render(
+      <MemoryRouter>
+        <Settings />
+      </MemoryRouter>
+    );
+    expect(screen.getByTestId('optional-notice-batch')).toHaveTextContent(notice!);
+    expect(screen.queryByTestId('optional-notice-kiosk')).not.toBeInTheDocument();
+    settings.unmount();
+    useSettingsStore.getState().setOptionalModule('batch', true);
+    render(<Toolbar />);
+    expect(screen.getByTestId('optional-command-batch')).toHaveAttribute(
+      'title',
+      expect.stringContaining(notice!)
+    );
   });
 
   it('toggles a module from the settings page', async () => {

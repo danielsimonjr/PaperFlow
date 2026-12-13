@@ -12209,18 +12209,18 @@ statistics:
   totalTypeScriptFiles: 798
   totalSourceFiles: 798
   totalModules: 4
-  totalLinesOfCode: 180023
+  totalLinesOfCode: 180061
   totalExports: 3438
   entryRoots: 4
-  reachableFiles: 43
-  dormantFiles: 519
-  orphanedFiles: 517
+  reachableFiles: 44
+  dormantFiles: 518
+  orphanedFiles: 516
   testOnlyFiles: 2
   runtimeCircularDeps: 0
   typeOnlyCircularDeps: 3
   totalTypeOnlyImports: 95
   noImporterFileCount: 245
-  unusedExportsCount: 1304
+  unusedExportsCount: 1306
   circularDepsTruncated: false
   runtimeCyclicComponents: 0
   typeOnlyCyclicComponents: 1
@@ -12239,8 +12239,8 @@ reachability:
     - electron/preload/index.ts
     - tests/setup.ts
     - src/main.tsx
-  reachableCount: 43
-  dormantCount: 519
+  reachableCount: 44
+  dormantCount: 518
   orphaned:
     - cli/config-schema-check.ts
     - cli/validate-config.ts
@@ -12756,7 +12756,6 @@ reachability:
     - src/utils/coordinates.ts
     - src/utils/index.ts
     - src/utils/platform.ts
-    - src/vite-env.d.ts
     - src/workers/thumbnailWorker.ts
     - src/workers/thumbnailWorkerScript.ts
   testOnly:
