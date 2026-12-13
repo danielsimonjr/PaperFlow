@@ -128,6 +128,8 @@ export interface OptionalModule {
   summary: string;
   stores: readonly string[];
   defaultEnabled: false;
+  /** Short text shown next to the module when it is not fully functional. */
+  notice?: string;
 }
 
 /**
@@ -175,6 +177,7 @@ export const OPTIONAL_MODULES: readonly OptionalModule[] = [
     summary: 'Queue batch jobs such as watermarks, Bates numbers, and headers.',
     stores: ['batchStore', 'nativeBatchStore'],
     defaultEnabled: false,
+    notice: 'Not functional yet: it shows the dashboard and cannot create or run a job.',
   },
   {
     id: 'comparison',

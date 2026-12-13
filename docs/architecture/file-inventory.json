@@ -2,9 +2,9 @@
   "totalFiles": 798,
   "byDisposition": {
     "reachable": 40,
-    "build-entry": 3,
+    "build-entry": 4,
     "test-only": 2,
-    "orphan": 517,
+    "orphan": 516,
     "test": 220,
     "tool": 8,
     "config": 8,
@@ -2127,7 +2127,7 @@
       "package": "paperflow",
       "area": "src",
       "disposition": "orphan",
-      "loc": 238
+      "loc": 241
     },
     {
       "file": "src/hooks/index.ts",
@@ -3562,7 +3562,7 @@
       "package": "paperflow",
       "area": "src",
       "disposition": "orphan",
-      "loc": 108
+      "loc": 113
     },
     {
       "file": "src/modules/optional/OptionalModuleHost.tsx",
@@ -3667,7 +3667,7 @@
       "package": "paperflow",
       "area": "src",
       "disposition": "orphan",
-      "loc": 251
+      "loc": 261
     },
     {
       "file": "src/pages/Terms.tsx",
@@ -3995,7 +3995,7 @@
       "file": "src/vite-env.d.ts",
       "package": "paperflow",
       "area": "src",
-      "disposition": "orphan",
+      "disposition": "build-entry",
       "loc": 36
     },
     {
@@ -5417,7 +5417,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 242
+      "loc": 262
     },
     {
       "file": "tests/unit/pages/Privacy.test.tsx",

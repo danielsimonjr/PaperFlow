@@ -15,9 +15,9 @@ This report lists each source file that the map census finds, with a disposition
 | Disposition | Count | Meaning |
 | --- | --: | --- |
 | `reachable` | 40 | A `src`-area file that an entry root reaches. |
-| `build-entry` | 3 | A `src`-area file that is an entry root. |
+| `build-entry` | 4 | A `src`-area file that is an entry root, or an ambient `.d.ts` file that the compiler reads. |
 | `test-only` | 2 | A `src`-area file that only a test reaches. |
-| `orphan` | 517 | A `src`-area file that nothing reaches. Delete it, or wire it to a root. |
+| `orphan` | 516 | A `src`-area file that nothing reaches. Delete it, or wire it to a root. |
 | `test` | 220 | A file in a `test/` or `tests/` folder, or a `*.test.ts` or `*.spec.ts` file. |
 | `tool` | 8 | A file in a `tools/` or `scripts/` folder outside `src/`. |
 | `config` | 8 | A `*.config.*` file of TypeScript or JavaScript. |
@@ -345,7 +345,7 @@ This report lists each source file that the map census finds, with a disposition
 | `src/constants/tools.ts` | paperflow | src | orphan | 56 |
 | `src/constants/version.ts` | paperflow | src | orphan | 130 |
 | `src/contexts/PlatformContext.tsx` | paperflow | src | orphan | 330 |
-| `src/core/features.ts` | paperflow | src | orphan | 238 |
+| `src/core/features.ts` | paperflow | src | orphan | 241 |
 | `src/hooks/index.ts` | paperflow | src | orphan | 52 |
 | `src/hooks/useAnnotationShortcuts.ts` | paperflow | src | orphan | 134 |
 | `src/hooks/useAnnounce.ts` | paperflow | src | orphan | 34 |
@@ -550,7 +550,7 @@ This report lists each source file that the map census finds, with a disposition
 | `src/lib/thumbnails/index.ts` | paperflow | src | orphan | 1 |
 | `src/lib/update/updateClient.ts` | paperflow | src | orphan | 388 |
 | `src/main.tsx` | paperflow | src | build-entry | 20 |
-| `src/modules/optional/OptionalModuleCommands.tsx` | paperflow | src | orphan | 108 |
+| `src/modules/optional/OptionalModuleCommands.tsx` | paperflow | src | orphan | 113 |
 | `src/modules/optional/OptionalModuleHost.tsx` | paperflow | src | orphan | 60 |
 | `src/modules/optional/entries/batch.tsx` | paperflow | src | orphan | 35 |
 | `src/modules/optional/entries/comparison.tsx` | paperflow | src | orphan | 10 |
@@ -565,7 +565,7 @@ This report lists each source file that the map census finds, with a disposition
 | `src/pages/Home.tsx` | paperflow | src | orphan | 141 |
 | `src/pages/NotFound.tsx` | paperflow | src | orphan | 23 |
 | `src/pages/Privacy.tsx` | paperflow | src | orphan | 235 |
-| `src/pages/Settings.tsx` | paperflow | src | orphan | 251 |
+| `src/pages/Settings.tsx` | paperflow | src | orphan | 261 |
 | `src/pages/Terms.tsx` | paperflow | src | orphan | 220 |
 | `src/stores/annotationStore.ts` | paperflow | src | orphan | 201 |
 | `src/stores/batchStore.ts` | paperflow | src | orphan | 243 |
@@ -612,7 +612,7 @@ This report lists each source file that the map census finds, with a disposition
 | `src/utils/coordinates.ts` | paperflow | src | orphan | 249 |
 | `src/utils/index.ts` | paperflow | src | orphan | 50 |
 | `src/utils/platform.ts` | paperflow | src | orphan | 360 |
-| `src/vite-env.d.ts` | paperflow | src | orphan | 36 |
+| `src/vite-env.d.ts` | paperflow | src | build-entry | 36 |
 | `src/workers/thumbnailWorker.ts` | paperflow | src | orphan | 129 |
 | `src/workers/thumbnailWorkerScript.ts` | paperflow | src | orphan | 34 |
 | `tailwind.config.js` | (root) | config | config | 43 |
@@ -815,7 +815,7 @@ This report lists each source file that the map census finds, with a disposition
 | `tests/unit/lib/storage/fileHandler.test.ts` | (root) | tests | test | 132 |
 | `tests/unit/lib/storage/stampStorage.test.ts` | (root) | tests | test | 145 |
 | `tests/unit/lib/thumbnails/cache.test.ts` | (root) | tests | test | 93 |
-| `tests/unit/modules/optionalModules.test.tsx` | (root) | tests | test | 242 |
+| `tests/unit/modules/optionalModules.test.tsx` | (root) | tests | test | 262 |
 | `tests/unit/pages/Privacy.test.tsx` | (root) | tests | test | 88 |
 | `tests/unit/pages/Terms.test.tsx` | (root) | tests | test | 107 |
 | `tests/unit/stores/annotationStore.test.ts` | (root) | tests | test | 308 |

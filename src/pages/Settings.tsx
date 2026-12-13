@@ -221,7 +221,17 @@ export default function Settings() {
               const enabled = settings.optionalModules?.[module.id] ?? false;
               return (
                 <div key={module.id} className="flex items-center justify-between gap-4">
-                  <span className="text-gray-700 dark:text-gray-300">{module.name}</span>
+                  <span className="text-gray-700 dark:text-gray-300">
+                    {module.name}
+                    {module.notice ? (
+                      <span
+                        data-testid={`optional-notice-${module.id}`}
+                        className="block text-xs text-gray-500 dark:text-gray-400"
+                      >
+                        {module.notice}
+                      </span>
+                    ) : null}
+                  </span>
                   <button
                     type="button"
                     aria-pressed={enabled}

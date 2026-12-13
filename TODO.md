@@ -5,6 +5,22 @@ Sprint-level planning lives in `docs/planning/sprints/PHASE_X_SPRINT_Y_TODO.json
 
 ## Open
 
+- [x] **Label the Batch optional module as not functional in Settings and the toolbar.** The text
+  says the module shows the dashboard and cannot create or run a job. No behaviour change.
+
+- [ ] **Native batch: the dashboard is reachable behind the optional-module toggle, but it cannot
+  create or run a job.** Mount `BatchWizard`, wire `addJob` and the processing path. Today
+  `startProcessing` only sets a status, and `processBatch*` and `electron/workers/workerManager.ts`
+  have no importer. Path: `Toolbar` -> `OptionalModuleCommands` -> `entries/batch.tsx` ->
+  `BatchDashboard`. (size L)
+
+- [ ] **Trace the reachability of the JS batch library.** Scope: `src/lib/batch`, `batchStore`, and
+  the Watermark, HeaderFooter, Bates and Flatten dialogs.
+
+- [ ] **`docs/planning/sprints/PHASE_3_SPRINT_9_TODO.json` marks Native Batch Processing complete,
+  but the code cannot create or run a job.** Correct the status when the wiring lands, or now, as
+  the plan owner decides.
+
 - [ ] **The web E2E suite is not green: 4 of 141 chromium tests fail and 43 skip.**
   Measured with `npx playwright test --project=chromium` (`playwright.config.ts`, `tests/e2e`):
   94 pass. A full run takes about a minute. The 4 failures, by cause:

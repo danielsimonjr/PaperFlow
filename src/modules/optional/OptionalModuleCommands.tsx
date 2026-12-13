@@ -1,6 +1,7 @@
 import { useEffect, useState, type ComponentType } from 'react';
 import { AppWindow, Layers, ScanLine } from 'lucide-react';
 import { useSettingsStore } from '@stores/settingsStore';
+import { getOptionalModule } from '@/core/features';
 import {
   loadOptionalModule,
   type OptionalModuleScreenProps,
@@ -11,10 +12,14 @@ type CommandModuleId = (typeof COMMAND_MODULE_IDS)[number];
 
 const COMMAND_META: Record<
   CommandModuleId,
-  { label: string; Icon: typeof AppWindow }
+  { label: string; Icon: typeof AppWindow; note?: string }
 > = {
   kiosk: { label: 'Kiosk', Icon: AppWindow },
-  batch: { label: 'Batch processing', Icon: Layers },
+  batch: {
+    label: 'Batch processing',
+    Icon: Layers,
+    note: getOptionalModule('batch').notice,
+  },
   scanner: { label: 'Scanner', Icon: ScanLine },
 };
 
@@ -37,13 +42,13 @@ export function OptionalModuleCommands() {
     <>
       {COMMAND_MODULE_IDS.map((id) => {
         if (!flags?.[id]) return null;
-        const { label, Icon } = COMMAND_META[id];
+        const { label, Icon, note } = COMMAND_META[id];
         return (
           <button
             key={id}
             type="button"
             data-testid={`optional-command-${id}`}
-            title={label}
+            title={note ? `${label}. ${note}` : label}
             aria-label={label}
             onClick={() => setOpenId(id)}
             className="rounded-md p-1.5 text-gray-600 hover:bg-gray-100 dark:text-gray-400 dark:hover:bg-gray-800"
