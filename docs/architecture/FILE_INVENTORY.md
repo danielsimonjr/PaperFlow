@@ -8,7 +8,7 @@ This report lists each source file that the map census finds, with a disposition
 
 **Language**: typescript
 
-**Total files**: 783
+**Total files**: 786
 
 ## Disposition counts
 
@@ -16,14 +16,14 @@ This report lists each source file that the map census finds, with a disposition
 | --- | --: | --- |
 | `reachable` | 40 | A `src`-area file that an entry root reaches. |
 | `build-entry` | 3 | A `src`-area file that is an entry root. |
-| `test-only` | 1 | A `src`-area file that only a test reaches. |
-| `orphan` | 506 | A `src`-area file that nothing reaches. Delete it, or wire it to a root. |
-| `test` | 217 | A file in a `test/` or `tests/` folder, or a `*.test.ts` or `*.spec.ts` file. |
-| `tool` | 8 | A file in a `tools/` or `scripts/` folder outside `src/`. |
+| `test-only` | 2 | A `src`-area file that only a test reaches. |
+| `orphan` | 505 | A `src`-area file that nothing reaches. Delete it, or wire it to a root. |
+| `test` | 218 | A file in a `test/` or `tests/` folder, or a `*.test.ts` or `*.spec.ts` file. |
+| `tool` | 10 | A file in a `tools/` or `scripts/` folder outside `src/`. |
 | `config` | 8 | A `*.config.*` file of TypeScript or JavaScript. |
 | `example` | 0 | A file in `examples/` or `docs/`. |
 | `bench` | 0 | A file in `bench/` or `benchmarks/`, or a `*.bench.*` file. |
-| **Total** | **783** | |
+| **Total** | **786** | |
 
 ## Per-area counts
 
@@ -31,14 +31,14 @@ This report lists each source file that the map census finds, with a disposition
 | --- | --: |
 | `config` | 8 |
 | `src` | 550 |
-| `tests` | 217 |
-| `tools` | 8 |
+| `tests` | 218 |
+| `tools` | 10 |
 
 ## Per-package counts
 
 | Package | Files |
 | --- | --: |
-| `(root)` | 307 |
+| `(root)` | 310 |
 | `paperflow` | 476 |
 
 ## All files
@@ -124,8 +124,10 @@ This report lists each source file that the map census finds, with a disposition
 | `scripts/build-electron.js` | (root) | tools | tool | 157 |
 | `scripts/dev-electron.js` | (root) | tools | tool | 170 |
 | `scripts/generate-sample-pdf.mjs` | (root) | tools | tool | 113 |
+| `scripts/generate-site.mjs` | (root) | tools | tool | 113 |
 | `scripts/notarize.js` | (root) | tools | tool | 104 |
 | `scripts/sign.js` | (root) | tools | tool | 183 |
+| `scripts/site.mjs` | (root) | tools | tool | 156 |
 | `server/update/types.ts` | (root) | src | orphan | 217 |
 | `src/App.tsx` | paperflow | src | reachable | 36 |
 | `src/components/accessibility/AccessibilityPanel.tsx` | paperflow | src | orphan | 65 |
@@ -339,7 +341,7 @@ This report lists each source file that the map census finds, with a disposition
 | `src/constants/tools.ts` | paperflow | src | orphan | 56 |
 | `src/constants/version.ts` | paperflow | src | orphan | 130 |
 | `src/contexts/PlatformContext.tsx` | paperflow | src | orphan | 330 |
-| `src/core/features.ts` | paperflow | src | orphan | 244 |
+| `src/core/features.ts` | paperflow | src | test-only | 244 |
 | `src/hooks/index.ts` | paperflow | src | orphan | 52 |
 | `src/hooks/useAnnotationShortcuts.ts` | paperflow | src | orphan | 134 |
 | `src/hooks/useAnnounce.ts` | paperflow | src | orphan | 34 |
@@ -804,6 +806,7 @@ This report lists each source file that the map census finds, with a disposition
 | `tests/unit/modules/optionalModules.test.tsx` | (root) | tests | test | 295 |
 | `tests/unit/pages/Privacy.test.tsx` | (root) | tests | test | 88 |
 | `tests/unit/pages/Terms.test.tsx` | (root) | tests | test | 107 |
+| `tests/unit/scripts/site.test.ts` | (root) | tests | test | 58 |
 | `tests/unit/stores/annotationStore.test.ts` | (root) | tests | test | 308 |
 | `tests/unit/stores/batchStore.test.ts` | (root) | tests | test | 381 |
 | `tests/unit/stores/comparisonStore.test.ts` | (root) | tests | test | 434 |

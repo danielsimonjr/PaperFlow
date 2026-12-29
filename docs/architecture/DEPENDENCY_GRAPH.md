@@ -9180,14 +9180,14 @@ graph TD
 
 | Category | Count |
 |----------|-------|
-| Total Source Files | 783 |
+| Total Source Files | 786 |
 | Subsystems | 23 |
-| Total Lines of Code | 177716 |
-| Total Exports | 3347 |
+| Total Lines of Code | 178043 |
+| Total Exports | 3348 |
 | Total Re-exports | 759 |
 | Total Classes | 68 |
 | Total Interfaces | 680 |
-| Total Functions | 1430 |
+| Total Functions | 1431 |
 | Total Type Guards | 62 |
 | Total Enums | 3 |
 | Type-only Imports | 91 |

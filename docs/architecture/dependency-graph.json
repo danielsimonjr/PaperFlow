@@ -3,9 +3,9 @@
     "name": "paperflow",
     "schemaVersion": "2.0.0",
     "language": "typescript",
-    "totalFiles": 783,
+    "totalFiles": 786,
     "totalModules": 4,
-    "totalExports": 3347
+    "totalExports": 3348
   },
   "modules": {
     "src": {
@@ -13246,6 +13246,35 @@
           "buildSamplePdf"
         ]
       },
+      "scripts/generate-site.mjs": {
+        "externalDependencies": [],
+        "nodeDependencies": [
+          "node:child_process",
+          "node:fs",
+          "node:os",
+          "node:path",
+          "node:url"
+        ],
+        "internalDependencies": [
+          {
+            "file": "src/core/features.ts",
+            "imports": [
+              "CORE_FEATURES",
+              "OPTIONAL_MODULES",
+              "getCoreFeature"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "scripts/site.mjs",
+            "imports": [
+              "writeSite"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
       "scripts/notarize.js": {
         "externalDependencies": [],
         "nodeDependencies": [],
@@ -13257,6 +13286,17 @@
         "nodeDependencies": [],
         "internalDependencies": [],
         "exports": []
+      },
+      "scripts/site.mjs": {
+        "externalDependencies": [],
+        "nodeDependencies": [
+          "node:fs",
+          "node:path"
+        ],
+        "internalDependencies": [],
+        "exports": [
+          "writeSite"
+        ]
       },
       "tools/chunking-for-files/chunking-for-files.ts": {
         "externalDependencies": [],
@@ -15588,6 +15628,28 @@
         "internalDependencies": [],
         "exports": []
       },
+      "tests/unit/scripts/site.test.ts": {
+        "externalDependencies": [
+          "vitest"
+        ],
+        "nodeDependencies": [
+          "node:child_process",
+          "node:fs",
+          "node:os",
+          "node:path"
+        ],
+        "internalDependencies": [
+          {
+            "file": "src/core/features.ts",
+            "imports": [
+              "CORE_FEATURES",
+              "OPTIONAL_MODULES"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
       "tests/unit/stores/annotationStore.test.ts": {
         "externalDependencies": [
           "@stores/annotationStore",
@@ -15744,21 +15806,21 @@
     }
   },
   "statistics": {
-    "totalTypeScriptFiles": 783,
-    "totalSourceFiles": 783,
+    "totalTypeScriptFiles": 786,
+    "totalSourceFiles": 786,
     "totalModules": 4,
-    "totalLinesOfCode": 177716,
-    "totalExports": 3347,
+    "totalLinesOfCode": 178043,
+    "totalExports": 3348,
     "entryRoots": 4,
     "reachableFiles": 43,
     "dormantFiles": 507,
-    "orphanedFiles": 506,
-    "testOnlyFiles": 1,
+    "orphanedFiles": 505,
+    "testOnlyFiles": 2,
     "runtimeCircularDeps": 0,
     "typeOnlyCircularDeps": 3,
     "totalTypeOnlyImports": 91,
-    "noImporterFileCount": 242,
-    "unusedExportsCount": 1298,
+    "noImporterFileCount": 241,
+    "unusedExportsCount": 1295,
     "circularDepsTruncated": false,
     "runtimeCyclicComponents": 0,
     "typeOnlyCyclicComponents": 1,
@@ -15766,7 +15828,7 @@
     "typeOnlyFilesInCycles": 4,
     "totalClasses": 68,
     "totalInterfaces": 680,
-    "totalFunctions": 1430,
+    "totalFunctions": 1431,
     "totalTypeGuards": 62,
     "totalEnums": 3,
     "totalConstants": 222,
@@ -16026,7 +16088,6 @@
       "src/constants/tools.ts",
       "src/constants/version.ts",
       "src/contexts/PlatformContext.tsx",
-      "src/core/features.ts",
       "src/hooks/index.ts",
       "src/hooks/useAnnotationShortcuts.ts",
       "src/hooks/useAnnounce.ts",
@@ -16290,6 +16351,7 @@
       "src/workers/thumbnailWorkerScript.ts"
     ],
     "testOnly": [
+      "src/core/features.ts",
       "src/lib/electron/platform.ts"
     ]
   },

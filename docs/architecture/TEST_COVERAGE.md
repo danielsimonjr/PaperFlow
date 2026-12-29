@@ -9,15 +9,15 @@
 | Metric | Count |
 |--------|-------|
 | Total Source Files | 549 |
-| Total Test Files | 211 |
-| Source Files with Tests | 15 |
-| Source Files without Tests | 534 |
-| Coverage (raw, direct-import) | **2.7%** |
+| Total Test Files | 212 |
+| Source Files with Tests | 16 |
+| Source Files without Tests | 533 |
+| Coverage (raw, direct-import) | **2.9%** |
 ---
 
 ## Source Files Not Imported By A Test
 
-The following 534 source files are not directly imported by any test file:
+The following 533 source files are not directly imported by any test file:
 
 ### root/
 
@@ -325,10 +325,6 @@ The following 534 source files are not directly imported by any test file:
 
 - `src/contexts/PlatformContext.tsx` → Expected test: `tests/unit/contexts/PlatformContext.tsx.test.ts`
 
-### core/
-
-- `src/core/features.ts` → Expected test: `tests/unit/core/features.test.ts`
-
 ### hooks/
 
 - `src/hooks/index.ts` → Expected test: `tests/unit/hooks/index.test.ts`
@@ -630,6 +626,7 @@ The following 534 source files are not directly imported by any test file:
 | `electron/notifications.ts` | `notifications.test.ts` |
 | `electron/shortcuts.ts` | `shortcuts.test.ts` |
 | `electron/tray.ts` | `tray.test.ts` |
+| `core/features.ts` | `site.test.ts` |
 | `electron/platform.ts` | `platform.test.ts` |
 
 ---
@@ -832,6 +829,7 @@ The following 534 source files are not directly imported by any test file:
 | `modules/optionalModules.test.tsx` | 0 files |
 | `pages/Privacy.test.tsx` | 0 files |
 | `pages/Terms.test.tsx` | 0 files |
+| `scripts/site.test.ts` | 1 files |
 | `stores/annotationStore.test.ts` | 0 files |
 | `stores/batchStore.test.ts` | 0 files |
 | `stores/comparisonStore.test.ts` | 0 files |
