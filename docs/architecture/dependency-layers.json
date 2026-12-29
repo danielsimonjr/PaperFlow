@@ -11686,6 +11686,24 @@
             ]
           },
           {
+            "package": "@components/signatures/SignaturePlacer",
+            "imports": [
+              "SignaturePlacer"
+            ]
+          },
+          {
+            "package": "@components/signatures/SignatureResize",
+            "imports": [
+              "SignatureResize"
+            ]
+          },
+          {
+            "package": "@stores/signatureStore",
+            "imports": [
+              "useSignatureStore"
+            ]
+          },
+          {
             "package": "@components/annotations/SelectionPopup",
             "imports": [
               "SelectionPopup"
@@ -11890,6 +11908,12 @@
             "package": "@stores/uiStore",
             "imports": [
               "useUIStore"
+            ]
+          },
+          {
+            "package": "@stores/documentStore",
+            "imports": [
+              "useDocumentStore"
             ]
           },
           {
@@ -21397,7 +21421,14 @@
           }
         ],
         "nodeDependencies": [],
-        "internalDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "./signatureStore",
+            "imports": [
+              "useSignatureStore"
+            ]
+          }
+        ],
         "workspaceDependencies": [],
         "exports": [
           "useDocumentStore"

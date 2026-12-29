@@ -41,15 +41,16 @@ export function SignaturePlacer({ pageIndex, pageWidth, pageHeight, scale }: Sig
 
   // Handle click to place signature
   const handleClick = useCallback(
-    (e: React.MouseEvent) => {
-      if (!signatureToPlace || !cursorPosition) return;
+    (e: React.MouseEvent<HTMLDivElement>) => {
+      if (!signatureToPlace) return;
 
       e.preventDefault();
       e.stopPropagation();
 
-      // Calculate position (center signature on cursor)
-      const x = cursorPosition.x - signatureWidth / 2;
-      const y = cursorPosition.y - signatureHeight / 2;
+      // A tap can arrive without a preceding mouse move.
+      const rect = e.currentTarget.getBoundingClientRect();
+      const x = (e.clientX - rect.left) / scale - signatureWidth / 2;
+      const y = (e.clientY - rect.top) / scale - signatureHeight / 2;
 
       // Clamp to page bounds
       const clampedX = Math.max(0, Math.min(pageWidth - signatureWidth, x));
@@ -57,7 +58,7 @@ export function SignaturePlacer({ pageIndex, pageWidth, pageHeight, scale }: Sig
 
       placeSignature(signatureToPlace, pageIndex, { x: clampedX, y: clampedY }, { width: signatureWidth, height: signatureHeight });
     },
-    [signatureToPlace, cursorPosition, pageWidth, pageHeight, pageIndex, placeSignature]
+    [signatureToPlace, scale, pageWidth, pageHeight, pageIndex, placeSignature]
   );
 
   // Handle escape key to cancel
@@ -86,6 +87,7 @@ export function SignaturePlacer({ pageIndex, pageWidth, pageHeight, scale }: Sig
       className="absolute inset-0 z-20 cursor-crosshair"
       style={{ width: pageWidth * scale, height: pageHeight * scale }}
       onMouseMove={handleMouseMove}
+      onMouseLeave={() => setCursorPosition(null)}
       onClick={handleClick}
     >
       {/* Signature preview following cursor */}

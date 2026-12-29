@@ -102,6 +102,8 @@ function reference({ name, entries }) {
     );
   return `
 <h1>${escape(name)} API reference</h1>
+<p>The catalog includes unfinished features. The Save and Download buttons have no handlers.
+Placed signatures stay in the viewer. They do not change the PDF file.</p>
 <label hidden>Search the reference<input type="search"></label>
 <p role="status"></p>
 ${sections.join('\n')}

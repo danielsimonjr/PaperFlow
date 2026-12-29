@@ -9,14 +9,14 @@
 
 **Website** [PaperFlow](https://danielsimonjr.com/PaperFlow/) | [Feature and API reference](https://danielsimonjr.com/PaperFlow/api/) | [Buy me a coffee](https://buymeacoffee.com/danielsimonjr)
 
-PaperFlow is a PDF reader for the browser and the desktop. Open a local PDF, mark up a page and save the result. The web app uses React and PDF.js. The desktop build adds an Electron shell. Optional modules stay off until you enable them in Settings.
+PaperFlow is a PDF reader for the browser and the desktop. Open a local PDF, mark up a page and place a signature. The web app uses React and PDF.js. The desktop build adds an Electron shell. Optional modules stay off until you enable them in Settings.
 
 ## Features
 
 - **Read.** Navigate with thumbnails or the table of contents. Zoom, fit or rotate a page. Use PDF dark mode to invert the page colors.
 - **Annotate.** Highlight selected text, add notes or draw on a page. Move a drawing or change its color.
-- **Sign.** Draw a signature, import an image or capture a signature with a camera. Save a signature for reuse.
-- **Keep a copy.** Save, export or print the document.
+- **Sign.** Draw a signature, import an image or capture a signature with a camera. Apply the signature, then click the page to place it.
+- **Output.** Open the image export or print dialog.
 
 The [feature catalog](src/core/features.ts) defines the default reader and optional modules. The [core feature guide](docs/core-features.md) explains which tools belong to each group.
 
@@ -39,7 +39,7 @@ npm run dev
 
 Open the local URL that Vite prints. Drop a PDF on the reader.
 Open the pages sidebar, select a page and choose a zoom level.
-Select text to highlight it. Save a copy before you close the reader.
+Select text with the highlight tool. Choose **Fit to width** to follow changes to the viewer size.
 
 For the desktop app, stop the web server and run `npm run electron:dev`.
 See [Releases](https://github.com/danielsimonjr/PaperFlow/releases) for published builds and
@@ -72,6 +72,7 @@ Each module starts disabled. [The catalog](src/core/features.ts) lists the assoc
 
 ### Known limits
 
+- The header's Save and Download buttons have no handlers. Placed signatures appear on the page during the session. They do not change the PDF file.
 - The Scanner dialog lists sample devices and cannot scan.
 - Batch shows the dashboard and cannot create or run jobs.
 - The license check validates the key format only. No feature depends on a license.

@@ -5969,10 +5969,13 @@
           "@components/annotations/RectangleTool",
           "@components/annotations/SelectionPopup",
           "@components/forms/FormLayer",
+          "@components/signatures/SignaturePlacer",
+          "@components/signatures/SignatureResize",
           "@lib/pdf/contentDarkMode",
           "@lib/pdf/renderer",
           "@stores/annotationStore",
           "@stores/formStore",
+          "@stores/signatureStore",
           "@stores/uiStore",
           "react"
         ],
@@ -6031,6 +6034,7 @@
       "src/components/viewer/VirtualizedViewer.tsx": {
         "externalDependencies": [
           "@lib/pdf/renderer",
+          "@stores/documentStore",
           "@stores/uiStore",
           "@utils/cn",
           "react"
@@ -12115,7 +12119,15 @@
           "zustand/middleware"
         ],
         "nodeDependencies": [],
-        "internalDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "src/stores/signatureStore.ts",
+            "imports": [
+              "useSignatureStore"
+            ],
+            "typeOnly": false
+          }
+        ],
         "exports": [
           "useDocumentStore"
         ]
@@ -15678,6 +15690,7 @@
       "tests/unit/stores/documentStore.test.ts": {
         "externalDependencies": [
           "@stores/documentStore",
+          "@stores/signatureStore",
           "vitest"
         ],
         "nodeDependencies": [],
@@ -15809,7 +15822,7 @@
     "totalTypeScriptFiles": 786,
     "totalSourceFiles": 786,
     "totalModules": 4,
-    "totalLinesOfCode": 178043,
+    "totalLinesOfCode": 178163,
     "totalExports": 3348,
     "entryRoots": 4,
     "reachableFiles": 43,

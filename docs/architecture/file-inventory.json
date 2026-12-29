@@ -580,7 +580,7 @@
       "package": "(root)",
       "area": "tools",
       "disposition": "tool",
-      "loc": 113
+      "loc": 114
     },
     {
       "file": "scripts/notarize.js",
@@ -601,7 +601,7 @@
       "package": "(root)",
       "area": "tools",
       "disposition": "tool",
-      "loc": 156
+      "loc": 158
     },
     {
       "file": "server/update/types.ts",
@@ -1812,14 +1812,14 @@
       "package": "paperflow",
       "area": "src",
       "disposition": "orphan",
-      "loc": 117
+      "loc": 119
     },
     {
       "file": "src/components/signatures/SignatureResize.tsx",
       "package": "paperflow",
       "area": "src",
       "disposition": "orphan",
-      "loc": 213
+      "loc": 214
     },
     {
       "file": "src/components/signatures/SignatureRotation.tsx",
@@ -2008,7 +2008,7 @@
       "package": "paperflow",
       "area": "src",
       "disposition": "orphan",
-      "loc": 280
+      "loc": 298
     },
     {
       "file": "src/components/viewer/PageNavigation.tsx",
@@ -2036,14 +2036,14 @@
       "package": "paperflow",
       "area": "src",
       "disposition": "orphan",
-      "loc": 367
+      "loc": 406
     },
     {
       "file": "src/components/viewer/ZoomControls.tsx",
       "package": "paperflow",
       "area": "src",
       "disposition": "orphan",
-      "loc": 102
+      "loc": 93
     },
     {
       "file": "src/components/viewer/viewLayout.ts",
@@ -3639,7 +3639,7 @@
       "package": "paperflow",
       "area": "src",
       "disposition": "orphan",
-      "loc": 188
+      "loc": 194
     },
     {
       "file": "src/stores/enterprisePolicyStore.ts",
@@ -3996,14 +3996,14 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 190
+      "loc": 204
     },
     {
       "file": "tests/e2e/cross-platform/editing.spec.ts",
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 230
+      "loc": 238
     },
     {
       "file": "tests/e2e/full-feature-test.spec.ts",
@@ -4675,7 +4675,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 235
+      "loc": 246
     },
     {
       "file": "tests/unit/components/toolbar/SearchBar.test.tsx",
@@ -5382,7 +5382,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 172
+      "loc": 199
     },
     {
       "file": "tests/unit/stores/formDesignerStore.test.ts",

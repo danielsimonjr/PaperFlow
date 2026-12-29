@@ -27,6 +27,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- Fit to width and Fit to page now use the viewer size and page dimensions. Manual zoom ends automatic fitting.
+- A signature now appears on the page where you place it. You can move and resize the signature. Opening another document clears page placements.
 - Correction: the Phase 2 entry of this changelog claimed "permanent redaction with content removal". The release did not ship redaction.
 - OCR: a page that fails no longer disappears silently. The dialog finishes the other pages and reports the failed page numbers through the OCR error (shown by OCRProgress).
 - Enterprise policy: the control inside `LockedSettingWrapper` is `inert` while its setting is locked, so keyboard focus and input cannot change a policy-managed setting (the overlay blocked pointer clicks only).

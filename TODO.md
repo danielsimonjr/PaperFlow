@@ -47,15 +47,11 @@ Sprint-level planning lives in `docs/planning/sprints/PHASE_X_SPRINT_Y_TODO.json
   but the code cannot create or run a job.** Correct the status when the wiring lands, or now, as
   the plan owner decides.
 
-- [ ] **The web E2E suite is not green: 4 of 141 chromium tests fail and 43 skip.**
-  Measured with `npx playwright test --project=chromium` (`playwright.config.ts`, `tests/e2e`):
-  94 pass. A full run takes about a minute. The 4 failures, by cause:
-  - **UI that no route mounts** (3 signature tests in `cross-platform/editing`). `SignatureModal`
-    is hosted only by `AnnotationToolbar`, and no route renders `AnnotationToolbar`. The
-    `tool-signature`, `signature-modal`, `signature-pad`, `apply-signature-btn` and
-    `signature-annotation` hooks have no element.
-  - **No such feature** (`cross-platform/core-features`, "should fit to width"). The spec expects
-    a `zoom-mode` element. "Fit width" only sets the zoom to 100.
+- [ ] **Connect Save and Download to the PDF writer.** The header buttons have no handlers.
+  Page placements currently stay in the viewer. Test the result by reopening a saved PDF.
+
+- [ ] **Complete the web workflow tests and mobile assertions.**
+  Run `npx playwright test --project=chromium` (`playwright.config.ts`, `tests/e2e`).
 
   The 43 skips are explicit `test.skip` placeholders in `workflows/` (`annotate-share` 22,
   `form-fill` 14, `open-edit-save` 7). A sample document exists (`tests/fixtures/sample.pdf`),

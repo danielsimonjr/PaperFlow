@@ -4768,6 +4768,9 @@ The codebase is organized into the following modules:
 | `@lib/pdf/renderer` | `PDFRenderer` |
 | `@components/annotations/AnnotationLayer` | `AnnotationLayer` |
 | `@components/forms/FormLayer` | `FormLayer` |
+| `@components/signatures/SignaturePlacer` | `SignaturePlacer` |
+| `@components/signatures/SignatureResize` | `SignatureResize` |
+| `@stores/signatureStore` | `useSignatureStore` |
 | `@components/annotations/SelectionPopup` | `SelectionPopup` |
 | `@components/annotations/NoteTool` | `NoteTool` |
 | `@components/annotations/DrawingCanvas` | `DrawingCanvas` |
@@ -4840,6 +4843,7 @@ The codebase is organized into the following modules:
 | `react` | `useEffect, useRef, useState` |
 | `@lib/pdf/renderer` | `PDFRenderer` |
 | `@stores/uiStore` | `useUIStore` |
+| `@stores/documentStore` | `useDocumentStore` |
 | `@utils/cn` | `cn` |
 
 **Internal Dependencies:**
@@ -8183,6 +8187,11 @@ The codebase is organized into the following modules:
 | `zustand/middleware` | `persist` |
 | `@lib/pdf/renderer` | `PDFRenderer` |
 
+**Internal Dependencies:**
+| File | Imports | Type |
+|------|---------|------|
+| `./signatureStore` | `useSignatureStore` | Import |
+
 **Exports:**
 - Constants: `useDocumentStore`
 
@@ -9182,7 +9191,7 @@ graph TD
 |----------|-------|
 | Total Source Files | 786 |
 | Subsystems | 23 |
-| Total Lines of Code | 178043 |
+| Total Lines of Code | 178163 |
 | Total Exports | 3348 |
 | Total Re-exports | 759 |
 | Total Classes | 68 |

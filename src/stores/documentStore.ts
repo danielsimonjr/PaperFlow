@@ -1,7 +1,15 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 import { PDFRenderer } from '@lib/pdf/renderer';
+import { useSignatureStore } from './signatureStore';
 import type { PDFDocumentInfo } from '@/types/pdf';
+
+function clearDocumentSignatures() {
+  const signatures = useSignatureStore.getState();
+  signatures.cancelPlacing();
+  signatures.clearPlacedSignatures();
+  signatures.closeModal();
+}
 
 interface DocumentState {
   // State
@@ -11,6 +19,7 @@ interface DocumentState {
   pageCount: number;
   currentPage: number;
   zoom: number;
+  zoomMode: 'manual' | 'width' | 'page';
   viewMode: 'single' | 'continuous' | 'spread';
   isModified: boolean;
   isLoading: boolean;
@@ -23,7 +32,7 @@ interface DocumentState {
   setCurrentPage: (page: number) => void;
   nextPage: () => void;
   prevPage: () => void;
-  setZoom: (zoom: number) => void;
+  setZoom: (zoom: number, mode?: DocumentState['zoomMode']) => void;
   zoomIn: () => void;
   zoomOut: () => void;
   resetZoom: () => void;
@@ -43,6 +52,7 @@ export const useDocumentStore = create<DocumentState>()(
       pageCount: 0,
       currentPage: 1,
       zoom: 100,
+      zoomMode: 'manual',
       viewMode: 'single',
       isModified: false,
       isLoading: false,
@@ -80,6 +90,7 @@ export const useDocumentStore = create<DocumentState>()(
           const renderer = new PDFRenderer();
           const documentInfo = await renderer.loadDocument(arrayBuffer);
 
+          clearDocumentSignatures();
           set({
             fileName,
             fileData: arrayBuffer,
@@ -121,34 +132,28 @@ export const useDocumentStore = create<DocumentState>()(
         }
       },
 
-      setZoom: (zoom: number) => {
-        set({ zoom: Math.max(10, Math.min(400, zoom)) });
+      setZoom: (zoom, zoomMode = 'manual') => {
+        set({ zoom: Math.max(10, Math.min(400, zoom)), zoomMode });
       },
 
       zoomIn: () => {
-        const { zoom } = get();
-        set({ zoom: Math.min(400, zoom + 25) });
+        get().setZoom(get().zoom + 25);
       },
 
       zoomOut: () => {
-        const { zoom } = get();
-        set({ zoom: Math.max(10, zoom - 25) });
+        get().setZoom(get().zoom - 25);
       },
 
       resetZoom: () => {
-        set({ zoom: 100 });
+        get().setZoom(100);
       },
 
       fitToWidth: () => {
-        // This will be implemented when we have container dimensions
-        // For now, set to a reasonable default
-        set({ zoom: 100 });
+        set({ zoomMode: 'width' });
       },
 
       fitToPage: () => {
-        // This will be implemented when we have container dimensions
-        // For now, set to a reasonable default
-        set({ zoom: 75 });
+        set({ zoomMode: 'page' });
       },
 
       setViewMode: (mode) => {
@@ -160,6 +165,7 @@ export const useDocumentStore = create<DocumentState>()(
       },
 
       closeDocument: () => {
+        clearDocumentSignatures();
         const { renderer } = get();
         if (renderer) {
           renderer.destroy();

@@ -1,5 +1,6 @@
 import { describe, it, expect, beforeEach, vi } from 'vitest';
 import { useDocumentStore } from '@stores/documentStore';
+import { useSignatureStore } from '@stores/signatureStore';
 
 // Mock PDFRenderer
 vi.mock('@lib/pdf/renderer', () => ({
@@ -25,6 +26,7 @@ describe('documentStore', () => {
       pageCount: 0,
       currentPage: 1,
       zoom: 100,
+      zoomMode: 'manual',
       viewMode: 'single',
       isModified: false,
       isLoading: false,
@@ -152,6 +154,31 @@ describe('documentStore', () => {
   });
 
   describe('close document', () => {
+    it('clears page placements and cancels placement without deleting reusable signatures', async () => {
+      const signatures = useSignatureStore.getState();
+      const id = signatures.addSignature({
+        name: 'Example',
+        type: 'draw',
+        data: 'data:image/png;base64,example',
+        isDefault: false,
+        isInitials: false,
+      });
+      const signature = useSignatureStore.getState().signatures.find((item) => item.id === id)!;
+      signatures.placeSignature(signature, 1, { x: 50, y: 60 });
+      signatures.startPlacing(signature);
+      await useDocumentStore.getState().loadDocumentFromArrayBuffer(new ArrayBuffer(1), 'next.pdf');
+      expect(useSignatureStore.getState()).toMatchObject({
+        isPlacingSignature: false,
+        signatureToPlace: null,
+        placedSignatures: [],
+      });
+      signatures.placeSignature(signature, 0, { x: 10, y: 20 });
+      useDocumentStore.getState().closeDocument();
+      expect(useSignatureStore.getState().placedSignatures).toEqual([]);
+      expect(useSignatureStore.getState().signatures).toContainEqual(signature);
+      signatures.deleteSignature(id);
+    });
+
     it('should reset state when closing document', () => {
       useDocumentStore.setState({
         fileName: 'test.pdf',

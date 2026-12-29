@@ -174,6 +174,17 @@ describe('SignaturePlacer', () => {
     expect(preview).toBeInTheDocument();
   });
 
+  it('uses the click on the scaled page even without a prior mouse move', () => {
+    useSignatureStore.getState().startPlacing(mockSignature);
+    const { container } = render(
+      <SignaturePlacer {...defaultProps} pageIndex={2} scale={2} />
+    );
+    fireEvent.click(container.firstChild as HTMLElement, { clientX: 300, clientY: 400 });
+    expect(useSignatureStore.getState().placedSignatures).toMatchObject([
+      { pageIndex: 2, position: { x: 75, y: 175 }, signatureData: mockSignature.data },
+    ]);
+  });
+
   it('should not render preview without cursor position', () => {
     useSignatureStore.setState({
       isPlacingSignature: true,

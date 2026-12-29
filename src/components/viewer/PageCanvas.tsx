@@ -2,6 +2,9 @@ import { useEffect, useRef, useState, useCallback } from 'react';
 import { PDFRenderer } from '@lib/pdf/renderer';
 import { AnnotationLayer } from '@components/annotations/AnnotationLayer';
 import { FormLayer } from '@components/forms/FormLayer';
+import { SignaturePlacer } from '@components/signatures/SignaturePlacer';
+import { SignatureResize } from '@components/signatures/SignatureResize';
+import { useSignatureStore } from '@stores/signatureStore';
 import { TextLayer, type TextSelection } from './TextLayer';
 import { SelectionPopup } from '@components/annotations/SelectionPopup';
 import { NoteTool } from '@components/annotations/NoteTool';
@@ -46,6 +49,8 @@ export function PageCanvas({
   const editorTool = useUIStore((state) => state.activeTool);
   const darkMode = useUIStore((state) => state.darkMode);
   const formFields = useFormStore((state) => state.getFieldsForPage(pageNumber - 1));
+  const placing = useSignatureStore((state) => state.isPlacingSignature);
+  const signatures = useSignatureStore((state) => state.placedSignatures);
 
   const renderPage = useCallback(async () => {
     const canvas = canvasRef.current;
@@ -251,6 +256,19 @@ export function PageCanvas({
             isActive={activeShapeType === 'line'}
           />
         </>
+      )}
+
+      {signatures.filter((signature) => signature.pageIndex === pageNumber - 1).map((signature) => (
+        <SignatureResize key={signature.id} signature={signature} scale={scaleValue} />
+      ))}
+      {placing && dimensions.width > 0 && pageHeight > 0 && (
+        <SignaturePlacer
+          key={pageNumber}
+          pageIndex={pageNumber - 1}
+          pageWidth={dimensions.width / scaleValue}
+          pageHeight={pageHeight}
+          scale={scaleValue}
+        />
       )}
 
       {/* Selection Popup */}
