@@ -1,3 +1,5 @@
+> Archived 2026-12-28: completed (evidence: 9a82775 release(v1.0.0): Complete Phase 1 MVP release; tag v1.0.0, all 12 sprints implemented).
+
 # Phase 1: MVP Development Plan
 
 ## Overview

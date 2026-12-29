@@ -1,5 +1,8 @@
 # Phase 3: Sprint Dependency Graph
 
+> Status 2026-12-28: historical. Most Phase 3 sprints have shipped; Sprints 9, 12, 13, 18, 22 and
+> 23 remain open (see `PHASE_3_DEVELOPMENT_PLAN.md`).
+
 This document visualizes sprint dependencies and parallelization opportunities for Phase 3 (Desktop Application).
 
 ## Overview

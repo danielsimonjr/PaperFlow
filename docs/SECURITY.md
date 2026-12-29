@@ -32,6 +32,7 @@ All locally stored data:
 
 | Version | Supported          |
 | ------- | ------------------ |
+| 3.0.0-alpha.x (current `main`, not yet tagged) | :white_check_mark: |
 | 1.x.x   | :white_check_mark: |
 | < 1.0   | :x:                |
 
@@ -152,7 +153,11 @@ The document comparison feature processes documents securely:
 
 ### Pattern Matching Security
 
-PaperFlow includes pattern matching for identifying sensitive information:
+> Not in the build (2026-12-28): the pattern-matching and PII features described below shipped with
+> redaction and were removed in #146; no pattern-matching module exists in the codebase today. The
+> list is a requirement set for the rebuilt feature, which stays open in `TODO.md`.
+
+Requirements for the rebuilt feature:
 
 - **Built-in PII patterns**: Pre-validated patterns for common sensitive data:
   - Social Security Numbers (SSN)

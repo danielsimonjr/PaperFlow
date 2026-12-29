@@ -74,13 +74,14 @@ export interface ElectronAPI {
 
 ## Main Process Handlers
 
-Handlers are registered in `electron/ipc/handlers.ts`:
+Handlers are registered per domain: `electron/ipc/handlers.ts` calls `setupFileHandlers(ipcMain)`
+from `electron/ipc/fileHandlers.ts`, which registers `DIALOG_OPEN_FILE`:
 
 ```typescript
 import { ipcMain, dialog } from 'electron';
 import { IPC_CHANNELS } from './channels';
 
-export function setupIpcHandlers(ipcMain: IpcMain) {
+export function setupFileHandlers(ipcMain: IpcMain) {
   // Handle file open dialog
   ipcMain.handle(IPC_CHANNELS.DIALOG_OPEN_FILE,
     async (event, options?: FileDialogOptions) => {

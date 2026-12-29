@@ -1,39 +1,33 @@
-# DeepThinking MCP Tools
+# create-dependency-graph
 
-This directory contains utility scripts for maintaining the DeepThinking MCP codebase.
+PaperFlow repository tool. Scans the TypeScript codebase and regenerates the dependency
+documentation in `docs/architecture/`.
 
-## Available Tools
-
-### create-dependency-graph.ts
-
-Scans the codebase and generates comprehensive dependency documentation.
-
-**Usage:**
+## Usage
 
 ```bash
-# Run via npm script (recommended)
-npm run docs:deps
-
-# Or run directly with tsx
-npx tsx tools/create-dependency-graph.ts
+npx tsx tools/create-dependency-graph/create-dependency-graph.ts [--root=<path>] [--include-tests|-t] [--help]
 ```
 
-**Output:**
+There is no npm script for this tool; run it with `tsx` as shown. After a build the package bin
+`create-dependency-graph` also works (`node dist/create-dependency-graph.js`).
+
+## Output
 
 - `docs/architecture/DEPENDENCY_GRAPH.md` - Markdown documentation
 - `docs/architecture/dependency-graph.json` - JSON data structure
+- `docs/architecture/dependency-graph.yaml` - YAML data structure
 
-**Features:**
+## Features
 
 - Scans all TypeScript files in `src/`
 - Parses imports and exports
 - Categorizes files into logical modules
 - Detects circular dependencies
 - Generates statistics (file count, export count, etc.)
-- Produces both human-readable Markdown and machine-readable JSON
-- Fully typed TypeScript for type safety
+- Produces human-readable Markdown plus machine-readable JSON and YAML
 
-**Generated Documentation Includes:**
+## Generated documentation includes
 
 - External dependencies (npm packages)
 - Node.js built-in dependencies
@@ -43,9 +37,8 @@ npx tsx tools/create-dependency-graph.ts
 - Visual dependency graph (Mermaid diagram)
 - Summary statistics
 
-## Adding New Tools
+## Adding new tools
 
-1. Create a new `.ts` file in this directory
-2. Add a corresponding npm script in `package.json`
-3. Document the tool in this README
-4. Run typecheck before committing: `npm run typecheck`
+1. Create a new `.ts` file in this directory.
+2. Document the tool in this README and in `tools/README.md`.
+3. Run typecheck before committing: `npm run typecheck`.

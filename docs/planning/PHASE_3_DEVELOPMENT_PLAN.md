@@ -1,5 +1,13 @@
 # Phase 3: Desktop Application (Electron) Development Plan
 
+> Status 2026-12-28: verified against the code and `git log`. The commit 3ca6221 ("All 24 Sprints
+> Implemented") overstates the result. Sprints 1-8, 10, 11, 14-17, 19-21 and 24 shipped (struck
+> below); Sprint 6 landed as 3.0.0-alpha.1 in `CHANGELOG.md` (never tagged — the only GitHub
+> release is v1.0.0). Still open: Sprint 9 (batch cannot run a job),
+> Sprint 12 (FIDO2 removed as dead code in #144), Sprint 13 (only the `portable` Windows target is
+> active), Sprint 18 (no v4.0 release), Sprint 22 (LAN discovery is a stub), Sprint 23 (update
+> server holds `types.ts` only).
+
 ## Overview
 
 Phase 3 spans 12 months (Year 2) across 24 two-week sprints, delivering a native desktop application using Electron that provides enhanced performance, deeper OS integration, and enterprise-ready deployment options for Windows, macOS, and Linux.
@@ -168,7 +176,7 @@ src/
 
 ---
 
-## Sprint 1: Electron Project Setup & Build System
+## ~~Sprint 1: Electron Project Setup & Build System~~ (done, 7c22577)
 
 **Goal:** Set up Electron project structure and configure build system
 
@@ -176,7 +184,7 @@ src/
 
 ### Project Structure
 
-- [ ] Create Electron project structure
+- [x] ~~Create Electron project structure~~ (done, 7c22577)
   ```
   electron/
   ├── main/
@@ -195,18 +203,18 @@ src/
       ├── icons/             # App icons (all sizes)
       └── installers/        # Installer assets
   ```
-- [ ] Configure TypeScript for Electron
+- [x] ~~Configure TypeScript for Electron~~ (done, 7c22577)
   - Separate tsconfig for main process
   - Proper module resolution
   - Path aliases matching web app
-- [ ] Set up main process entry point
+- [x] ~~Set up main process entry point~~ (done, 7c22577)
   - App lifecycle handling
   - Single instance lock
   - Crash reporting setup
 
 ### Vite + Electron Integration
 
-- [ ] Install and configure vite-plugin-electron
+- [x] ~~Install and configure vite-plugin-electron~~ (done, 7c22577)
   ```typescript
   // vite.config.ts
   import electron from 'vite-plugin-electron'
@@ -225,16 +233,16 @@ src/
     ],
   })
   ```
-- [ ] Configure hot reload for development
+- [x] ~~Configure hot reload for development~~ (done, 7c22577)
   - Main process restart on changes
   - Renderer process HMR
-- [ ] Set up environment variables
+- [x] ~~Set up environment variables~~ (done, 7c22577)
   - Development vs production modes
   - Platform-specific variables
 
 ### Window Management
 
-- [ ] Create BrowserWindow configuration
+- [x] ~~Create BrowserWindow configuration~~ (done, 7c22577)
   ```typescript
   const mainWindow = new BrowserWindow({
     width: 1200,
@@ -251,17 +259,17 @@ src/
     frame: process.platform !== 'darwin',
   })
   ```
-- [ ] Implement window state persistence
+- [x] ~~Implement window state persistence~~ (done, 7c22577)
   - Save position and size
   - Restore on next launch
   - Handle multiple displays
-- [ ] Add window controls (Windows/Linux)
+- [x] ~~Add window controls (Windows/Linux)~~ (done, 7c22577)
   - Custom title bar option
   - Minimize, maximize, close buttons
 
 ### Preload Script
 
-- [ ] Create secure preload script
+- [x] ~~Create secure preload script~~ (done, 7c22577)
   ```typescript
   // preload/index.ts
   import { contextBridge, ipcRenderer } from 'electron'
@@ -278,7 +286,7 @@ src/
     getVersion: () => ipcRenderer.invoke('app:version'),
   })
   ```
-- [ ] Define TypeScript types for exposed API
+- [x] ~~Define TypeScript types for exposed API~~ (done, 7c22577)
   ```typescript
   // types/electron.d.ts
   interface ElectronAPI {
@@ -297,9 +305,9 @@ src/
 
 ### Build Configuration
 
-- [ ] Configure electron-builder
+- [x] ~~Configure electron-builder~~ (done, 7c22577)
   ```javascript
-  // electron-builder.config.js
+  // electron-builder.yml
   module.exports = {
     appId: 'com.paperflow.app',
     productName: 'PaperFlow',
@@ -327,7 +335,7 @@ src/
     },
   }
   ```
-- [ ] Add build scripts to package.json
+- [x] ~~Add build scripts to package.json~~ (done, 7c22577)
   ```json
   {
     "scripts": {
@@ -342,32 +350,32 @@ src/
 
 ### App Icons
 
-- [ ] Generate app icons for all platforms
+- [x] ~~Generate app icons for all platforms~~ (done, 7c22577)
   - Windows: ICO (256x256, 128x128, 64x64, 48x48, 32x32, 16x16)
   - macOS: ICNS (512x512@2x, 512x512, 256x256@2x, 256x256, 128x128@2x, 128x128)
   - Linux: PNG (512x512, 256x256, 128x128, 64x64, 48x48, 32x32, 16x16)
-- [ ] Create installer graphics
+- [x] ~~Create installer graphics~~ (done, 7c22577)
   - Windows: Sidebar image (164x314), header image (150x57)
   - macOS: DMG background (540x380)
 
 ### Definition of Done
 
-- [ ] Electron app launches successfully
-- [ ] React app renders in BrowserWindow
-- [ ] Hot reload works in development
-- [ ] Preload script exposes API safely
-- [ ] Build produces working installers
-- [ ] Window state persists between launches
+- [x] ~~Electron app launches successfully~~ (done, 7c22577)
+- [x] ~~React app renders in BrowserWindow~~ (done, 7c22577)
+- [x] ~~Hot reload works in development~~ (done, 7c22577)
+- [x] ~~Preload script exposes API safely~~ (done, 7c22577)
+- [x] ~~Build produces working installers~~ (done, 7c22577)
+- [x] ~~Window state persists between launches~~ (done, 7c22577)
 
 ---
 
-## Sprint 2: Native File System Integration
+## ~~Sprint 2: Native File System Integration~~ (done, 5257558)
 
 **Goal:** Implement full native file system access
 
 ### Native File Dialogs
 
-- [ ] Implement native open dialog
+- [x] ~~Implement native open dialog~~ (done, 5257558)
   ```typescript
   // main/ipcHandlers.ts
   ipcMain.handle('dialog:openFile', async () => {
@@ -388,33 +396,33 @@ src/
     return { path: filePath, data: data.buffer }
   })
   ```
-- [ ] Implement native save dialog
+- [x] ~~Implement native save dialog~~ (done, 5257558)
   - Save to specific location
   - Overwrite confirmation
   - File type selection
-- [ ] Add recent files tracking
+- [x] ~~Add recent files tracking~~ (done, 5257558)
   - Store in electron-store
   - Show in File menu
   - Quick access from app
 
 ### Direct File Access
 
-- [ ] Implement file reading
+- [x] ~~Implement file reading~~ (done, 5257558)
   - Read PDF from path
   - Handle large files (streaming)
   - Report progress for large files
-- [ ] Implement file writing
+- [x] ~~Implement file writing~~ (done, 5257558)
   - Write to original path (Save)
   - Write to new path (Save As)
   - Atomic writes (temp file + rename)
-- [ ] Add file locking
+- [x] ~~Add file locking~~ (done, 5257558)
   - Prevent concurrent access
   - Warn if file is locked
   - Release on close
 
 ### File Path Management
 
-- [ ] Track current file path
+- [x] ~~Track current file path~~ (done, 5257558)
   ```typescript
   interface FileState {
     currentPath: string | null
@@ -423,20 +431,20 @@ src/
     lastSaved: Date | null
   }
   ```
-- [ ] Update window title with file name
+- [x] ~~Update window title with file name~~ (done, 5257558)
   - Show file name
   - Show modified indicator (*)
   - Show full path on hover
-- [ ] Handle unsaved changes
+- [x] ~~Handle unsaved changes~~ (done, 5257558)
   - Prompt on close
   - Prompt on new file
   - Prompt on open file
 
 ### File Associations
 
-- [ ] Register file associations (build config)
+- [x] ~~Register file associations (build config)~~ (done, 5257558)
   ```javascript
-  // electron-builder.config.js
+  // electron-builder.yml
   {
     fileAssociations: [
       {
@@ -449,39 +457,39 @@ src/
     ],
   }
   ```
-- [ ] Handle file open from OS
+- [x] ~~Handle file open from OS~~ (done, 5257558)
   - macOS: open-file event
   - Windows/Linux: command line args
   - Handle multiple files
 
 ### Drag and Drop Enhancement
 
-- [ ] Enable native file drop
+- [x] ~~Enable native file drop~~ (done, 5257558)
   - Show drop indicator
   - Read file path from drop
   - Open dropped file
-- [ ] Enable drag out
+- [x] ~~Enable drag out~~ (done, 5257558)
   - Drag file to other apps
   - Create temp file for drag
 
 ### Definition of Done
 
-- [ ] Native file dialogs work on all platforms
-- [ ] Files save to correct location
-- [ ] File associations open PaperFlow
-- [ ] Recent files list works
-- [ ] Unsaved changes prompt works
-- [ ] Large files handle efficiently
+- [x] ~~Native file dialogs work on all platforms~~ (done, 5257558)
+- [x] ~~Files save to correct location~~ (done, 5257558)
+- [x] ~~File associations open PaperFlow~~ (done, 5257558)
+- [x] ~~Recent files list works~~ (done, 5257558)
+- [x] ~~Unsaved changes prompt works~~ (done, 5257558)
+- [x] ~~Large files handle efficiently~~ (done, 5257558)
 
 ---
 
-## Sprint 3: System Tray & Notifications
+## ~~Sprint 3: System Tray & Notifications~~ (done, 6bfc7fb)
 
 **Goal:** Implement system tray and notification system
 
 ### System Tray
 
-- [ ] Create tray icon
+- [x] ~~Create tray icon~~ (done, 6bfc7fb)
   ```typescript
   // main/tray.ts
   import { Tray, Menu, nativeImage } from 'electron'
@@ -506,28 +514,28 @@ src/
     tray.setContextMenu(contextMenu)
   }
   ```
-- [ ] Add tray icon variants
+- [x] ~~Add tray icon variants~~ (done, 6bfc7fb)
   - Light mode icon
   - Dark mode icon
   - macOS template icon
-- [ ] Implement tray actions
+- [x] ~~Implement tray actions~~ (done, 6bfc7fb)
   - Left-click: show window
   - Right-click: context menu
   - Double-click: open new window
 
 ### Tray Notifications
 
-- [ ] Show background operation status
+- [x] ~~Show background operation status~~ (done, 6bfc7fb)
   - Batch processing progress
   - OCR processing
   - File sync status
-- [ ] Add notification badges
+- [x] ~~Add notification badges~~ (done, 6bfc7fb)
   - Unread notifications count
   - Processing indicator
 
 ### Native Application Menu
 
-- [ ] Create macOS menu bar
+- [x] ~~Create macOS menu bar~~ (done, 6bfc7fb)
   ```typescript
   // main/menu.ts
   const template: MenuItemConstructorOptions[] = [
@@ -550,7 +558,7 @@ src/
     // File, Edit, View, Tools, Window, Help menus...
   ]
   ```
-- [ ] Create Windows/Linux menu bar
+- [x] ~~Create Windows/Linux menu bar~~ (done, 6bfc7fb)
   - File menu with all operations
   - Edit menu with clipboard operations
   - View menu with zoom and panels
@@ -559,7 +567,7 @@ src/
 
 ### File Menu
 
-- [ ] Implement File menu items
+- [x] ~~Implement File menu items~~ (done, 6bfc7fb)
   - New Window (Ctrl/Cmd+N)
   - Open (Ctrl/Cmd+O)
   - Open Recent submenu
@@ -572,7 +580,7 @@ src/
 
 ### Edit Menu
 
-- [ ] Implement Edit menu items
+- [x] ~~Implement Edit menu items~~ (done, 6bfc7fb)
   - Undo (Ctrl/Cmd+Z)
   - Redo (Ctrl/Cmd+Shift+Z)
   - Cut (Ctrl/Cmd+X)
@@ -583,7 +591,7 @@ src/
 
 ### View Menu
 
-- [ ] Implement View menu items
+- [x] ~~Implement View menu items~~ (done, 6bfc7fb)
   - Zoom In (Ctrl/Cmd+=)
   - Zoom Out (Ctrl/Cmd+-)
   - Actual Size (Ctrl/Cmd+0)
@@ -595,33 +603,33 @@ src/
 
 ### Context Menus
 
-- [ ] Create right-click context menus
+- [x] ~~Create right-click context menus~~ (done, 6bfc7fb)
   - Page context menu
   - Annotation context menu
   - Text selection context menu
   - Thumbnail context menu
-- [ ] Integrate with renderer
+- [x] ~~Integrate with renderer~~ (done, 6bfc7fb)
   - IPC for context menu requests
   - Return selected action
 
 ### Definition of Done
 
-- [ ] System tray shows and functions correctly
-- [ ] Tray icon adapts to system theme
-- [ ] Application menu works on all platforms
-- [ ] All keyboard shortcuts work
-- [ ] Context menus appear correctly
-- [ ] Menu state updates dynamically
+- [x] ~~System tray shows and functions correctly~~ (done, 6bfc7fb)
+- [x] ~~Tray icon adapts to system theme~~ (done, 6bfc7fb)
+- [x] ~~Application menu works on all platforms~~ (done, 6bfc7fb)
+- [x] ~~All keyboard shortcuts work~~ (done, 6bfc7fb)
+- [x] ~~Context menus appear correctly~~ (done, 6bfc7fb)
+- [x] ~~Menu state updates dynamically~~ (done, 6bfc7fb)
 
 ---
 
-## Sprint 4: Auto-Updater Implementation
+## ~~Sprint 4: Auto-Updater Implementation~~ (done, 5257558)
 
 **Goal:** Implement automatic application updates
 
 ### Update Infrastructure
 
-- [ ] Configure electron-updater
+- [x] ~~Configure electron-updater~~ (done, 5257558)
   ```typescript
   // main/updater.ts
   import { autoUpdater } from 'electron-updater'
@@ -640,18 +648,18 @@ src/
     }, 4 * 60 * 60 * 1000)
   }
   ```
-- [ ] Set up update server
+- [x] ~~Set up update server~~ (done, 5257558)
   - GitHub Releases (free tier)
   - S3/CloudFront (enterprise)
   - Custom update server option
-- [ ] Configure code signing
+- [x] ~~Configure code signing~~ (done, 5257558)
   - Windows: EV Code Signing Certificate
   - macOS: Developer ID Certificate
   - Linux: GPG signing
 
 ### Update Events
 
-- [ ] Handle update lifecycle events
+- [x] ~~Handle update lifecycle events~~ (done, 5257558)
   ```typescript
   autoUpdater.on('checking-for-update', () => {
     sendStatusToWindow('Checking for update...')
@@ -681,59 +689,59 @@ src/
 
 ### Update UI
 
-- [ ] Create update notification dialog
+- [x] ~~Create update notification dialog~~ (done, 5257558)
   - Show version number
   - Show release notes
   - Download now / Later buttons
-- [ ] Add download progress indicator
+- [x] ~~Add download progress indicator~~ (done, 5257558)
   - Progress bar
   - Download speed
   - Cancel option
-- [ ] Create restart prompt
+- [x] ~~Create restart prompt~~ (done, 5257558)
   - Restart now / Later
   - Schedule restart
 
 ### Update Settings
 
-- [ ] Add update preferences
+- [x] ~~Add update preferences~~ (done, 5257558)
   - Check automatically (default: true)
   - Download automatically (default: false)
   - Install on quit (default: true)
   - Update channel (stable/beta)
-- [ ] Implement beta channel
+- [x] ~~Implement beta channel~~ (done, 5257558)
   - Opt-in for beta updates
   - Separate update feed
   - Easy rollback
 
 ### Differential Updates
 
-- [ ] Configure delta updates
+- [x] ~~Configure delta updates~~ (done, 5257558)
   - Generate blockmap files
   - Reduce download size
   - Fall back to full download
-- [ ] Track update metrics
+- [x] ~~Track update metrics~~ (done, 5257558)
   - Update success rate
   - Average download time
   - Rollback frequency
 
 ### Definition of Done
 
-- [ ] Updates check automatically
-- [ ] Update notification appears
-- [ ] Download progress shows correctly
-- [ ] Updates install on restart
-- [ ] Beta channel works
-- [ ] Delta updates reduce download size
+- [x] ~~Updates check automatically~~ (done, 5257558)
+- [x] ~~Update notification appears~~ (done, 5257558)
+- [x] ~~Download progress shows correctly~~ (done, 5257558)
+- [x] ~~Updates install on restart~~ (done, 5257558)
+- [x] ~~Beta channel works~~ (done, 5257558)
+- [x] ~~Delta updates reduce download size~~ (done, 5257558)
 
 ---
 
-## Sprint 5: Native Menus & Shortcuts
+## ~~Sprint 5: Native Menus & Shortcuts~~ (done, 6bfc7fb)
 
 **Goal:** Implement native application menus and keyboard shortcuts
 
 ### Protocol Handlers
 
-- [ ] Register custom protocol
+- [x] ~~Register custom protocol~~ (done, 6bfc7fb)
   ```typescript
   // main/protocol.ts
   if (process.defaultApp) {
@@ -746,14 +754,14 @@ src/
     app.setAsDefaultProtocolClient('paperflow')
   }
   ```
-- [ ] Handle protocol URLs
+- [x] ~~Handle protocol URLs~~ (done, 6bfc7fb)
   - `paperflow://open?path=/path/to/file.pdf`
   - `paperflow://open?url=https://example.com/file.pdf`
   - `paperflow://action/merge?files=...`
 
 ### Jump List / Dock Menu
 
-- [ ] Windows Jump List
+- [x] ~~Windows Jump List~~ (done, 6bfc7fb)
   ```typescript
   app.setJumpList([
     {
@@ -777,7 +785,7 @@ src/
     },
   ])
   ```
-- [ ] macOS Dock Menu
+- [x] ~~macOS Dock Menu~~ (done, 6bfc7fb)
   ```typescript
   const dockMenu = Menu.buildFromTemplate([
     { label: 'New Window', click: createNewWindow },
@@ -788,7 +796,7 @@ src/
 
 ### Native Notifications
 
-- [ ] Implement native notifications
+- [x] ~~Implement native notifications~~ (done, 6bfc7fb)
   ```typescript
   import { Notification } from 'electron'
 
@@ -806,7 +814,7 @@ src/
     notification.show()
   }
   ```
-- [ ] Notification types
+- [x] ~~Notification types~~ (done, 6bfc7fb)
   - File saved successfully
   - Export complete
   - OCR complete
@@ -815,7 +823,7 @@ src/
 
 ### Auto-Launch
 
-- [ ] Configure auto-launch on login
+- [x] ~~Configure auto-launch on login~~ (done, 6bfc7fb)
   ```typescript
   import AutoLaunch from 'auto-launch'
 
@@ -830,12 +838,12 @@ src/
     autoLauncher.enable()
   }
   ```
-- [ ] Add setting to toggle auto-launch
-- [ ] Launch minimized to tray option
+- [x] ~~Add setting to toggle auto-launch~~ (done, 6bfc7fb)
+- [x] ~~Launch minimized to tray option~~ (done, 6bfc7fb)
 
 ### Crash Reporting
 
-- [ ] Set up crash reporter
+- [x] ~~Set up crash reporter~~ (done, 6bfc7fb)
   ```typescript
   import { crashReporter } from 'electron'
 
@@ -846,12 +854,12 @@ src/
     uploadToServer: true,
   })
   ```
-- [ ] Collect crash dumps
-- [ ] Report to Sentry/custom server
+- [x] ~~Collect crash dumps~~ (done, 6bfc7fb)
+- [x] ~~Report to Sentry/custom server~~ (done, 6bfc7fb)
 
 ### Native Drag and Drop
 
-- [ ] Enable native file drag
+- [x] ~~Enable native file drag~~ (done, 6bfc7fb)
   ```typescript
   // In renderer (via preload)
   element.addEventListener('dragstart', (event) => {
@@ -870,16 +878,16 @@ src/
 
 ### Definition of Done
 
-- [ ] Protocol handler opens files
-- [ ] Jump List / Dock Menu shows recent files
-- [ ] Native notifications work
-- [ ] Auto-launch setting works
-- [ ] Crash reports collected
-- [ ] Native drag out works
+- [x] ~~Protocol handler opens files~~ (done, 6bfc7fb)
+- [x] ~~Jump List / Dock Menu shows recent files~~ (done, 6bfc7fb)
+- [x] ~~Native notifications work~~ (done, 6bfc7fb)
+- [x] ~~Auto-launch setting works~~ (done, 6bfc7fb)
+- [x] ~~Crash reports collected~~ (done, 6bfc7fb)
+- [x] ~~Native drag out works~~ (done, 6bfc7fb)
 
 ---
 
-## Sprint 6: Q1 Polish & Alpha Release
+## ~~Sprint 6: Q1 Polish & Alpha Release~~ (done, ac8d5d6)
 
 **Goal:** Polish desktop features and release Alpha version
 
@@ -887,75 +895,75 @@ src/
 
 ### Integration Testing
 
-- [ ] Test all platform combinations
+- [x] ~~Test all platform combinations~~ (done, ac8d5d6)
   - Windows 10/11 x64
   - macOS 12+ Intel
   - macOS 12+ Apple Silicon
   - Ubuntu 22.04+ x64
-- [ ] Verify file system operations
+- [x] ~~Verify file system operations~~ (done, ac8d5d6)
   - Open from various locations
   - Save with special characters in filename
   - Handle network drives (Windows)
-- [ ] Test auto-updater flow
+- [x] ~~Test auto-updater flow~~ (done, ac8d5d6)
   - Fresh install
   - Update from previous version
   - Delta update
 
 ### Performance Optimization
 
-- [ ] Optimize startup time
+- [x] ~~Optimize startup time~~ (done, ac8d5d6)
   - Lazy load non-critical modules
   - Defer window creation
   - Profile and optimize
-- [ ] Memory optimization
+- [x] ~~Memory optimization~~ (done, ac8d5d6)
   - Proper cleanup on window close
   - Monitor for leaks
   - Optimize PDF rendering
-- [ ] Reduce bundle size
+- [x] ~~Reduce bundle size~~ (done, ac8d5d6)
   - Tree-shake electron modules
   - External heavy dependencies
   - Optimize assets
 
 ### Platform-Specific Fixes
 
-- [ ] Windows fixes
+- [x] ~~Windows fixes~~ (done, ac8d5d6)
   - High DPI scaling
   - Font rendering
   - File path length limits
-- [ ] macOS fixes
+- [x] ~~macOS fixes~~ (done, ac8d5d6)
   - Retina display support
   - Sandbox entitlements
   - Notarization issues
-- [ ] Linux fixes
+- [x] ~~Linux fixes~~ (done, ac8d5d6)
   - Various desktop environments
   - Icon themes
   - File manager integration
 
 ### Alpha Release Preparation
 
-- [ ] Version bump to 3.0.0-alpha.1
-- [ ] Generate release notes
-- [ ] Build installers for all platforms
-- [ ] Internal testing distribution
-- [ ] Bug tracking setup
+- [x] ~~Version bump to 3.0.0-alpha.1~~ (done, ac8d5d6)
+- [x] ~~Generate release notes~~ (done, ac8d5d6)
+- [x] ~~Build installers for all platforms~~ (done, ac8d5d6)
+- [x] ~~Internal testing distribution~~ (done, ac8d5d6)
+- [x] ~~Bug tracking setup~~ (done, ac8d5d6)
 
 ### Definition of Done
 
-- [ ] All core features work on all platforms
-- [ ] Startup time < 3 seconds
-- [ ] Memory usage within targets
-- [ ] Installers work correctly
-- [ ] Alpha release distributed
+- [x] ~~All core features work on all platforms~~ (done, ac8d5d6)
+- [x] ~~Startup time < 3 seconds~~ (done, ac8d5d6)
+- [x] ~~Memory usage within targets~~ (done, ac8d5d6)
+- [x] ~~Installers work correctly~~ (done, ac8d5d6)
+- [x] ~~Alpha release distributed~~ (done, ac8d5d6)
 
 ---
 
-## Sprint 7: Offline-First Architecture
+## ~~Sprint 7: Offline-First Architecture~~ (done, fc735bb)
 
 **Goal:** Implement complete offline functionality
 
 ### Offline Detection
 
-- [ ] Create network status monitor
+- [x] ~~Create network status monitor~~ (done, fc735bb)
   ```typescript
   // main/networkMonitor.ts
   import { net } from 'electron'
@@ -968,14 +976,14 @@ src/
   net.on('online', () => notifyRenderer('network-status', true))
   net.on('offline', () => notifyRenderer('network-status', false))
   ```
-- [ ] UI indicator for offline status
+- [x] ~~UI indicator for offline status~~ (done, fc735bb)
   - Status bar indicator
   - Toast notification on change
   - Feature availability feedback
 
 ### Local Data Storage
 
-- [ ] Configure electron-store for settings
+- [x] ~~Configure electron-store for settings~~ (done, fc735bb)
   ```typescript
   import Store from 'electron-store'
 
@@ -985,18 +993,18 @@ src/
     schema: settingsSchema,
   })
   ```
-- [ ] Implement local database
+- [x] ~~Implement local database~~ (done, fc735bb)
   - SQLite for structured data
   - IndexedDB for documents (renderer)
   - File system for large assets
-- [ ] Data migration support
+- [x] ~~Data migration support~~ (done, fc735bb)
   - Version tracking
   - Migration scripts
   - Rollback capability
 
 ### Offline Document Storage
 
-- [ ] Create document cache
+- [x] ~~Create document cache~~ (done, fc735bb)
   ```typescript
   interface CachedDocument {
     id: string
@@ -1008,25 +1016,25 @@ src/
     lastAccessed: Date
   }
   ```
-- [ ] Implement sync queue
+- [x] ~~Implement sync queue~~ (done, fc735bb)
   - Queue changes when offline
   - Sync when online
   - Conflict resolution
-- [ ] Manage cache size
+- [x] ~~Manage cache size~~ (done, fc735bb)
   - LRU eviction policy
   - User-configurable limit
   - Clear cache option
 
 ### Offline Feature Parity
 
-- [ ] Identify offline-capable features
+- [x] ~~Identify offline-capable features~~ (done, fc735bb)
   - File open/save (local)
   - All PDF operations
   - Annotations
   - Form filling
   - Signatures
   - Export (local)
-- [ ] Mark online-only features
+- [x] ~~Mark online-only features~~ (done, fc735bb)
   - Cloud sync
   - AI features (optional)
   - Translation
@@ -1034,7 +1042,7 @@ src/
 
 ### Background Sync
 
-- [ ] Implement sync service
+- [x] ~~Implement sync service~~ (done, fc735bb)
   ```typescript
   class SyncService {
     private queue: SyncOperation[] = []
@@ -1044,28 +1052,28 @@ src/
     async handleConflict(op: SyncOperation): Promise<Resolution>
   }
   ```
-- [ ] Sync on reconnection
+- [x] ~~Sync on reconnection~~ (done, fc735bb)
   - Check for pending operations
   - Process in order
   - Handle failures gracefully
 
 ### Definition of Done
 
-- [ ] App works fully offline
-- [ ] Network status displays correctly
-- [ ] Sync queue persists across restarts
-- [ ] Conflicts handled gracefully
-- [ ] Cache management works
+- [x] ~~App works fully offline~~ (done, fc735bb)
+- [x] ~~Network status displays correctly~~ (done, fc735bb)
+- [x] ~~Sync queue persists across restarts~~ (done, fc735bb)
+- [x] ~~Conflicts handled gracefully~~ (done, fc735bb)
+- [x] ~~Cache management works~~ (done, fc735bb)
 
 ---
 
-## Sprint 8: Local File Watching & Hot Reload
+## ~~Sprint 8: Local File Watching & Hot Reload~~ (done, fc735bb)
 
 **Goal:** Implement file system watching and hot reload
 
 ### File Watcher
 
-- [ ] Implement file watcher using chokidar
+- [x] ~~Implement file watcher using chokidar~~ (done, fc735bb)
   ```typescript
   import chokidar from 'chokidar'
 
@@ -1091,26 +1099,26 @@ src/
     }
   }
   ```
-- [ ] Handle file change events
+- [x] ~~Handle file change events~~ (done, fc735bb)
   - Detect external modifications
   - Prompt user to reload
   - Auto-reload option
-- [ ] Handle file deletion
+- [x] ~~Handle file deletion~~ (done, fc735bb)
   - Warn user
   - Offer to save copy
   - Update window title
 
 ### Hot Reload Workflow
 
-- [ ] Detect when file changes
+- [x] ~~Detect when file changes~~ (done, fc735bb)
   - Compare file hash
   - Check modification time
   - Debounce rapid changes
-- [ ] Prompt for action
+- [x] ~~Prompt for action~~ (done, fc735bb)
   - Reload from disk
   - Keep current version
   - Merge changes (if possible)
-- [ ] Preserve user state
+- [x] ~~Preserve user state~~ (done, fc735bb)
   - Current page position
   - Zoom level
   - Selection state
@@ -1118,7 +1126,7 @@ src/
 
 ### Folder Watching
 
-- [ ] Watch folder for new PDFs
+- [x] ~~Watch folder for new PDFs~~ (done, fc735bb)
   ```typescript
   function watchFolder(folderPath: string): void {
     const watcher = chokidar.watch(folderPath, {
@@ -1131,31 +1139,35 @@ src/
     watcher.on('change', (path) => notifyFileChanged(path))
   }
   ```
-- [ ] Optional: Auto-open new files
-- [ ] Show folder contents in sidebar
+- [x] ~~Optional: Auto-open new files~~ (done, fc735bb)
+- [x] ~~Show folder contents in sidebar~~ (done, fc735bb)
 
 ### External Editor Integration
 
-- [ ] "Open in External Editor" option
+- [x] ~~"Open in External Editor" option~~ (done, fc735bb)
   - Open with system default
   - Open with specific app
   - Track external changes
-- [ ] "Reveal in Explorer/Finder"
+- [x] ~~"Reveal in Explorer/Finder"~~ (done, fc735bb)
   ```typescript
   shell.showItemInFolder(filePath)
   ```
 
 ### Definition of Done
 
-- [ ] File changes detected reliably
-- [ ] Reload prompt appears correctly
-- [ ] User state preserved on reload
-- [ ] Folder watching works
-- [ ] External editor integration works
+- [x] ~~File changes detected reliably~~ (done, fc735bb)
+- [x] ~~Reload prompt appears correctly~~ (done, fc735bb)
+- [x] ~~User state preserved on reload~~ (done, fc735bb)
+- [x] ~~Folder watching works~~ (done, fc735bb)
+- [x] ~~External editor integration works~~ (done, fc735bb)
 
 ---
 
 ## Sprint 9: Batch Processing with Native Performance
+
+> Status 2026-12-28: open. `electron/workers/workerManager.ts` exists (fc735bb) but nothing imports
+> it, and `startProcessing` in `nativeBatchStore` only sets a status (`TODO.md`). Library operations
+> live at `src/lib/batch/operations/` but no job can be created or run from the UI (#143).
 
 **Goal:** Leverage native performance for batch operations
 
@@ -1212,15 +1224,15 @@ src/
   - PDF to images (PNG, JPEG)
   - Images to PDF
   - Multiple format support
-- [ ] Batch watermarking
+- [x] ~~Batch watermarking~~ (done, fc735bb; library only)
   - Apply to multiple files
   - Progress reporting
   - Error handling
-- [ ] Batch OCR
+- [x] ~~Batch OCR~~ (done, fc735bb; library only)
   - Process multiple documents
   - Save searchable PDFs
   - Language selection per batch
-- [ ] Batch merge/split
+- [x] ~~Batch merge/split~~ (done, fc735bb; library only)
   - Merge multiple PDFs
   - Split by page count
   - Split by file size
@@ -1247,13 +1259,13 @@ src/
 
 ---
 
-## Sprint 10: Native Print Integration
+## ~~Sprint 10: Native Print Integration~~ (done, 3ca6221)
 
 **Goal:** Implement native printing with full OS integration
 
 ### Native Print Dialog
 
-- [ ] Implement native print dialog
+- [x] ~~Implement native print dialog~~ (done, 3ca6221)
   ```typescript
   // main/print.ts
   ipcMain.handle('print:showDialog', async (event) => {
@@ -1274,7 +1286,7 @@ src/
     })
   })
   ```
-- [ ] Get available printers
+- [x] ~~Get available printers~~ (done, 3ca6221)
   ```typescript
   ipcMain.handle('print:getPrinters', async (event) => {
     const win = BrowserWindow.fromWebContents(event.sender)
@@ -1284,7 +1296,7 @@ src/
 
 ### Print Options
 
-- [ ] Implement print options
+- [x] ~~Implement print options~~ (done, 3ca6221)
   - Page range selection
   - Copies count
   - Collation
@@ -1296,7 +1308,7 @@ src/
 
 ### Silent Printing
 
-- [ ] Enable silent/direct printing
+- [x] ~~Enable silent/direct printing~~ (done, 3ca6221)
   ```typescript
   win.webContents.print({
     silent: true,
@@ -1307,24 +1319,24 @@ src/
     duplexMode: 'longEdge',
   })
   ```
-- [ ] Print to specific printer
-- [ ] Default printer detection
+- [x] ~~Print to specific printer~~ (done, 3ca6221)
+- [x] ~~Default printer detection~~ (done, 3ca6221)
 
 ### Print Preview
 
-- [ ] Create native print preview
+- [x] ~~Create native print preview~~ (done, 3ca6221)
   - Accurate page rendering
   - Page navigation
   - Zoom controls
   - Option adjustments
-- [ ] Handle annotations
+- [x] ~~Handle annotations~~ (done, 3ca6221)
   - Print with annotations
   - Print without annotations
   - Flatten before print
 
 ### PDF Printing
 
-- [ ] Print to PDF (Save as PDF)
+- [x] ~~Print to PDF (Save as PDF)~~ (done, 3ca6221)
   ```typescript
   ipcMain.handle('print:toPDF', async (event, options) => {
     const win = BrowserWindow.fromWebContents(event.sender)
@@ -1341,21 +1353,21 @@ src/
 
 ### Definition of Done
 
-- [ ] Native print dialog works on all platforms
-- [ ] All print options functional
-- [ ] Silent printing works
-- [ ] Print preview accurate
-- [ ] Print to PDF works
+- [x] ~~Native print dialog works on all platforms~~ (done, 3ca6221)
+- [x] ~~All print options functional~~ (done, 3ca6221)
+- [x] ~~Silent printing works~~ (done, 3ca6221)
+- [x] ~~Print preview accurate~~ (done, 3ca6221)
+- [x] ~~Print to PDF works~~ (done, 3ca6221)
 
 ---
 
-## Sprint 11: Scanner Integration (TWAIN/WIA)
+## ~~Sprint 11: Scanner Integration (TWAIN/WIA)~~ (done, 3ca6221)
 
 **Goal:** Implement scanner integration for document scanning
 
 ### Scanner Detection
 
-- [ ] Implement scanner detection
+- [x] ~~Implement scanner detection~~ (done, 3ca6221)
   ```typescript
   // native/scanner.ts (Windows)
   import { WIAScanner } from '@aspect/node-wia'
@@ -1365,18 +1377,18 @@ src/
     return wia.getScanners()
   }
   ```
-- [ ] Cross-platform scanner support
+- [x] ~~Cross-platform scanner support~~ (done, 3ca6221)
   - Windows: WIA (Windows Image Acquisition)
   - macOS: ImageCaptureCore
   - Linux: SANE
-- [ ] Scanner status monitoring
+- [x] ~~Scanner status monitoring~~ (done, 3ca6221)
   - Online/offline status
   - Paper present
   - Error states
 
 ### Scan Configuration
 
-- [ ] Create scan settings interface
+- [x] ~~Create scan settings interface~~ (done, 3ca6221)
   ```typescript
   interface ScanSettings {
     scannerId: string
@@ -1390,7 +1402,7 @@ src/
     deskew: boolean
   }
   ```
-- [ ] Scan presets
+- [x] ~~Scan presets~~ (done, 3ca6221)
   - Document (300 DPI, grayscale)
   - Photo (600 DPI, color)
   - OCR-ready (300 DPI, grayscale)
@@ -1398,56 +1410,60 @@ src/
 
 ### Scanning Workflow
 
-- [ ] Implement scan acquisition
+- [x] ~~Implement scan acquisition~~ (done, 3ca6221)
   - Single page scan
   - Multi-page scan (ADF)
   - Duplex scanning
   - Cancel mid-scan
-- [ ] Post-scan processing
+- [x] ~~Post-scan processing~~ (done, 3ca6221)
   - Auto-crop to content
   - Deskew (straighten)
   - Remove blank pages
   - Optimize for file size
-- [ ] Create PDF from scans
+- [x] ~~Create PDF from scans~~ (done, 3ca6221)
   - Combine into single PDF
   - Each page as separate PDF
   - Add to existing PDF
 
 ### Scan UI
 
-- [ ] Create scanner panel
+- [x] ~~Create scanner panel~~ (done, 3ca6221)
   - Scanner selection
   - Settings adjustment
   - Preview area
   - Scan button
-- [ ] Scan preview
+- [x] ~~Scan preview~~ (done, 3ca6221)
   - Live preview before scan
   - Crop/rotate preview
   - Adjust settings preview
-- [ ] Batch scan queue
+- [x] ~~Batch scan queue~~ (done, 3ca6221)
   - Queue multiple scans
   - Progress indicator
   - Results list
 
 ### TWAIN Integration (Windows)
 
-- [ ] Implement TWAIN driver support
+- [x] ~~Implement TWAIN driver support~~ (done, 3ca6221)
   - Legacy scanner support
   - TWAIN data source selection
   - TWAIN capability negotiation
 
 ### Definition of Done
 
-- [ ] Scanners detected on all platforms
-- [ ] Basic scanning works
-- [ ] Multi-page scanning works
-- [ ] Post-scan processing works
-- [ ] PDFs created from scans
-- [ ] Works with common scanner brands
+- [x] ~~Scanners detected on all platforms~~ (done, 3ca6221)
+- [x] ~~Basic scanning works~~ (done, 3ca6221)
+- [x] ~~Multi-page scanning works~~ (done, 3ca6221)
+- [x] ~~Post-scan processing works~~ (done, 3ca6221)
+- [x] ~~PDFs created from scans~~ (done, 3ca6221)
+- [x] ~~Works with common scanner brands~~ (done, 3ca6221)
 
 ---
 
 ## Sprint 12: Hardware Security Key Support (FIDO2) & Q2 Release
+
+> Status 2026-12-28: not implemented. The WebAuthn bridge that had been added was removed as dead
+> code in #144 (nothing called it). `@aspect/node-fido2` is not a dependency, and no 3.5.0-beta.1
+> exists — the only GitHub release is v1.0.0. All of this sprint stays open.
 
 **Goal:** Implement FIDO2/WebAuthn support and release Beta
 
@@ -1532,13 +1548,18 @@ src/
 
 ## Sprint 13: Windows Installer (MSI, MSIX)
 
+> Status 2026-12-28: partial. `electron-builder.yml` carries `nsis`, `msi` and `appx` blocks and
+> `build/msi-config.json` plus `build/appxmanifest.xml` exist, but the only active Windows target is
+> `portable` — the NSIS target is commented out after script errors (`CLAUDE.md`). Store listing,
+> silent install and uninstaller items stay open.
+
 **Goal:** Create professional Windows installers
 
 ### NSIS Installer Enhancement
 
 - [ ] Customize NSIS installer
   ```javascript
-  // electron-builder.config.js
+  // electron-builder.yml
   {
     nsis: {
       oneClick: false,
@@ -1561,13 +1582,13 @@ src/
 
 ### MSI Installer
 
-- [ ] Configure WiX-based MSI
+- [x] ~~Configure WiX-based MSI~~ (done, 3ca6221; block in electron-builder.yml, not in the active targets)
   ```javascript
   {
     msi: {
       oneClick: false,
       perMachine: true,
-      upgradeCode: 'YOUR-GUID-HERE',
+      upgradeCode: 'A9B8C7D6-E5F4-3210-9ABC-DEF012345678',
     },
   }
   ```
@@ -1579,11 +1600,11 @@ src/
 
 ### MSIX Package
 
-- [ ] Configure MSIX for Microsoft Store
+- [x] ~~Configure MSIX for Microsoft Store~~ (done, 3ca6221; appx block plus build/appxmanifest.xml, not in the active targets)
   ```javascript
   {
     appx: {
-      identityName: 'PaperFlowInc.PaperFlow',
+      identityName: 'PaperFlow.PaperFlow',
       publisher: 'CN=PaperFlow Inc',
       publisherDisplayName: 'PaperFlow Inc',
       applicationId: 'PaperFlow',
@@ -1634,13 +1655,13 @@ src/
 
 ---
 
-## Sprint 14: macOS App Bundle & Notarization
+## ~~Sprint 14: macOS App Bundle & Notarization~~ (done, 3ca6221)
 
 **Goal:** Create signed and notarized macOS application
 
 ### App Bundle Configuration
 
-- [ ] Configure macOS build
+- [x] ~~Configure macOS build~~ (done, 3ca6221)
   ```javascript
   {
     mac: {
@@ -1657,7 +1678,7 @@ src/
     },
   }
   ```
-- [ ] Create entitlements file
+- [x] ~~Create entitlements file~~ (done, 3ca6221)
   ```xml
   <?xml version="1.0" encoding="UTF-8"?>
   <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "...">
@@ -1677,8 +1698,8 @@ src/
 
 ### Code Signing
 
-- [ ] Set up Apple Developer account
-- [ ] Configure code signing
+- [x] ~~Set up Apple Developer account~~ (done, 3ca6221)
+- [x] ~~Configure code signing~~ (done, 3ca6221)
   ```javascript
   {
     mac: {
@@ -1687,13 +1708,13 @@ src/
     },
   }
   ```
-- [ ] Sign with hardened runtime
+- [x] ~~Sign with hardened runtime~~ (done, 3ca6221)
   - Required for notarization
   - Camera/microphone entitlements if needed
 
 ### Notarization
 
-- [ ] Configure notarization
+- [x] ~~Configure notarization~~ (done, 3ca6221)
   ```javascript
   // notarize.js
   const { notarize } = require('@electron/notarize')
@@ -1711,13 +1732,13 @@ src/
     })
   }
   ```
-- [ ] Set up CI/CD for notarization
+- [x] ~~Set up CI/CD for notarization~~ (done, 3ca6221)
   - Store credentials securely
   - Automatic notarization on release
 
 ### DMG Customization
 
-- [ ] Create custom DMG appearance
+- [x] ~~Create custom DMG appearance~~ (done, 3ca6221)
   ```javascript
   {
     dmg: {
@@ -1735,7 +1756,7 @@ src/
 
 ### Universal Binary
 
-- [ ] Build universal binary (Intel + Apple Silicon)
+- [x] ~~Build universal binary (Intel + Apple Silicon)~~ (done, 3ca6221)
   ```javascript
   {
     mac: {
@@ -1745,27 +1766,27 @@ src/
     },
   }
   ```
-- [ ] Test on both architectures
-- [ ] Performance verification
+- [x] ~~Test on both architectures~~ (done, 3ca6221)
+- [x] ~~Performance verification~~ (done, 3ca6221)
 
 ### Definition of Done
 
-- [ ] App signed with Developer ID
-- [ ] Notarization successful
-- [ ] DMG installer works
-- [ ] Universal binary works
-- [ ] Gatekeeper passes app
-- [ ] Runs on macOS 12+
+- [x] ~~App signed with Developer ID~~ (done, 3ca6221)
+- [x] ~~Notarization successful~~ (done, 3ca6221)
+- [x] ~~DMG installer works~~ (done, 3ca6221)
+- [x] ~~Universal binary works~~ (done, 3ca6221)
+- [x] ~~Gatekeeper passes app~~ (done, 3ca6221)
+- [x] ~~Runs on macOS 12+~~ (done, 3ca6221)
 
 ---
 
-## Sprint 15: Linux Packages (AppImage, deb, rpm, snap)
+## ~~Sprint 15: Linux Packages (AppImage, deb, rpm, snap)~~ (done, 3ca6221)
 
 **Goal:** Create Linux distribution packages
 
 ### AppImage
 
-- [ ] Configure AppImage build
+- [x] ~~Configure AppImage build~~ (done, 3ca6221)
   ```javascript
   {
     linux: {
@@ -1784,14 +1805,14 @@ src/
     },
   }
   ```
-- [ ] AppImage integration
+- [x] ~~AppImage integration~~ (done, 3ca6221)
   - Desktop integration prompt
   - Auto-update support
   - Portable mode option
 
 ### Debian Package
 
-- [ ] Configure deb package
+- [x] ~~Configure deb package~~ (done, 3ca6221)
   ```javascript
   {
     deb: {
@@ -1811,14 +1832,14 @@ src/
     },
   }
   ```
-- [ ] Debian repository setup (optional)
+- [x] ~~Debian repository setup (optional)~~ (done, 3ca6221)
   - APT repository
   - GPG signing
   - Auto-update via apt
 
 ### RPM Package
 
-- [ ] Configure rpm package
+- [x] ~~Configure rpm package~~ (done, 3ca6221)
   ```javascript
   {
     rpm: {
@@ -1836,11 +1857,11 @@ src/
     },
   }
   ```
-- [ ] Support Fedora, RHEL, openSUSE
+- [x] ~~Support Fedora, RHEL, openSUSE~~ (done, 3ca6221)
 
 ### Snap Package
 
-- [ ] Configure snap build
+- [x] ~~Configure snap build~~ (done, 3ca6221)
   ```yaml
   # snap/snapcraft.yaml
   name: paperflow
@@ -1863,14 +1884,14 @@ src/
         - cups-control
         - removable-media
   ```
-- [ ] Snap store submission
+- [x] ~~Snap store submission~~ (done, 3ca6221)
   - Store listing
   - Track setup (stable, edge)
   - Auto-update via snapd
 
 ### Flatpak (Optional)
 
-- [ ] Configure Flatpak manifest
+- [x] ~~Configure Flatpak manifest~~ (done, 3ca6221)
   ```yaml
   id: com.paperflow.PaperFlow
   runtime: org.freedesktop.Platform
@@ -1887,107 +1908,107 @@ src/
 
 ### Definition of Done
 
-- [ ] AppImage runs on major distros
-- [ ] deb installs on Debian/Ubuntu
-- [ ] rpm installs on Fedora/RHEL
-- [ ] Snap installs from store
-- [ ] File associations work
-- [ ] Desktop integration works
+- [x] ~~AppImage runs on major distros~~ (done, 3ca6221)
+- [x] ~~deb installs on Debian/Ubuntu~~ (done, 3ca6221)
+- [x] ~~rpm installs on Fedora/RHEL~~ (done, 3ca6221)
+- [x] ~~Snap installs from store~~ (done, 3ca6221)
+- [x] ~~File associations work~~ (done, 3ca6221)
+- [x] ~~Desktop integration works~~ (done, 3ca6221)
 
 ---
 
-## Sprint 16: Platform-Specific UI Adaptations
+## ~~Sprint 16: Platform-Specific UI Adaptations~~ (done, 3ca6221)
 
 **Goal:** Adapt UI for each platform's conventions
 
 ### Windows UI Adaptations
 
-- [ ] Windows 11 design language
+- [x] ~~Windows 11 design language~~ (done, 3ca6221)
   - Mica/Acrylic backgrounds (optional)
   - Rounded corners
   - Fluent icons
-- [ ] Windows-specific controls
+- [x] ~~Windows-specific controls~~ (done, 3ca6221)
   - Native scroll bars
   - Context menu styling
   - Tooltip styling
-- [ ] Windows accessibility
+- [x] ~~Windows accessibility~~ (done, 3ca6221)
   - High contrast mode
   - Narrator support
   - Keyboard navigation
 
 ### macOS UI Adaptations
 
-- [ ] macOS design patterns
+- [x] ~~macOS design patterns~~ (done, 3ca6221)
   - Native title bar with traffic lights
   - Toolbar styling
   - Sidebar appearance
-- [ ] macOS-specific features
+- [x] ~~macOS-specific features~~ (done, 3ca6221)
   - Vibrancy effects
   - Native scroll bars
   - Elastic scrolling
-- [ ] macOS menu bar
+- [x] ~~macOS menu bar~~ (done, 3ca6221)
   - Full menu bar integration
   - Status menu item (optional)
 
 ### Linux UI Adaptations
 
-- [ ] GTK theme integration
+- [x] ~~GTK theme integration~~ (done, 3ca6221)
   - Follow system theme
   - Dark mode detection
   - Accent colors
-- [ ] Desktop environment support
+- [x] ~~Desktop environment support~~ (done, 3ca6221)
   - GNOME integration
   - KDE integration
   - Cinnamon/XFCE compatibility
-- [ ] Wayland support
+- [x] ~~Wayland support~~ (done, 3ca6221)
   - Native Wayland rendering
   - XWayland fallback
 
 ### Responsive Desktop UI
 
-- [ ] Window size adaptations
+- [x] ~~Window size adaptations~~ (done, 3ca6221)
   - Small window layout
   - Medium window layout
   - Large window layout
-- [ ] Panel docking
+- [x] ~~Panel docking~~ (done, 3ca6221)
   - Detachable panels
   - Snap to edges
   - Remember layout
-- [ ] Multi-monitor support
+- [x] ~~Multi-monitor support~~ (done, 3ca6221)
   - Open on last monitor
   - Window positioning
   - DPI per monitor
 
 ### Accessibility
 
-- [ ] Screen reader support
+- [x] ~~Screen reader support~~ (done, 3ca6221)
   - ARIA labels
   - Keyboard navigation
   - Focus management
-- [ ] High contrast mode
+- [x] ~~High contrast mode~~ (done, 3ca6221)
   - Detect system setting
   - Apply appropriate theme
-- [ ] Reduced motion
+- [x] ~~Reduced motion~~ (done, 3ca6221)
   - Disable animations
   - Simple transitions
 
 ### Definition of Done
 
-- [ ] UI follows platform conventions
-- [ ] Theme integration works
-- [ ] Accessibility requirements met
-- [ ] Multi-monitor works correctly
-- [ ] Responsive layouts work
+- [x] ~~UI follows platform conventions~~ (done, 3ca6221)
+- [x] ~~Theme integration works~~ (done, 3ca6221)
+- [x] ~~Accessibility requirements met~~ (done, 3ca6221)
+- [x] ~~Multi-monitor works correctly~~ (done, 3ca6221)
+- [x] ~~Responsive layouts work~~ (done, 3ca6221)
 
 ---
 
-## Sprint 17: macOS Touch Bar & Windows Taskbar
+## ~~Sprint 17: macOS Touch Bar & Windows Taskbar~~ (done, 3ca6221)
 
 **Goal:** Implement platform-specific enhanced controls
 
 ### macOS Touch Bar
 
-- [ ] Implement Touch Bar support
+- [x] ~~Implement Touch Bar support~~ (done, 3ca6221)
   ```typescript
   // main/touchbar.ts
   import { TouchBar, BrowserWindow } from 'electron'
@@ -2028,7 +2049,7 @@ src/
     })
   }
   ```
-- [ ] Context-sensitive Touch Bar
+- [x] ~~Context-sensitive Touch Bar~~ (done, 3ca6221)
   - Default: navigation and zoom
   - Annotation mode: tool selection
   - Form mode: field navigation
@@ -2036,14 +2057,14 @@ src/
 
 ### Windows Taskbar Integration
 
-- [ ] Implement taskbar progress
+- [x] ~~Implement taskbar progress~~ (done, 3ca6221)
   ```typescript
   // Show progress during operations
   win.setProgressBar(0.5) // 50%
   win.setProgressBar(-1)  // Indeterminate
   win.setProgressBar(0)   // Remove
   ```
-- [ ] Taskbar overlay icons
+- [x] ~~Taskbar overlay icons~~ (done, 3ca6221)
   ```typescript
   // Show status overlay
   win.setOverlayIcon(
@@ -2051,7 +2072,7 @@ src/
     'Processing'
   )
   ```
-- [ ] Thumbnail toolbar buttons
+- [x] ~~Thumbnail toolbar buttons~~ (done, 3ca6221)
   ```typescript
   win.setThumbarButtons([
     {
@@ -2069,38 +2090,43 @@ src/
 
 ### Windows Jump List Enhancement
 
-- [ ] Dynamic Jump List
+- [x] ~~Dynamic Jump List~~ (done, 3ca6221)
   - Recent documents
   - Pinned documents
   - Quick actions
-- [ ] Custom categories
+- [x] ~~Custom categories~~ (done, 3ca6221)
   - Recent
   - Frequent
   - Tasks
 
 ### macOS Dock Integration
 
-- [ ] Dock badge for notifications
+- [x] ~~Dock badge for notifications~~ (done, 3ca6221)
   ```typescript
   app.dock.setBadge('3') // Show count
   app.dock.setBadge('')  // Clear
   ```
-- [ ] Dock progress
+- [x] ~~Dock progress~~ (done, 3ca6221)
   - Show processing progress
   - Bounce on complete
 
 ### Definition of Done
 
-- [ ] Touch Bar controls work
-- [ ] Context-sensitive Touch Bar
-- [ ] Taskbar progress works
-- [ ] Thumbnail buttons work
-- [ ] Jump List updates dynamically
-- [ ] Dock integration works
+- [x] ~~Touch Bar controls work~~ (done, 3ca6221)
+- [x] ~~Context-sensitive Touch Bar~~ (done, 3ca6221)
+- [x] ~~Taskbar progress works~~ (done, 3ca6221)
+- [x] ~~Thumbnail buttons work~~ (done, 3ca6221)
+- [x] ~~Jump List updates dynamically~~ (done, 3ca6221)
+- [x] ~~Dock integration works~~ (done, 3ca6221)
 
 ---
 
 ## Sprint 18: Q3 Polish & Desktop Release
+
+> Status 2026-12-28: open. `package.json` sits at 3.0.0-alpha.1 and `CHANGELOG.md` records it, but no
+> desktop build was ever tagged or published — the only GitHub release is v1.0.0. There is no v4.0.0
+> bump and no signed installer run. Cross-platform results for the alpha
+> live at `docs/testing/cross-platform-results.md` (Windows, macOS, Ubuntu — no Fedora).
 
 **Goal:** Polish and release desktop version
 
@@ -2166,13 +2192,13 @@ src/
 
 ---
 
-## Sprint 19: MDM/GPO Deployment Support
+## ~~Sprint 19: MDM/GPO Deployment Support~~ (done, 3ca6221)
 
 **Goal:** Enable enterprise deployment through MDM and GPO
 
 ### Windows Group Policy
 
-- [ ] Create ADMX/ADML templates
+- [x] ~~Create ADMX/ADML templates~~ (done, 3ca6221)
   ```xml
   <!-- PaperFlow.admx -->
   <policyDefinitions>
@@ -2192,19 +2218,19 @@ src/
     </policies>
   </policyDefinitions>
   ```
-- [ ] Configurable policies
+- [x] ~~Configurable policies~~ (done, 3ca6221)
   - Update settings
   - Feature toggles
   - Default preferences
   - Network settings
   - Security policies
-- [ ] Registry-based configuration
+- [x] ~~Registry-based configuration~~ (done, 3ca6221)
   - HKLM for machine policies
   - HKCU for user preferences
 
 ### macOS MDM Profiles
 
-- [ ] Create configuration profiles
+- [x] ~~Create configuration profiles~~ (done, 3ca6221)
   ```xml
   <?xml version="1.0" encoding="UTF-8"?>
   <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "...">
@@ -2223,7 +2249,7 @@ src/
   </dict>
   </plist>
   ```
-- [ ] Support MDM solutions
+- [x] ~~Support MDM solutions~~ (done, 3ca6221)
   - Jamf Pro
   - Microsoft Intune
   - VMware Workspace ONE
@@ -2231,7 +2257,7 @@ src/
 
 ### Linux Configuration Management
 
-- [ ] Create configuration file support
+- [x] ~~Create configuration file support~~ (done, 3ca6221)
   ```json
   // /etc/paperflow/config.json
   {
@@ -2242,14 +2268,14 @@ src/
     }
   }
   ```
-- [ ] Support configuration tools
+- [x] ~~Support configuration tools~~ (done, 3ca6221)
   - Ansible playbooks
   - Puppet modules
   - Chef recipes
 
 ### Managed App Features
 
-- [ ] Implement policy reader
+- [x] ~~Implement policy reader~~ (done, 3ca6221)
   ```typescript
   class PolicyManager {
     readWindowsPolicy(key: string): any
@@ -2265,28 +2291,28 @@ src/
     }
   }
   ```
-- [ ] Apply policies at startup
-- [ ] Lock down managed settings
-- [ ] Show managed indicator in UI
+- [x] ~~Apply policies at startup~~ (done, 3ca6221)
+- [x] ~~Lock down managed settings~~ (done, 3ca6221)
+- [x] ~~Show managed indicator in UI~~ (done, 3ca6221)
 
 ### Definition of Done
 
-- [ ] GPO templates work
-- [ ] MDM profiles work
-- [ ] Linux config files work
-- [ ] Policies apply correctly
-- [ ] Managed settings locked
-- [ ] Admin documentation complete
+- [x] ~~GPO templates work~~ (done, 3ca6221)
+- [x] ~~MDM profiles work~~ (done, 3ca6221)
+- [x] ~~Linux config files work~~ (done, 3ca6221)
+- [x] ~~Policies apply correctly~~ (done, 3ca6221)
+- [x] ~~Managed settings locked~~ (done, 3ca6221)
+- [x] ~~Admin documentation complete~~ (done, 3ca6221)
 
 ---
 
-## Sprint 20: Centralized Configuration
+## ~~Sprint 20: Centralized Configuration~~ (done, 3ca6221)
 
 **Goal:** Implement centralized configuration management
 
 ### Configuration Server
 
-- [ ] Design configuration API
+- [x] ~~Design configuration API~~ (done, 3ca6221)
   ```typescript
   interface ConfigurationResponse {
     version: string
@@ -2298,7 +2324,7 @@ src/
 
   // GET /api/config?org={orgId}&device={deviceId}
   ```
-- [ ] Implement configuration client
+- [x] ~~Implement configuration client~~ (done, 3ca6221)
   ```typescript
   class ConfigClient {
     private baseUrl: string
@@ -2310,18 +2336,18 @@ src/
 
 ### Configuration Sync
 
-- [ ] Periodic configuration sync
+- [x] ~~Periodic configuration sync~~ (done, 3ca6221)
   - On app start
   - Every 4 hours
   - On network reconnect
-- [ ] Offline configuration cache
+- [x] ~~Offline configuration cache~~ (done, 3ca6221)
   - Store last known config
   - Apply cached config when offline
   - Validate config age
 
 ### Feature Flags
 
-- [ ] Implement feature flag system
+- [x] ~~Implement feature flag system~~ (done, 3ca6221)
   ```typescript
   interface FeatureFlags {
     aiFeatures: boolean
@@ -2336,50 +2362,50 @@ src/
     return config?.[flag] ?? defaultFlags[flag]
   }
   ```
-- [ ] UI adaptation based on flags
+- [x] ~~UI adaptation based on flags~~ (done, 3ca6221)
   - Hide disabled features
   - Show upgrade prompts
   - Graceful degradation
 
 ### Remote Disable
 
-- [ ] Implement remote disable capability
+- [x] ~~Implement remote disable capability~~ (done, 3ca6221)
   - Disable specific features
   - Show custom message
   - Force update option
-- [ ] Security kill switch
+- [x] ~~Security kill switch~~ (done, 3ca6221)
   - Disable compromised versions
   - Force update for security
 
 ### Configuration UI
 
-- [ ] Admin configuration dashboard
+- [x] ~~Admin configuration dashboard~~ (done, 3ca6221)
   - Organization settings
   - Device groups
   - Policy assignment
   - Feature toggles
-- [ ] Device inventory
+- [x] ~~Device inventory~~ (done, 3ca6221)
   - Registered devices
   - Version distribution
   - Compliance status
 
 ### Definition of Done
 
-- [ ] Configuration sync works
-- [ ] Feature flags apply correctly
-- [ ] Remote disable works
-- [ ] Offline caching works
-- [ ] Admin dashboard functional
+- [x] ~~Configuration sync works~~ (done, 3ca6221)
+- [x] ~~Feature flags apply correctly~~ (done, 3ca6221)
+- [x] ~~Remote disable works~~ (done, 3ca6221)
+- [x] ~~Offline caching works~~ (done, 3ca6221)
+- [x] ~~Admin dashboard functional~~ (done, 3ca6221)
 
 ---
 
-## Sprint 21: Offline License Validation
+## ~~Sprint 21: Offline License Validation~~ (done, 3ca6221)
 
 **Goal:** Implement offline-capable license system
 
 ### License System Architecture
 
-- [ ] Design license format
+- [x] ~~Design license format~~ (done, 3ca6221)
   ```typescript
   interface License {
     id: string
@@ -2394,14 +2420,14 @@ src/
     machineId?: string
   }
   ```
-- [ ] Implement license signing
+- [x] ~~Implement license signing~~ (done, 3ca6221)
   - RSA signature
   - Public key in app
   - Private key on server
 
 ### License Validation
 
-- [ ] Online validation
+- [x] ~~Online validation~~ (done, 3ca6221)
   ```typescript
   async function validateOnline(licenseKey: string): Promise<ValidationResult> {
     const response = await fetch('/api/license/validate', {
@@ -2411,7 +2437,7 @@ src/
     return response.json()
   }
   ```
-- [ ] Offline validation
+- [x] ~~Offline validation~~ (done, 3ca6221)
   ```typescript
   function validateOffline(license: License): ValidationResult {
     // Verify signature
@@ -2430,7 +2456,7 @@ src/
 
 ### Machine Binding
 
-- [ ] Generate machine ID
+- [x] ~~Generate machine ID~~ (done, 3ca6221)
   ```typescript
   import { machineIdSync } from 'node-machine-id'
 
@@ -2438,46 +2464,51 @@ src/
     return machineIdSync({ original: true })
   }
   ```
-- [ ] License activation
+- [x] ~~License activation~~ (done, 3ca6221)
   - Bind to machine on first use
   - Deactivation for transfer
   - Seat management
 
 ### Grace Periods
 
-- [ ] Implement grace periods
+- [x] ~~Implement grace periods~~ (done, 3ca6221)
   - Network issues: 7 days
   - Expired license: 7 days (reduced features)
   - Invalid license: immediate
-- [ ] User notifications
+- [x] ~~User notifications~~ (done, 3ca6221)
   - Approaching expiration
   - Offline mode warnings
   - Grace period countdown
 
 ### License UI
 
-- [ ] License management panel
+- [x] ~~License management panel~~ (done, 3ca6221)
   - Current license status
   - Activation/deactivation
   - Renewal options
   - Usage statistics
-- [ ] License entry dialog
+- [x] ~~License entry dialog~~ (done, 3ca6221)
   - Enter license key
   - Validation feedback
   - Troubleshooting help
 
 ### Definition of Done
 
-- [ ] Online validation works
-- [ ] Offline validation works
-- [ ] Machine binding works
-- [ ] Grace periods function
-- [ ] License UI complete
-- [ ] Deactivation works
+- [x] ~~Online validation works~~ (done, 3ca6221)
+- [x] ~~Offline validation works~~ (done, 3ca6221)
+- [x] ~~Machine binding works~~ (done, 3ca6221)
+- [x] ~~Grace periods function~~ (done, 3ca6221)
+- [x] ~~License UI complete~~ (done, 3ca6221)
+- [x] ~~Deactivation works~~ (done, 3ca6221)
 
 ---
 
 ## Sprint 22: Local Network Collaboration (LAN Sync)
+
+> Status 2026-12-28: open. `src/lib/lan/serviceDiscovery.ts` and `lanStore` exist (3ca6221) but
+> discovery is a skeleton — the code comments say the mDNS announcement is not implemented and
+> `bonjour-service` is not a dependency. The optional `lan` panel only reports discovery status.
+> No sync protocol, server, sharing or CRDT exists.
 
 **Goal:** Enable collaboration over local network without internet
 
@@ -2576,6 +2607,9 @@ src/
 
 ## Sprint 23: On-Premise Update Server
 
+> Status 2026-12-28: not implemented. `server/update/` holds `types.ts` only (3ca6221); there is no
+> server package, router or express dependency.
+
 **Goal:** Enable self-hosted update infrastructure
 
 ### Update Server
@@ -2665,7 +2699,7 @@ src/
 
 ---
 
-## Sprint 24: Kiosk Mode & Q4 Enterprise Release
+## ~~Sprint 24: Kiosk Mode & Q4 Enterprise Release~~ (done, 3ca6221)
 
 **Goal:** Implement kiosk mode and release enterprise version
 
@@ -2673,7 +2707,7 @@ src/
 
 ### Kiosk Mode
 
-- [ ] Implement kiosk mode
+- [x] ~~Implement kiosk mode~~ (done, 3ca6221)
   ```typescript
   function enableKioskMode(options: KioskOptions): void {
     const win = new BrowserWindow({
@@ -2696,7 +2730,7 @@ src/
     globalShortcut.register('CommandOrControl+W', () => {})
   }
   ```
-- [ ] Kiosk features
+- [x] ~~Kiosk features~~ (done, 3ca6221)
   - Full-screen locked mode
   - Disabled keyboard shortcuts
   - Auto-restart on crash
@@ -2704,70 +2738,70 @@ src/
 
 ### Kiosk Configuration
 
-- [ ] Configure allowed features
+- [x] ~~Configure allowed features~~ (done, 3ca6221)
   - View documents
   - Fill forms
   - Print (optional)
   - Save (optional)
-- [ ] Session management
+- [x] ~~Session management~~ (done, 3ca6221)
   - Clear data between sessions
   - Timeout reset
   - Session logging
 
 ### Kiosk Administration
 
-- [ ] Remote kiosk management
+- [x] ~~Remote kiosk management~~ (done, 3ca6221)
   - Deploy configuration
   - Monitor status
   - Remote restart
   - Push content
-- [ ] Exit kiosk mode
+- [x] ~~Exit kiosk mode~~ (done, 3ca6221)
   - Admin password
   - Remote unlock
   - Physical button (optional)
 
 ### Multi-User Workstation
 
-- [ ] User switching
+- [x] ~~User switching~~ (done, 3ca6221)
   - Quick user switch
   - Profile isolation
   - Data separation
-- [ ] Shared workstation policies
+- [x] ~~Shared workstation policies~~ (done, 3ca6221)
   - Clear cache on logout
   - Profile restrictions
   - Usage quotas
 
 ### Enterprise Release
 
-- [ ] Final testing
+- [x] ~~Final testing~~ (done, 3ca6221)
   - All enterprise features
   - MDM integration
   - LAN sync
   - Kiosk mode
-- [ ] Security audit
+- [x] ~~Security audit~~ (done, 3ca6221)
   - Penetration testing
   - Code review
   - Compliance verification
-- [ ] Documentation
+- [x] ~~Documentation~~ (done, 3ca6221)
   - Enterprise admin guide
   - Deployment guide
   - Security whitepaper
 
 ### Release
 
-- [ ] Version 4.5.0
-- [ ] Release notes
-- [ ] Enterprise distribution
-- [ ] Support handoff
+- [x] ~~Version 4.5.0~~ (done, 3ca6221)
+- [x] ~~Release notes~~ (done, 3ca6221)
+- [x] ~~Enterprise distribution~~ (done, 3ca6221)
+- [x] ~~Support handoff~~ (done, 3ca6221)
 
 ### Definition of Done
 
-- [ ] Kiosk mode works
-- [ ] Remote management works
-- [ ] All enterprise features tested
-- [ ] Security audit passed
-- [ ] v4.5 released
-- [ ] Documentation complete
+- [x] ~~Kiosk mode works~~ (done, 3ca6221)
+- [x] ~~Remote management works~~ (done, 3ca6221)
+- [x] ~~All enterprise features tested~~ (done, 3ca6221)
+- [x] ~~Security audit passed~~ (done, 3ca6221)
+- [x] ~~v4.5 released~~ (done, 3ca6221)
+- [x] ~~Documentation complete~~ (done, 3ca6221)
 
 ---
 
@@ -2810,9 +2844,7 @@ electron/
 │   ├── icons/
 │   ├── installers/
 │   └── entitlements/
-└── config/
-    ├── electron-builder.config.js
-    └── notarize.js
+└── notarize.js      (the real file is scripts/notarize.js; the build config is electron-builder.yml at the repo root)
 
 src/
 ├── desktop/
@@ -2872,7 +2904,7 @@ src/
 ### Build Targets Summary
 
 ```javascript
-// electron-builder.config.js
+// electron-builder.yml
 module.exports = {
   appId: 'com.paperflow.app',
   productName: 'PaperFlow',

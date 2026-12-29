@@ -1,5 +1,9 @@
 # PaperFlow Desktop Installation Guide
 
+> Status 2026-12-28: no desktop download exists yet. The only GitHub release is v1.0.0 and it has no
+> attached assets; there is no 3.0.0-alpha.1 release. Build from source: `bun install`, then
+> `npm run electron:build`. Section notes below mark the Windows NSIS installer as disabled.
+
 This guide covers installation of PaperFlow Desktop on Windows, macOS, and Linux.
 
 ## Table of Contents
@@ -42,6 +46,10 @@ This guide covers installation of PaperFlow Desktop on Windows, macOS, and Linux
 
 ### Method 1: Installer (Recommended)
 
+> Note (2026-12-28): the NSIS target is disabled in `electron-builder.yml`, so no Setup.exe is built
+> today. Use Method 2 (portable) until the target is re-enabled. The steps below describe the NSIS
+> installer when it is enabled.
+
 1. Download `PaperFlow-Setup-3.0.0-alpha.1.exe` from the releases page
 2. Double-click the installer file
 3. If prompted by Windows SmartScreen, click "More info" then "Run anyway"
@@ -72,6 +80,8 @@ The portable version:
 - Does not register file associations automatically
 
 ### Silent Installation
+
+> Requires the NSIS installer, which the current build configuration disables.
 
 For enterprise deployment:
 
