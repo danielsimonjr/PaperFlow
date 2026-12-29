@@ -767,7 +767,7 @@ npx vitest run tests/unit/stores/documentStore.test.ts
 ### Linting and Type Checking
 
 ```bash
-# ESLint
+# oxlint (oxlint src)
 npm run lint
 
 # TypeScript type checking

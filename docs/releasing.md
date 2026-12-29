@@ -157,7 +157,7 @@ gh release create v2.1.0 \
 Each release includes these files:
 
 ### Windows
-- `PaperFlow-Setup-X.Y.Z.exe` - NSIS installer
+- `PaperFlow-Setup-X.Y.Z.exe` - NSIS installer (the NSIS target is currently disabled in `electron-builder.yml`; only the portable exe is built)
 - `PaperFlow-X.Y.Z-win.zip` - Portable ZIP
 - `PaperFlow-X.Y.Z.exe` - Portable executable
 - `latest.yml` - Auto-update metadata

@@ -90,6 +90,18 @@ Sprint-level planning lives in `docs/planning/sprints/PHASE_X_SPRINT_Y_TODO.json
   run Prettier on Markdown, so nothing fails. Reformatting the whole file would bury future diffs;
   do it as its own commit, or add Markdown to a formatting gate and accept the one-time churn.
 
+- [ ] **Several Phase 2 UIs are built but mounted nowhere.** No route imports `OCRDialog`, the form
+  designer (`src/components/forms/designer/`), or `AccessibilityPanel`; `entries/comparison.tsx`
+  re-exports `ComparisonDialog` but its panel renders a placeholder section; `src/core/features.ts`
+  has no OCR or accessibility module id, and there is no `accessibilityStore`. The native-batch
+  reachability row above is the same defect class. Decide per feature: mount it or drop the code.
+  (size L)
+
+- [ ] **`CHANGELOG.md` records 2.5.0 (2026-02-01) and 3.0.0-alpha.1 (2026-02-02), but neither was
+  ever tagged or published.** `git ls-remote --tags origin` and `gh release list` show only v1.0.0,
+  and the v1.0.0 release carries no assets. Either tag and publish those versions (owner lane) or
+  correct the CHANGELOG headings.
+
 ## Five-axis assessment
 
 Per the workspace standing mandate: every repository touched gets a dated line naming what was

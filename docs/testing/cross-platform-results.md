@@ -157,6 +157,9 @@ This document records the results of cross-platform testing for PaperFlow Deskto
 
 ### Windows NSIS Installer
 
+> Note (2026-12-28): the NSIS target is now disabled in `electron-builder.yml` (portable only), so
+> these results describe the alpha build, not the current build configuration.
+
 - [x] Silent install works (`/S` flag)
 - [x] Custom install path works
 - [x] Desktop shortcut created (optional)
@@ -231,10 +234,9 @@ This document records the results of cross-platform testing for PaperFlow Deskto
 # Run Playwright tests for Electron
 npm run test:e2e-electron
 
-# Run on specific platform
-npm run test:e2e-electron -- --project=windows
-npm run test:e2e-electron -- --project=macos
-npm run test:e2e-electron -- --project=linux
+# The Electron Playwright config defines no named projects, so there is no --project flag to pass.
+# Run the whole suite; it covers the current platform.
+npm run test:e2e-electron
 ```
 
 ### Manual Testing Checklist

@@ -1,8 +1,12 @@
 # Phase 4: Premium & Enterprise Development Plan
 
+> Status 2026-12-28: no Phase 4 work has shipped; every sprint is open. Note: `package.json` already
+> sits at 3.0.0-alpha.1 with a `CHANGELOG.md` entry (2026-02-02) and no Phase 4 features in it, so
+> the version targets in the Milestones table need reassignment before release planning.
+
 ## Overview
 
-Phase 4 spans 12 months (Year 2) across 24 two-week sprints, delivering AI-powered features, real-time collaboration, enterprise capabilities, and a developer platform that positions PaperFlow as a comprehensive document solution for individuals, teams, and organizations.
+Phase 4 spans 12 months (Year 3) across 24 two-week sprints, delivering AI-powered features, real-time collaboration, enterprise capabilities, and a developer platform that positions PaperFlow as a comprehensive document solution for individuals, teams, and organizations.
 
 ### Milestones
 

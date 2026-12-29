@@ -95,14 +95,9 @@ These shortcuts work even when PaperFlow is not the active window:
 
 ## Recent Files
 
-Access recent files quickly from the File menu:
-
-| Action | Windows/Linux | macOS |
-|--------|---------------|-------|
-| Recent File 1 | `Ctrl+1` | `Cmd+1` |
-| Recent File 2 | `Ctrl+2` | `Cmd+2` |
-| ... | ... | ... |
-| Recent File 9 | `Ctrl+9` | `Cmd+9` |
+Access recent files from the File menu. There are no `Ctrl+1`..`Ctrl+9` shortcuts: `Ctrl+1` (Cmd+1)
+is bound to Fit to Width (`electron/shortcuts.ts`), and the shortcut registry defines no
+recent-file entries.
 
 ## Mouse Shortcuts
 

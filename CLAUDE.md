@@ -31,12 +31,12 @@ npm run preview          # Preview production build
 npm run electron:dev     # Start Electron with hot reload
 npm run electron:build   # Build desktop app for all platforms
 npm run electron:preview # Preview desktop build without packaging
-npm run electron:compile # Compile TypeScript for Electron
+npm run electron:compile # Build the Electron main and preload bundles (Vite)
 npm run electron:pack    # Build without creating installers (for testing)
 npm run electron:dist    # Build with installers
 
 # Linting & Type Checking
-npm run lint             # Run ESLint
+npm run lint             # Run oxlint (oxlint src)
 npm run typecheck        # Run TypeScript type checking
 
 # Testing
@@ -287,7 +287,7 @@ Primary brand: `#1E3A5F` (900), `#3B82F6` (500). Highlight colors: yellow `#FFEB
 ## Deployment
 
 - **Web (PWA)**: Cloudflare Pages (`wrangler.toml`). Auto-deploys on push to main. Headers in `public/_headers`.
-- **Desktop**: electron-builder (`electron-builder.config.js`). `npm run electron:build -- --win/--mac/--linux`. Output: `release/`.
+- **Desktop**: electron-builder (`electron-builder.yml`). `npm run electron:build -- --win/--mac/--linux`. Output: `release/`.
 
 ## Architecture Documentation
 
@@ -303,13 +303,13 @@ Primary brand: `#1E3A5F` (900), `#3B82F6` (500). Highlight colors: yellow `#FFEB
 
 ## Development Tools
 
-The `tools/` directory contains CLI utilities for development workflows:
+The `tools/` directory contains CLI utilities for development workflows (see `tools/README.md`):
 
 - **Context Compressor**: Compresses files for LLM context windows (`--format`, `--recursive`, `--output`)
   `npx tsx tools/compress-for-context/compress-for-context.ts <input> [options]`
 
 - **File Chunker**: Splits large files into chunks for editing, then merges back
-  `npx tsx tools/chunking-for-files/chunking-for-files.ts split|merge|status <file>`
+  `npx tsx tools/chunking-for-files/chunking-for-files.ts split <file>` (merge and status take `<manifest.json>`)
 
 - **Dependency Graph**: Analyzes imports and generates dependency graphs to `docs/architecture/`
   `npx tsx tools/create-dependency-graph/create-dependency-graph.ts [options]`

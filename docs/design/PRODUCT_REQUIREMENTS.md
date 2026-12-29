@@ -211,6 +211,9 @@ These features differentiate PaperFlow from basic alternatives and justify premi
 
 #### 4.2.3 Redaction
 
+> Status: not implemented. The first attempt covered content instead of removing it and was removed
+> in #146; the apply step stays open work (`TODO.md`).
+
 - True redaction (permanently removes content, not just covers)
 - Search and redact patterns (SSN, phone numbers, emails)
 - Batch redaction across multiple pages
@@ -395,7 +398,7 @@ For professionals who need full editing capabilities:
 - Export to Word, PowerPoint, Excel
 - OCR (100 pages/month)
 - Form creation
-- Redaction tools
+- Redaction tools (not implemented — removed in #146)
 - Cloud storage (5 GB)
 - Priority support
 
@@ -454,6 +457,10 @@ Focus: Core editing experience that’s immediately better than Adobe for common
 |7-8  |OCR implementation, form creation basics     |v1.5 release|
 |9-10 |Redaction, comparison tools, batch processing|v2.0 release|
 |11-12|Advanced form features, accessibility tools  |v2.5 release|
+
+> Note: `CHANGELOG.md` records a 2.5.0 entry (2026-02-01) but nothing from this phase was ever
+> tagged or published — the only GitHub release is v1.0.0; v1.5 and v2.0 were never cut. Comparison
+> shipped as a library, batch cannot run a job, and redaction was removed in #146.
 
 ### 8.3 Phase 3: Premium & Enterprise (Year 2)
 

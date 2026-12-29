@@ -36,19 +36,18 @@ npm create vite@latest paperflow -- --template svelte-ts
 
 ```bash
 # Core
-npm install pdfjs-dist react-router-dom zustand
+npm install pdfjs-dist react-router zustand
 
 # UI & Styling
 npm install tailwindcss postcss autoprefixer
-npm install @radix-ui/react-dialog @radix-ui/react-dropdown-menu
-npm install @radix-ui/react-tooltip @radix-ui/react-tabs
+npm install @radix-ui/react-dialog @radix-ui/react-dropdown-menu @radix-ui/react-tabs
 npm install lucide-react clsx tailwind-merge
 
 # PWA
-npm install vite-plugin-pwa workbox-window
+npm install vite-plugin-pwa
 
 # PDF Manipulation
-npm install pdf-lib @pdf-lib/fontkit
+npm install pdf-lib
 
 # File Handling
 npm install browser-fs-access file-saver jszip
@@ -56,7 +55,7 @@ npm install browser-fs-access file-saver jszip
 # Dev Dependencies
 npm install -D @types/node vitest @testing-library/react
 npm install -D playwright @playwright/test
-npm install -D eslint prettier eslint-config-prettier
+npm install -D oxlint
 ```
 
 ### 1.3 Project Structure
@@ -175,7 +174,7 @@ paperflow/
 │   ├── integration/
 │   └── e2e/
 ├── .env.example
-├── .eslintrc.cjs
+├── .oxlintrc.json
 ├── .prettierrc
 ├── tailwind.config.js
 ├── vite.config.ts
@@ -391,7 +390,7 @@ export interface HistoryEntry {
 ## Environment Setup
 - [ ] Initialize Vite + React + TypeScript project
 - [ ] Configure Tailwind CSS with custom theme
-- [ ] Set up ESLint + Prettier with strict rules
+- [ ] Set up oxlint with strict rules (`.prettierrc` holds the Markdown formatting config)
 - [ ] Configure path aliases in tsconfig.json
 - [ ] Set up Git repository with .gitignore
 - [ ] Create development and production environment files
@@ -1164,7 +1163,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '20'
-      - run: npm ci
+      - run: bun install --frozen-lockfile
       - run: npm run lint
       - run: npm run test:coverage
       - run: npm run build
@@ -1175,7 +1174,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: npm ci && npm run build
+      - run: bun install --frozen-lockfile && npm run build
       - name: Deploy to Cloudflare Pages
         uses: cloudflare/pages-action@v1
         with:

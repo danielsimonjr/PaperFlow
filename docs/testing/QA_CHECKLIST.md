@@ -7,7 +7,7 @@ This document provides a comprehensive checklist for Quality Assurance testing o
 ### Build & Deployment
 
 - [ ] Production build completes without errors (`npm run build`)
-- [ ] No TypeScript errors (`npm run lint`)
+- [ ] No TypeScript errors (`npm run typecheck`)
 - [ ] All unit tests pass (`npm run test:unit`)
 - [ ] All integration tests pass (`npm run test:integration`)
 - [ ] All E2E tests pass (`npm run test:e2e`)

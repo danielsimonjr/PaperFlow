@@ -2,9 +2,9 @@
 
 **A focused PDF reader, with everything else optional**
 
-[![Windows](https://img.shields.io/badge/Windows-10%2F11-blue?logo=windows)](https://github.com/yourusername/paperflow/releases)
-[![macOS](https://img.shields.io/badge/macOS-12%2B-black?logo=apple)](https://github.com/yourusername/paperflow/releases)
-[![Linux](https://img.shields.io/badge/Linux-Ubuntu%2FDebian%2FFedora-orange?logo=linux)](https://github.com/yourusername/paperflow/releases)
+[![Windows](https://img.shields.io/badge/Windows-10%2F11-blue?logo=windows)](https://github.com/danielsimonjr/PaperFlow/releases)
+[![macOS](https://img.shields.io/badge/macOS-12%2B-black?logo=apple)](https://github.com/danielsimonjr/PaperFlow/releases)
+[![Linux](https://img.shields.io/badge/Linux-Ubuntu%2FDebian%2FFedora-orange?logo=linux)](https://github.com/danielsimonjr/PaperFlow/releases)
 [![PWA](https://img.shields.io/badge/PWA-Installable-purple?logo=pwa)](https://paperflow.app)
 
 PaperFlow is a PDF reader for the browser and the desktop. The default app is a small core: page navigation, a hideable pages and contents sidebar, zoom and fit, rotate, drawing, highlight, notes, signatures, dark mode for the PDF page, save and export, print, and drag-and-drop open. Enterprise, license, kiosk, LAN, scanner, batch, comparison, and file watch stay in the repo and stay off until a setting turns one on. Processing stays on the device.
@@ -17,9 +17,9 @@ Download the latest release for your platform:
 
 | Platform | Download | Format |
 |----------|----------|--------|
-| **Windows** | [Download](https://github.com/yourusername/paperflow/releases) | NSIS Installer, MSI, Portable |
-| **macOS** | [Download](https://github.com/yourusername/paperflow/releases) | DMG (Universal: Intel + Apple Silicon) |
-| **Linux** | [Download](https://github.com/yourusername/paperflow/releases) | AppImage, deb, rpm, snap |
+| **Windows** | [Download](https://github.com/danielsimonjr/PaperFlow/releases) | Portable (the NSIS target is disabled in `electron-builder.yml`) |
+| **macOS** | [Download](https://github.com/danielsimonjr/PaperFlow/releases) | DMG (Universal: Intel + Apple Silicon) |
+| **Linux** | [Download](https://github.com/danielsimonjr/PaperFlow/releases) | AppImage, deb, rpm, snap |
 
 #### Windows Installation
 
@@ -276,17 +276,17 @@ PaperFlow also includes a comprehensive set of PDF editing features spanning thr
 
 ### Prerequisites
 - Node.js 20+
-- npm 10+
+- Bun 1.4.2+ (the repo locks dependencies with `bun.lock`; `packageManager` is `bun@1.4.2`)
 
 ### Development Setup
 
 ```bash
 # Clone the repository
-git clone https://github.com/yourusername/paperflow.git
-cd paperflow
+git clone https://github.com/danielsimonjr/PaperFlow.git
+cd PaperFlow
 
 # Install dependencies
-npm install
+bun install
 
 # Start development server (web)
 npm run dev
@@ -322,7 +322,7 @@ npm run electron:build -- --linux  # Linux
 | `npm run dev` | Start web development server |
 | `npm run build` | Build web app for production |
 | `npm run preview` | Preview production web build |
-| `npm run lint` | Run ESLint |
+| `npm run lint` | Run oxlint (`oxlint src`) |
 | `npm run typecheck` | Run TypeScript type checking |
 | `npm run test` | Run all tests |
 | `npm run test:unit` | Run unit tests only |
@@ -338,7 +338,7 @@ npm run electron:build -- --linux  # Linux
 
 - **Framework:** React 19 + TypeScript
 - **Build Tool:** Vite
-- **Desktop:** Electron 40
+- **Desktop:** Electron 42
 - **Styling:** Tailwind CSS + Radix UI
 - **State Management:** Zustand
 - **PDF Rendering:** PDF.js
@@ -407,8 +407,9 @@ paperflow/
 
 ## Documentation
 
-- [Product Roadmap](docs/roadmap/ROADMAP.md)
-- [Phase 1 Development Plan](docs/planning/PHASE_1_DEVELOPMENT_PLAN.md)
+- [Documentation index](docs/README.md)
+- [Product Roadmap](docs/roadmap/FUTURE_FEATURES.md)
+- [Phase 1 Development Plan (archived)](docs/archive/PHASE_1_DEVELOPMENT_PLAN.md)
 - [Phase 2 Development Plan](docs/planning/PHASE_2_DEVELOPMENT_PLAN.md)
 - [Phase 3 Development Plan](docs/planning/PHASE_3_DEVELOPMENT_PLAN.md)
 - [Offline Architecture](docs/architecture/offline-first.md)
