@@ -1,19 +1,19 @@
 {
   "metadata": {
-    "totalSourceFiles": 549,
-    "totalTestFiles": 212,
+    "totalSourceFiles": 562,
+    "totalTestFiles": 216,
     "testedCount": 16,
-    "untestedCount": 533,
-    "coveragePercent": "2.9",
+    "untestedCount": 546,
+    "coveragePercent": "2.8",
     "effectiveCoverage": {
       "policyLoaded": false,
-      "activeFiles": 549,
+      "activeFiles": 562,
       "testedActive": 16,
-      "activeUntested": 533,
+      "activeUntested": 546,
       "excludedTotal": 0,
-      "percent": "2.9",
+      "percent": "2.8",
       "breakdown": {
-        "active_untested": 533
+        "active_untested": 546
       }
     }
   },
@@ -170,6 +170,13 @@
     "src/components/forms/designer/FormDesigner.tsx",
     "src/components/forms/designer/index.ts",
     "src/components/forms/index.ts",
+    "src/components/fourjs/EditorInspector.tsx",
+    "src/components/fourjs/FourCodeEditorModal.tsx",
+    "src/components/fourjs/FourCommandPalette.tsx",
+    "src/components/fourjs/FourNotificationHost.tsx",
+    "src/components/fourjs/FourOptionGroup.tsx",
+    "src/components/fourjs/FourUIHost.tsx",
+    "src/components/fourjs/index.ts",
     "src/components/help/KeyboardShortcutsDialog.tsx",
     "src/components/home/RecentFiles.tsx",
     "src/components/kiosk/KioskHeader.tsx",
@@ -399,6 +406,11 @@
     "src/lib/forms/index.ts",
     "src/lib/forms/validation.ts",
     "src/lib/forms/xfdfExport.ts",
+    "src/lib/fourjs/commands.ts",
+    "src/lib/fourjs/editorSession.ts",
+    "src/lib/fourjs/events.ts",
+    "src/lib/fourjs/index.ts",
+    "src/lib/fourjs/units.ts",
     "src/lib/kiosk/kioskMode.ts",
     "src/lib/lan/serviceDiscovery.ts",
     "src/lib/license/expiryHandler.ts",
@@ -425,6 +437,7 @@
     "src/lib/offline/backgroundSync.ts",
     "src/lib/offline/conflictResolver.ts",
     "src/lib/offline/deltaSync.ts",
+    "src/lib/offline/offlineAssets.ts",
     "src/lib/offline/offlineAvailability.ts",
     "src/lib/offline/offlineQueue.ts",
     "src/lib/offline/offlineStorage.ts",
@@ -768,6 +781,13 @@
     "src/components/forms/designer/FormDesigner.tsx": [],
     "src/components/forms/designer/index.ts": [],
     "src/components/forms/index.ts": [],
+    "src/components/fourjs/EditorInspector.tsx": [],
+    "src/components/fourjs/FourCodeEditorModal.tsx": [],
+    "src/components/fourjs/FourCommandPalette.tsx": [],
+    "src/components/fourjs/FourNotificationHost.tsx": [],
+    "src/components/fourjs/FourOptionGroup.tsx": [],
+    "src/components/fourjs/FourUIHost.tsx": [],
+    "src/components/fourjs/index.ts": [],
     "src/components/help/KeyboardShortcutsDialog.tsx": [],
     "src/components/home/RecentFiles.tsx": [],
     "src/components/kiosk/KioskHeader.tsx": [],
@@ -1003,6 +1023,11 @@
     "src/lib/forms/index.ts": [],
     "src/lib/forms/validation.ts": [],
     "src/lib/forms/xfdfExport.ts": [],
+    "src/lib/fourjs/commands.ts": [],
+    "src/lib/fourjs/editorSession.ts": [],
+    "src/lib/fourjs/events.ts": [],
+    "src/lib/fourjs/index.ts": [],
+    "src/lib/fourjs/units.ts": [],
     "src/lib/kiosk/kioskMode.ts": [],
     "src/lib/lan/serviceDiscovery.ts": [],
     "src/lib/license/expiryHandler.ts": [],
@@ -1029,6 +1054,7 @@
     "src/lib/offline/backgroundSync.ts": [],
     "src/lib/offline/conflictResolver.ts": [],
     "src/lib/offline/deltaSync.ts": [],
+    "src/lib/offline/offlineAssets.ts": [],
     "src/lib/offline/offlineAvailability.ts": [],
     "src/lib/offline/offlineQueue.ts": [],
     "src/lib/offline/offlineStorage.ts": [],
@@ -1299,6 +1325,8 @@
     "tests/unit/components/viewer/pdfContentDark.test.tsx": [],
     "tests/unit/components/viewer/viewLayout.test.ts": [],
     "tests/unit/core/features.test.ts": [],
+    "tests/unit/fourjs/fourjsComponents.test.tsx": [],
+    "tests/unit/fourjs/fourjsIntegration.test.ts": [],
     "tests/unit/hooks/useAnnotationShortcuts.test.ts": [],
     "tests/unit/hooks/useAutoSave.test.ts": [],
     "tests/unit/hooks/useBeforeUnload.test.ts": [],
@@ -1382,6 +1410,8 @@
     "tests/unit/lib/storage/stampStorage.test.ts": [],
     "tests/unit/lib/thumbnails/cache.test.ts": [],
     "tests/unit/modules/optionalModules.test.tsx": [],
+    "tests/unit/offline/offlineAssets.test.ts": [],
+    "tests/unit/offline/pwaConfig.test.ts": [],
     "tests/unit/pages/Privacy.test.tsx": [],
     "tests/unit/pages/Terms.test.tsx": [],
     "tests/unit/scripts/site.test.ts": [
@@ -2012,6 +2042,34 @@
     },
     {
       "file": "src/components/forms/index.ts",
+      "category": null
+    },
+    {
+      "file": "src/components/fourjs/EditorInspector.tsx",
+      "category": null
+    },
+    {
+      "file": "src/components/fourjs/FourCodeEditorModal.tsx",
+      "category": null
+    },
+    {
+      "file": "src/components/fourjs/FourCommandPalette.tsx",
+      "category": null
+    },
+    {
+      "file": "src/components/fourjs/FourNotificationHost.tsx",
+      "category": null
+    },
+    {
+      "file": "src/components/fourjs/FourOptionGroup.tsx",
+      "category": null
+    },
+    {
+      "file": "src/components/fourjs/FourUIHost.tsx",
+      "category": null
+    },
+    {
+      "file": "src/components/fourjs/index.ts",
       "category": null
     },
     {
@@ -2931,6 +2989,26 @@
       "category": null
     },
     {
+      "file": "src/lib/fourjs/commands.ts",
+      "category": null
+    },
+    {
+      "file": "src/lib/fourjs/editorSession.ts",
+      "category": null
+    },
+    {
+      "file": "src/lib/fourjs/events.ts",
+      "category": null
+    },
+    {
+      "file": "src/lib/fourjs/index.ts",
+      "category": null
+    },
+    {
+      "file": "src/lib/fourjs/units.ts",
+      "category": null
+    },
+    {
       "file": "src/lib/kiosk/kioskMode.ts",
       "category": null
     },
@@ -3032,6 +3110,10 @@
     },
     {
       "file": "src/lib/offline/deltaSync.ts",
+      "category": null
+    },
+    {
+      "file": "src/lib/offline/offlineAssets.ts",
       "category": null
     },
     {

@@ -8,16 +8,16 @@
 
 | Metric | Count |
 |--------|-------|
-| Total Source Files | 549 |
-| Total Test Files | 212 |
+| Total Source Files | 562 |
+| Total Test Files | 216 |
 | Source Files with Tests | 16 |
-| Source Files without Tests | 533 |
-| Coverage (raw, direct-import) | **2.9%** |
+| Source Files without Tests | 546 |
+| Coverage (raw, direct-import) | **2.8%** |
 ---
 
 ## Source Files Not Imported By A Test
 
-The following 533 source files are not directly imported by any test file:
+The following 546 source files are not directly imported by any test file:
 
 ### root/
 
@@ -198,6 +198,13 @@ The following 533 source files are not directly imported by any test file:
 - `src/components/forms/designer/FormDesigner.tsx` → Expected test: `tests/unit/components/FormDesigner.tsx.test.ts`
 - `src/components/forms/designer/index.ts` → Expected test: `tests/unit/components/index.test.ts`
 - `src/components/forms/index.ts` → Expected test: `tests/unit/components/index.test.ts`
+- `src/components/fourjs/EditorInspector.tsx` → Expected test: `tests/unit/components/EditorInspector.tsx.test.ts`
+- `src/components/fourjs/FourCodeEditorModal.tsx` → Expected test: `tests/unit/components/FourCodeEditorModal.tsx.test.ts`
+- `src/components/fourjs/FourCommandPalette.tsx` → Expected test: `tests/unit/components/FourCommandPalette.tsx.test.ts`
+- `src/components/fourjs/FourNotificationHost.tsx` → Expected test: `tests/unit/components/FourNotificationHost.tsx.test.ts`
+- `src/components/fourjs/FourOptionGroup.tsx` → Expected test: `tests/unit/components/FourOptionGroup.tsx.test.ts`
+- `src/components/fourjs/FourUIHost.tsx` → Expected test: `tests/unit/components/FourUIHost.tsx.test.ts`
+- `src/components/fourjs/index.ts` → Expected test: `tests/unit/components/index.test.ts`
 - `src/components/help/KeyboardShortcutsDialog.tsx` → Expected test: `tests/unit/components/KeyboardShortcutsDialog.tsx.test.ts`
 - `src/components/home/RecentFiles.tsx` → Expected test: `tests/unit/components/RecentFiles.tsx.test.ts`
 - `src/components/kiosk/KioskHeader.tsx` → Expected test: `tests/unit/components/KioskHeader.tsx.test.ts`
@@ -439,6 +446,11 @@ The following 533 source files are not directly imported by any test file:
 - `src/lib/forms/index.ts` → Expected test: `tests/unit/lib/index.test.ts`
 - `src/lib/forms/validation.ts` → Expected test: `tests/unit/lib/validation.test.ts`
 - `src/lib/forms/xfdfExport.ts` → Expected test: `tests/unit/lib/xfdfExport.test.ts`
+- `src/lib/fourjs/commands.ts` → Expected test: `tests/unit/lib/commands.test.ts`
+- `src/lib/fourjs/editorSession.ts` → Expected test: `tests/unit/lib/editorSession.test.ts`
+- `src/lib/fourjs/events.ts` → Expected test: `tests/unit/lib/events.test.ts`
+- `src/lib/fourjs/index.ts` → Expected test: `tests/unit/lib/index.test.ts`
+- `src/lib/fourjs/units.ts` → Expected test: `tests/unit/lib/units.test.ts`
 - `src/lib/kiosk/kioskMode.ts` → Expected test: `tests/unit/lib/kioskMode.test.ts`
 - `src/lib/lan/serviceDiscovery.ts` → Expected test: `tests/unit/lib/serviceDiscovery.test.ts`
 - `src/lib/license/expiryHandler.ts` → Expected test: `tests/unit/lib/expiryHandler.test.ts`
@@ -465,6 +477,7 @@ The following 533 source files are not directly imported by any test file:
 - `src/lib/offline/backgroundSync.ts` → Expected test: `tests/unit/lib/backgroundSync.test.ts`
 - `src/lib/offline/conflictResolver.ts` → Expected test: `tests/unit/lib/conflictResolver.test.ts`
 - `src/lib/offline/deltaSync.ts` → Expected test: `tests/unit/lib/deltaSync.test.ts`
+- `src/lib/offline/offlineAssets.ts` → Expected test: `tests/unit/lib/offlineAssets.test.ts`
 - `src/lib/offline/offlineAvailability.ts` → Expected test: `tests/unit/lib/offlineAvailability.test.ts`
 - `src/lib/offline/offlineQueue.ts` → Expected test: `tests/unit/lib/offlineQueue.test.ts`
 - `src/lib/offline/offlineStorage.ts` → Expected test: `tests/unit/lib/offlineStorage.test.ts`
@@ -744,6 +757,8 @@ The following 533 source files are not directly imported by any test file:
 | `viewer/pdfContentDark.test.tsx` | 0 files |
 | `viewer/viewLayout.test.ts` | 0 files |
 | `core/features.test.ts` | 0 files |
+| `fourjs/fourjsComponents.test.tsx` | 0 files |
+| `fourjs/fourjsIntegration.test.ts` | 0 files |
 | `hooks/useAnnotationShortcuts.test.ts` | 0 files |
 | `hooks/useAutoSave.test.ts` | 0 files |
 | `hooks/useBeforeUnload.test.ts` | 0 files |
@@ -827,6 +842,8 @@ The following 533 source files are not directly imported by any test file:
 | `storage/stampStorage.test.ts` | 0 files |
 | `thumbnails/cache.test.ts` | 0 files |
 | `modules/optionalModules.test.tsx` | 0 files |
+| `offline/offlineAssets.test.ts` | 0 files |
+| `offline/pwaConfig.test.ts` | 0 files |
 | `pages/Privacy.test.tsx` | 0 files |
 | `pages/Terms.test.tsx` | 0 files |
 | `scripts/site.test.ts` | 1 files |

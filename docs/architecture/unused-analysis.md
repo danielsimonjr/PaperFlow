@@ -6,13 +6,13 @@
 
 ## Summary
 
-- **Files with no in-repo importer**: 241
-- **Dormant files**: 507
-  - **Orphaned (reachable from nothing)**: 505
+- **Files with no in-repo importer**: 244
+- **Dormant files**: 520
+  - **Orphaned (reachable from nothing)**: 518
   - **Test-only (only a test reaches them)**: 2
-- **Potentially unused exports**: 1295
-  - **Unreferenced anywhere**: 544
-  - **Referenced in their own module**: 751
+- **Potentially unused exports**: 1302
+  - **Unreferenced anywhere**: 546
+  - **Referenced in their own module**: 756
   - **Not classified**: 0
 
 ## Caveats
@@ -151,6 +151,13 @@ Source files that no root and no test reaches. Verify each one before you delete
 - `src/components/forms/designer/FormDesigner.tsx`
 - `src/components/forms/designer/index.ts`
 - `src/components/forms/index.ts`
+- `src/components/fourjs/EditorInspector.tsx`
+- `src/components/fourjs/FourCodeEditorModal.tsx`
+- `src/components/fourjs/FourCommandPalette.tsx`
+- `src/components/fourjs/FourNotificationHost.tsx`
+- `src/components/fourjs/FourOptionGroup.tsx`
+- `src/components/fourjs/FourUIHost.tsx`
+- `src/components/fourjs/index.ts`
 - `src/components/help/KeyboardShortcutsDialog.tsx`
 - `src/components/home/RecentFiles.tsx`
 - `src/components/kiosk/KioskHeader.tsx`
@@ -380,6 +387,11 @@ Source files that no root and no test reaches. Verify each one before you delete
 - `src/lib/forms/index.ts`
 - `src/lib/forms/validation.ts`
 - `src/lib/forms/xfdfExport.ts`
+- `src/lib/fourjs/commands.ts`
+- `src/lib/fourjs/editorSession.ts`
+- `src/lib/fourjs/events.ts`
+- `src/lib/fourjs/index.ts`
+- `src/lib/fourjs/units.ts`
 - `src/lib/kiosk/kioskMode.ts`
 - `src/lib/lan/serviceDiscovery.ts`
 - `src/lib/license/expiryHandler.ts`
@@ -406,6 +418,7 @@ Source files that no root and no test reaches. Verify each one before you delete
 - `src/lib/offline/backgroundSync.ts`
 - `src/lib/offline/conflictResolver.ts`
 - `src/lib/offline/deltaSync.ts`
+- `src/lib/offline/offlineAssets.ts`
 - `src/lib/offline/offlineAvailability.ts`
 - `src/lib/offline/offlineQueue.ts`
 - `src/lib/offline/offlineStorage.ts`
@@ -603,6 +616,7 @@ No file of this repository imports these files. Do not use the list as a deletio
 - `src/components/fileWatch/WatchStatusIndicator.tsx`
 - `src/components/forms/designer/index.ts`
 - `src/components/forms/index.ts`
+- `src/components/fourjs/index.ts`
 - `src/components/help/KeyboardShortcutsDialog.tsx`
 - `src/components/home/RecentFiles.tsx`
 - `src/components/kiosk/KioskShell.tsx`
@@ -697,6 +711,7 @@ No file of this repository imports these files. Do not use the list as a deletio
 - `src/lib/fileWatch/index.ts`
 - `src/lib/fonts/index.ts`
 - `src/lib/forms/index.ts`
+- `src/lib/fourjs/index.ts`
 - `src/lib/kiosk/kioskMode.ts`
 - `src/lib/lan/serviceDiscovery.ts`
 - `src/lib/license/expiryHandler.ts`
@@ -709,6 +724,7 @@ No file of this repository imports these files. Do not use the list as a deletio
 - `src/lib/ocr/index.ts`
 - `src/lib/offline/backgroundSync.ts`
 - `src/lib/offline/conflictResolver.ts`
+- `src/lib/offline/offlineAssets.ts`
 - `src/lib/offline/offlineAvailability.ts`
 - `src/lib/offline/patchGenerator.ts`
 - `src/lib/offline/syncEngine.ts`
@@ -930,6 +946,7 @@ No other file imports these names, and their own module does not use them.
 - `src/lib/monitoring/releaseMetrics.ts`: `initializeReleaseMetrics`, `trackFeature`, `trackMetric`
 - `src/lib/offline/conflictResolver.ts`: `createConflict`, `generateConflictSummary`, `getRecommendedStrategy`, `mergeAnnotations`, `mergeEditHistories`, `mergeFormValues`
 - `src/lib/offline/deltaSync.ts`: `DeltaSyncOptions`, `applyDeltaChunks`, `calculateSavings`, `isDeltaSyncEfficient`, `splitDeltaIntoChunks`
+- `src/lib/offline/offlineAssets.ts`: `getPdfJsAssetConfig`, `getTesseractAssetConfig`
 - `src/lib/offline/offlineAvailability.ts`: `offlineAvailability`
 - `src/lib/offline/patchGenerator.ts`: `patchGenerator`
 - `src/lib/offline/serviceWorkerConfig.ts`: `generateCacheKey`, `getCacheEntryMetadata`, `getCacheStorageUsage`
@@ -1345,6 +1362,8 @@ No other file imports these names, and their own module does not use them.
 - `src/lib/offline/deltaSync.ts` `calculateSavings`: Checked for a dynamic import() call with a LITERAL string specifier resolving to 'src/lib/offline/deltaSync.ts' across the whole repo and found none. This scan can only see import() calls with a literal string specifier -- a dynamic import built from a variable or template literal (e.g. import(`./cmds/${name}.js`)) is invisible to it, so 'found none' means no LITERAL match was found, NOT that nothing imports this. 'calculateSavings' may still be consumed via such a call. Also verify against consumption this scan cannot see at all (docs examples, published API surface, a runtime-built path/`new Worker(...)`) before deleting.
 - `src/lib/offline/deltaSync.ts` `isDeltaSyncEfficient`: Checked for a dynamic import() call with a LITERAL string specifier resolving to 'src/lib/offline/deltaSync.ts' across the whole repo and found none. This scan can only see import() calls with a literal string specifier -- a dynamic import built from a variable or template literal (e.g. import(`./cmds/${name}.js`)) is invisible to it, so 'found none' means no LITERAL match was found, NOT that nothing imports this. 'isDeltaSyncEfficient' may still be consumed via such a call. Also verify against consumption this scan cannot see at all (docs examples, published API surface, a runtime-built path/`new Worker(...)`) before deleting.
 - `src/lib/offline/deltaSync.ts` `splitDeltaIntoChunks`: Checked for a dynamic import() call with a LITERAL string specifier resolving to 'src/lib/offline/deltaSync.ts' across the whole repo and found none. This scan can only see import() calls with a literal string specifier -- a dynamic import built from a variable or template literal (e.g. import(`./cmds/${name}.js`)) is invisible to it, so 'found none' means no LITERAL match was found, NOT that nothing imports this. 'splitDeltaIntoChunks' may still be consumed via such a call. Also verify against consumption this scan cannot see at all (docs examples, published API surface, a runtime-built path/`new Worker(...)`) before deleting.
+- `src/lib/offline/offlineAssets.ts` `getPdfJsAssetConfig`: Checked for a dynamic import() call with a LITERAL string specifier resolving to 'src/lib/offline/offlineAssets.ts' across the whole repo and found none. This scan can only see import() calls with a literal string specifier -- a dynamic import built from a variable or template literal (e.g. import(`./cmds/${name}.js`)) is invisible to it, so 'found none' means no LITERAL match was found, NOT that nothing imports this. 'getPdfJsAssetConfig' may still be consumed via such a call. Also verify against consumption this scan cannot see at all (docs examples, published API surface, a runtime-built path/`new Worker(...)`) before deleting.
+- `src/lib/offline/offlineAssets.ts` `getTesseractAssetConfig`: Checked for a dynamic import() call with a LITERAL string specifier resolving to 'src/lib/offline/offlineAssets.ts' across the whole repo and found none. This scan can only see import() calls with a literal string specifier -- a dynamic import built from a variable or template literal (e.g. import(`./cmds/${name}.js`)) is invisible to it, so 'found none' means no LITERAL match was found, NOT that nothing imports this. 'getTesseractAssetConfig' may still be consumed via such a call. Also verify against consumption this scan cannot see at all (docs examples, published API surface, a runtime-built path/`new Worker(...)`) before deleting.
 - `src/lib/offline/offlineAvailability.ts` `offlineAvailability`: Checked for a dynamic import() call with a LITERAL string specifier resolving to 'src/lib/offline/offlineAvailability.ts' across the whole repo and found none. This scan can only see import() calls with a literal string specifier -- a dynamic import built from a variable or template literal (e.g. import(`./cmds/${name}.js`)) is invisible to it, so 'found none' means no LITERAL match was found, NOT that nothing imports this. 'offlineAvailability' may still be consumed via such a call. Also verify against consumption this scan cannot see at all (docs examples, published API surface, a runtime-built path/`new Worker(...)`) before deleting.
 - `src/lib/offline/patchGenerator.ts` `patchGenerator`: Checked for a dynamic import() call with a LITERAL string specifier resolving to 'src/lib/offline/patchGenerator.ts' across the whole repo and found none. This scan can only see import() calls with a literal string specifier -- a dynamic import built from a variable or template literal (e.g. import(`./cmds/${name}.js`)) is invisible to it, so 'found none' means no LITERAL match was found, NOT that nothing imports this. 'patchGenerator' may still be consumed via such a call. Also verify against consumption this scan cannot see at all (docs examples, published API surface, a runtime-built path/`new Worker(...)`) before deleting.
 - `src/lib/offline/serviceWorkerConfig.ts` `generateCacheKey`: Checked for a dynamic import() call with a LITERAL string specifier resolving to 'src/lib/offline/serviceWorkerConfig.ts' across the whole repo and found none. This scan can only see import() calls with a literal string specifier -- a dynamic import built from a variable or template literal (e.g. import(`./cmds/${name}.js`)) is invisible to it, so 'found none' means no LITERAL match was found, NOT that nothing imports this. 'generateCacheKey' may still be consumed via such a call. Also verify against consumption this scan cannot see at all (docs examples, published API surface, a runtime-built path/`new Worker(...)`) before deleting.
@@ -1610,6 +1629,7 @@ No other file imports these names, but their own module uses them.
 - `src/components/fileWatch/ExternalChangeNotification.tsx`: `ExternalChangeNotification`
 - `src/components/help/KeyboardShortcutsDialog.tsx`: `KeyboardShortcutsDialog`
 - `src/components/kiosk/KioskShell.tsx`: `KioskShell`
+- `src/components/layout/Header.tsx`: `HeaderProps`
 - `src/components/layout/TitleBar.tsx`: `TitleBar`
 - `src/components/ocr/PageRangeSelector.tsx`: `PageRangeType`
 - `src/components/offline/ConflictDialog.tsx`: `ConflictDialogProps`
@@ -1716,6 +1736,7 @@ No other file imports these names, but their own module uses them.
 - `src/lib/offline/backgroundSync.ts`: `SYNC_TAGS`, `backgroundSync`, `getSyncStatus`, `requestSync`
 - `src/lib/offline/conflictResolver.ts`: `ConflictDetectionResult`, `MergeResult`, `detectConflict`
 - `src/lib/offline/deltaSync.ts`: `PatchResult`, `applyDelta`, `createDeltaChunk`, `estimateDeltaSize`, `validateDeltaChunk`
+- `src/lib/offline/offlineAssets.ts`: `AssetResolutionOptions`, `PdfJsAssetConfig`, `TesseractAssetConfig`, `resolveAssetBaseUrl`
 - `src/lib/offline/patchGenerator.ts`: `Patch`, `PatchOperation`, `PatchType`
 - `src/lib/offline/queueProcessor.ts`: `OperationHandler`, `QueueProcessorOptions`, `QueueProcessorState`
 - `src/lib/offline/serviceWorkerConfig.ts`: `CACHE_EXPIRATION`, `CachingStrategy`, `MAX_CACHE_ENTRIES`, `RouteConfig`, `URL_PATTERNS`

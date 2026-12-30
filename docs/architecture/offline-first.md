@@ -6,26 +6,43 @@ The offline-first architecture lets the user view and edit PDF documents without
 
 The offline layer does these things:
 
+- It bundles all runtime dependencies locally with zero external CDN calls: PDF.js worker, CMaps, and standard fonts; Tesseract.js worker, WASM cores, and English traineddata; and `@fontsource/inter` and `@fontsource/caveat` fonts.
+- It serves the web editor as an installable Progressive Web App at `/paperflow/editor/` with Workbox precaching for the app shell, PDF.js worker, LSTM OCR cores, and `eng.traineddata.gz`.
 - It stores PDF documents, annotations and metadata in IndexedDB.
 - It queues operations for later processing.
 - It detects conflicts between local and remote versions. It resolves a conflict with a selected strategy.
 - It limits the number of offline documents. It frees storage space when a document is made available offline and quota usage is above 80%.
 
+## Bundled Local Runtime Assets
+
+PaperFlow requires no internet access at runtime in either the web PWA or Electron desktop builds:
+
+- **Asset sync (`scripts/sync-offline-assets.mjs` / `bun run sync:assets`)**: Copies `pdfjs-dist/{cmaps,standard_fonts}` into `public/pdfjs/`, `tesseract.js/dist/worker.min.js` into `public/tesseract/worker.min.js`, the six `tesseract.js-core/tesseract-core-*.wasm.js` bundles into `public/tesseract/core/`, and `@tesseract.js-data/eng/4.0.0_best_int/eng.traineddata.gz` into `public/tesseract/lang-data/eng.traineddata.gz`. The `public/pdfjs/` and `public/tesseract/` directories are gitignored and regenerated automatically before `build`, `build:web`, `electron:build-web`, and `electron:build`.
+- **Runtime URL resolution (`src/lib/offline/offlineAssets.ts`)**: `getPdfJsAssetConfig()` and `getTesseractAssetConfig()` resolve local URLs against `'./'` under Electron (`file://`) or `import.meta.env.BASE_URL` (default `/paperflow/editor/` in production web builds, `/` in dev). `PDFRenderer`, `OCREngine`, and `ScanOCR` consume these helpers directly, with `workerBlobURL: false` and `gzip: true` for Tesseract.js.
+- **Local fonts & icons**: `src/main.tsx` imports `@fontsource/inter` (`400`, `500`, `600`, `700`) and `@fontsource/caveat` (`400`, `700`) directly into the Vite bundle (`index.html` contains no Google Fonts links). PWA and favicon assets live under `public/icons/` (`icon-192.png`, `icon-512.png`, `maskable-icon.png`) and `public/favicon.ico`.
+
 ## Architecture Components
 
 ### 1. Service Worker
 
-`vite-plugin-pwa` generates the service worker. `vite.config.ts` does not set the `strategies` option. The plugin uses its default, `generateSW`. The generated worker uses the `workbox` options in `vite.config.ts`.
+`vite-plugin-pwa` generates the service worker for web builds (it is disabled for Electron builds when `ELECTRON=true`). `vite.config.ts` does not set the `strategies` option, so the plugin uses its default `generateSW` with the `workbox` options from `createPwaOptions(base)` in `vite.config.ts`. Production web builds default to `base: '/paperflow/editor/'` (`DEFAULT_WEB_BUILD_BASE`), setting the manifest `id`, `scope`, and `start_url` to `/paperflow/editor/` and `navigateFallback` to `/paperflow/editor/index.html`.
 
-The caching rules are in `workbox.runtimeCaching`:
+Workbox sets `maximumFileSizeToCacheInBytes` to `6 * 1024 * 1024` (6 MiB) and precaches:
+- The app shell (`**/*.{js,css,html,ico,png,svg,woff2}`), including `pdf.worker.min.js`, `tesseract/worker.min.js`, and all three LSTM Tesseract WASM cores (`tesseract-core-lstm.wasm.js`, `tesseract-core-simd-lstm.wasm.js`, `tesseract-core-relaxedsimd-lstm.wasm.js`).
+- English OCR traineddata (`tesseract/lang-data/eng.traineddata.gz`).
+
+Bulk `pdfjs/**` (CMaps and standard fonts) and the three legacy non-LSTM Tesseract cores (`tesseract-core{,-simd,-relaxedsimd}.wasm.js`) are excluded from the install-time precache via `globIgnores` and served on demand via `CacheFirst` runtime caching.
+
+The caching rules in `workbox.runtimeCaching` are:
 
 | Request type | Strategy | Cache name | Maximum age |
 |---|---|---|---|
+| Local PDF.js CMaps & standard fonts (`/pdfjs/`) | CacheFirst | paperflow-pdfjs-v1 | 30 days |
+| Local Tesseract worker, WASM cores & traineddata (`/tesseract/`) | CacheFirst | paperflow-tesseract-v1 | 30 days |
 | JavaScript and CSS files | StaleWhileRevalidate | paperflow-static-v1 | 30 days |
-| PDF files (`.pdf`) | CacheFirst | paperflow-pdfs-v1 | 90 days |
 | Image files | CacheFirst | paperflow-images-v1 | 30 days |
 | Font files | CacheFirst | paperflow-fonts-v1 | 365 days |
-| PDF.js library from unpkg.com | CacheFirst | paperflow-pdfjs-v1 | 30 days |
+| PDF files (`.pdf`) | CacheFirst | paperflow-pdfs-v1 | 90 days |
 | API calls (`/api/`) | NetworkFirst | paperflow-api-v1 | 5 minutes |
 
 The file `src/sw.ts` is a second service worker source file. No module imports it. `vite.config.ts` does not reference it, so the build does not use it. Its cache names come from `src/lib/offline/serviceWorkerConfig.ts`. Only `src/sw.ts` imports that file.
@@ -211,13 +228,29 @@ The component is a dialog. No module imports it. It shows a side-by-side compari
 ### Vite PWA Plugin
 
 ```typescript
-// vite.config.ts
+// vite.config.ts (createPwaOptions)
 VitePWA({
   registerType: 'autoUpdate',
+  manifest: {
+    id: base,        // '/paperflow/editor/' in production web builds
+    scope: base,
+    start_url: base,
+  },
   workbox: {
-    globPatterns: ['**/*.{js,css,html,ico,png,svg,woff2}'],
+    maximumFileSizeToCacheInBytes: 6 * 1024 * 1024,
+    globPatterns: [
+      '**/*.{js,css,html,ico,png,svg,woff2}',
+      'tesseract/lang-data/eng.traineddata.gz',
+    ],
+    globIgnores: [
+      'pdfjs/**',
+      'tesseract/core/tesseract-core.wasm.js',
+      'tesseract/core/tesseract-core-simd.wasm.js',
+      'tesseract/core/tesseract-core-relaxedsimd.wasm.js',
+    ],
+    navigateFallback: `${base}index.html`,
     runtimeCaching: [
-      // ... caching rules
+      // paperflow-pdfjs-v1, paperflow-tesseract-v1, static, images, fonts, pdfs, api
     ],
   },
 })

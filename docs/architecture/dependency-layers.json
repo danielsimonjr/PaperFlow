@@ -3907,6 +3907,30 @@
               "BrowserRouter",
               "HashRouter"
             ]
+          },
+          {
+            "package": "@fontsource/inter/400.css",
+            "imports": []
+          },
+          {
+            "package": "@fontsource/inter/500.css",
+            "imports": []
+          },
+          {
+            "package": "@fontsource/inter/600.css",
+            "imports": []
+          },
+          {
+            "package": "@fontsource/inter/700.css",
+            "imports": []
+          },
+          {
+            "package": "@fontsource/caveat/400.css",
+            "imports": []
+          },
+          {
+            "package": "@fontsource/caveat/700.css",
+            "imports": []
           }
         ],
         "nodeDependencies": [],
@@ -7253,6 +7277,507 @@
           "RequiredIndicator"
         ]
       },
+      "src/components/fourjs/EditorInspector.tsx": {
+        "description": "Props for the collapsible right-hand `EditorInspector` panel.",
+        "externalDependencies": [
+          {
+            "package": "react",
+            "imports": [
+              "useCallback",
+              "useEffect",
+              "useMemo",
+              "useRef",
+              "useState"
+            ]
+          },
+          {
+            "package": "lucide-react",
+            "imports": [
+              "Code2",
+              "FileText",
+              "History",
+              "Redo2",
+              "SlidersHorizontal",
+              "Trash2",
+              "Undo2",
+              "X"
+            ]
+          },
+          {
+            "package": "@fourjs/ui",
+            "imports": [
+              "Slider",
+              "BrowserView"
+            ]
+          },
+          {
+            "package": "@components/editor/TextProperties",
+            "imports": [
+              "TextProperties"
+            ]
+          },
+          {
+            "package": "@components/annotations/SelectionPopup",
+            "imports": [
+              "HIGHLIGHT_COLORS"
+            ]
+          },
+          {
+            "package": "@components/annotations/drawingColors",
+            "imports": [
+              "DRAWING_COLORS"
+            ]
+          },
+          {
+            "package": "@stores/annotationStore",
+            "imports": [
+              "useAnnotationStore"
+            ]
+          },
+          {
+            "package": "@stores/documentStore",
+            "imports": [
+              "useDocumentStore"
+            ]
+          },
+          {
+            "package": "@stores/ocrStore",
+            "imports": [
+              "useOCRStore"
+            ]
+          },
+          {
+            "package": "@stores/textStore",
+            "imports": [
+              "useTextStore"
+            ]
+          },
+          {
+            "package": "@stores/uiStore",
+            "imports": [
+              "useUIStore"
+            ]
+          },
+          {
+            "package": "@lib/fourjs/units",
+            "imports": [
+              "formatPdfLength",
+              "formatPdfPageDimensions",
+              "PdfDisplayUnit"
+            ]
+          },
+          {
+            "package": "@lib/fourjs/editorSession",
+            "imports": [
+              "usePaperFlowEditorSession"
+            ]
+          },
+          {
+            "package": "@lib/fourjs/events",
+            "imports": [
+              "notify",
+              "paperflowEvents",
+              "CodeEditorModalMode",
+              "InspectorTab"
+            ]
+          },
+          {
+            "package": "@utils/cn",
+            "imports": [
+              "cn"
+            ]
+          }
+        ],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "./FourOptionGroup",
+            "imports": [
+              "FourOptionGroup",
+              "FourOptionItem"
+            ]
+          },
+          {
+            "file": "./FourUIHost",
+            "imports": [
+              "FourUIHost"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "EditorInspector"
+        ],
+        "interfaces": [
+          "EditorInspectorProps"
+        ],
+        "functions": [
+          "EditorInspector"
+        ]
+      },
+      "src/components/fourjs/FourCodeEditorModal.tsx": {
+        "description": "Props for `FourCodeEditorModal`.",
+        "externalDependencies": [
+          {
+            "package": "react",
+            "imports": [
+              "useCallback",
+              "useEffect",
+              "useMemo",
+              "useRef",
+              "useState"
+            ]
+          },
+          {
+            "package": "lucide-react",
+            "imports": [
+              "Check",
+              "Code2",
+              "Copy",
+              "X"
+            ]
+          },
+          {
+            "package": "@fourjs/ui/editor",
+            "imports": [
+              "createEditor",
+              "getDefaultThemeService",
+              "CodeEditor"
+            ]
+          },
+          {
+            "package": "@stores/annotationStore",
+            "imports": [
+              "useAnnotationStore"
+            ]
+          },
+          {
+            "package": "@stores/documentStore",
+            "imports": [
+              "useDocumentStore"
+            ]
+          },
+          {
+            "package": "@stores/ocrStore",
+            "imports": [
+              "useOCRStore"
+            ]
+          },
+          {
+            "package": "@stores/uiStore",
+            "imports": [
+              "useUIStore"
+            ]
+          },
+          {
+            "package": "@lib/fourjs/events",
+            "imports": [
+              "notify",
+              "paperflowEvents",
+              "CodeEditorModalMode"
+            ]
+          }
+        ],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "./FourOptionGroup",
+            "imports": [
+              "FourOptionGroup",
+              "FourOptionItem"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "FourCodeEditorModal"
+        ],
+        "interfaces": [
+          "FourCodeEditorModalProps"
+        ],
+        "functions": [
+          "FourCodeEditorModal"
+        ]
+      },
+      "src/components/fourjs/FourCommandPalette.tsx": {
+        "description": "Props for `FourCommandPalette`.",
+        "externalDependencies": [
+          {
+            "package": "react",
+            "imports": [
+              "useCallback",
+              "useEffect",
+              "useMemo",
+              "useRef",
+              "useState"
+            ]
+          },
+          {
+            "package": "lucide-react",
+            "imports": [
+              "Command",
+              "Search",
+              "X"
+            ]
+          },
+          {
+            "package": "@fourjs/ui/editor",
+            "imports": [
+              "CommandPaletteItem"
+            ]
+          },
+          {
+            "package": "@lib/fourjs/commands",
+            "imports": [
+              "PaperFlowCommandRegistry"
+            ]
+          },
+          {
+            "package": "@utils/cn",
+            "imports": [
+              "cn"
+            ]
+          }
+        ],
+        "nodeDependencies": [],
+        "internalDependencies": [],
+        "workspaceDependencies": [],
+        "exports": [
+          "FourCommandPalette"
+        ],
+        "interfaces": [
+          "FourCommandPaletteProps"
+        ],
+        "functions": [
+          "FourCommandPalette"
+        ]
+      },
+      "src/components/fourjs/FourNotificationHost.tsx": {
+        "description": "Props for `FourNotificationHost`.",
+        "externalDependencies": [
+          {
+            "package": "react",
+            "imports": [
+              "useCallback",
+              "useEffect",
+              "useMemo",
+              "useRef"
+            ]
+          },
+          {
+            "package": "@fourjs/ui",
+            "imports": [
+              "MessageBoard",
+              "BoardMessage",
+              "BrowserElement",
+              "BrowserView",
+              "UIWidget"
+            ]
+          },
+          {
+            "package": "@lib/fourjs/events",
+            "imports": [
+              "paperflowEvents",
+              "NotificationTone"
+            ]
+          }
+        ],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "./FourUIHost",
+            "imports": [
+              "FourUIHost"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "FourNotificationHost"
+        ],
+        "interfaces": [
+          "FourNotificationHostProps"
+        ],
+        "functions": [
+          "FourNotificationHost"
+        ]
+      },
+      "src/components/fourjs/FourOptionGroup.tsx": {
+        "description": "Single option entry displayed inside `FourOptionGroup`.",
+        "externalDependencies": [
+          {
+            "package": "react",
+            "imports": [
+              "useCallback",
+              "useEffect",
+              "useMemo",
+              "useRef",
+              "useState"
+            ]
+          },
+          {
+            "package": "@fourjs/ui",
+            "imports": [
+              "OptionGroup",
+              "BrowserElement",
+              "BrowserView",
+              "UIWidget"
+            ]
+          },
+          {
+            "package": "@utils/cn",
+            "imports": [
+              "cn"
+            ]
+          }
+        ],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "./FourUIHost",
+            "imports": [
+              "FourUIHost"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "FourOptionGroup"
+        ],
+        "interfaces": [
+          "FourOptionItem",
+          "FourOptionGroupProps"
+        ],
+        "functions": [
+          "FourOptionGroup"
+        ]
+      },
+      "src/components/fourjs/FourUIHost.tsx": {
+        "description": "Ensures the scoped `@fourjs/ui` default stylesheet (`uiTheme`) is injected once",
+        "externalDependencies": [
+          {
+            "package": "react",
+            "imports": [
+              "useEffect",
+              "useRef"
+            ]
+          },
+          {
+            "package": "@fourjs/ui",
+            "imports": [
+              "mountUI",
+              "uiTheme",
+              "BrowserOptions",
+              "BrowserView",
+              "UIWidget"
+            ]
+          }
+        ],
+        "nodeDependencies": [],
+        "internalDependencies": [],
+        "workspaceDependencies": [],
+        "exports": [
+          "ensureFourUIStyles",
+          "FourUIHost"
+        ],
+        "interfaces": [
+          "FourUIHostProps"
+        ],
+        "functions": [
+          "ensureFourUIStyles",
+          "FourUIHost"
+        ]
+      },
+      "src/components/fourjs/index.ts": {
+        "description": "Package entry point for fourjs (re-exports 14 symbols)",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "./FourUIHost",
+            "imports": [
+              "FourUIHost",
+              "ensureFourUIStyles",
+              "FourUIHostProps"
+            ],
+            "reExport": true
+          },
+          {
+            "file": "./FourOptionGroup",
+            "imports": [
+              "FourOptionGroup",
+              "FourOptionGroupProps",
+              "FourOptionItem"
+            ],
+            "reExport": true
+          },
+          {
+            "file": "./FourNotificationHost",
+            "imports": [
+              "FourNotificationHost",
+              "FourNotificationHostProps"
+            ],
+            "reExport": true
+          },
+          {
+            "file": "./FourCommandPalette",
+            "imports": [
+              "FourCommandPalette",
+              "FourCommandPaletteProps"
+            ],
+            "reExport": true
+          },
+          {
+            "file": "./EditorInspector",
+            "imports": [
+              "EditorInspector",
+              "EditorInspectorProps"
+            ],
+            "reExport": true
+          },
+          {
+            "file": "./FourCodeEditorModal",
+            "imports": [
+              "FourCodeEditorModal",
+              "FourCodeEditorModalProps"
+            ],
+            "reExport": true
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "FourUIHost",
+          "ensureFourUIStyles",
+          "FourUIHostProps",
+          "FourOptionGroup",
+          "FourOptionGroupProps",
+          "FourOptionItem",
+          "FourNotificationHost",
+          "FourNotificationHostProps",
+          "FourCommandPalette",
+          "FourCommandPaletteProps",
+          "EditorInspector",
+          "EditorInspectorProps",
+          "FourCodeEditorModal",
+          "FourCodeEditorModalProps"
+        ],
+        "reExported": [
+          "FourUIHost",
+          "ensureFourUIStyles",
+          "FourUIHostProps",
+          "FourOptionGroup",
+          "FourOptionGroupProps",
+          "FourOptionItem",
+          "FourNotificationHost",
+          "FourNotificationHostProps",
+          "FourCommandPalette",
+          "FourCommandPaletteProps",
+          "EditorInspector",
+          "EditorInspectorProps",
+          "FourCodeEditorModal",
+          "FourCodeEditorModalProps"
+        ]
+      },
       "src/components/help/KeyboardShortcutsDialog.tsx": {
         "description": "Keyboard Shortcuts Dialog",
         "externalDependencies": [
@@ -7443,26 +7968,29 @@
         ]
       },
       "src/components/layout/Header.tsx": {
-        "description": "The top bar has the PaperFlow home link and the open file name.",
+        "description": "Optional shell callbacks for the top `Header` bar.",
         "externalDependencies": [
           {
             "package": "react",
             "imports": [
+              "useCallback",
               "useState"
             ]
           },
           {
             "package": "lucide-react",
             "imports": [
-              "FileUp",
-              "Save",
+              "Command",
               "Download",
-              "Settings",
-              "Printer",
+              "FileUp",
               "Image",
-              "Minimize2",
+              "Link",
               "Mail",
-              "Link"
+              "Minimize2",
+              "PanelRight",
+              "Printer",
+              "Save",
+              "Settings"
             ]
           },
           {
@@ -7490,6 +8018,24 @@
             ]
           },
           {
+            "package": "@stores/annotationStore",
+            "imports": [
+              "useAnnotationStore"
+            ]
+          },
+          {
+            "package": "@stores/formStore",
+            "imports": [
+              "useFormStore"
+            ]
+          },
+          {
+            "package": "@hooks/useFileSystem",
+            "imports": [
+              "useFileSystem"
+            ]
+          },
+          {
             "package": "@components/export/ImageExportDialog",
             "imports": [
               "ImageExportDialog"
@@ -7508,6 +8054,12 @@
             ]
           },
           {
+            "package": "@lib/export/pdfExport",
+            "imports": [
+              "exportPdf"
+            ]
+          },
+          {
             "package": "@lib/share/emailShare",
             "imports": [
               "openEmailWithDocument"
@@ -7519,6 +8071,19 @@
               "copyLinkToClipboard",
               "isDocumentFromUrl"
             ]
+          },
+          {
+            "package": "@lib/fourjs/events",
+            "imports": [
+              "notify",
+              "paperflowEvents"
+            ]
+          },
+          {
+            "package": "@utils/cn",
+            "imports": [
+              "cn"
+            ]
           }
         ],
         "nodeDependencies": [],
@@ -7526,6 +8091,9 @@
         "workspaceDependencies": [],
         "exports": [
           "Header"
+        ],
+        "interfaces": [
+          "HeaderProps"
         ],
         "functions": [
           "Header"
@@ -7584,11 +8152,12 @@
         ]
       },
       "src/components/layout/Sidebar.tsx": {
-        "description": "The collapsible side panel contains page thumbnails, an outline, and an annotations tab.",
+        "description": "Collapsible left sidebar with `@fourjs/ui` `OptionGroup` tabs for page thumbnails,",
         "externalDependencies": [
           {
             "package": "react",
             "imports": [
+              "useCallback",
               "useState"
             ]
           },
@@ -7596,10 +8165,7 @@
             "package": "lucide-react",
             "imports": [
               "ChevronLeft",
-              "ChevronRight",
-              "Layers",
-              "Bookmark",
-              "FileText"
+              "ChevronRight"
             ]
           },
           {
@@ -7612,6 +8178,37 @@
             "package": "@components/sidebar/OutlinePanel",
             "imports": [
               "OutlinePanel"
+            ]
+          },
+          {
+            "package": "@components/fourjs/FourOptionGroup",
+            "imports": [
+              "FourOptionGroup",
+              "FourOptionItem"
+            ]
+          },
+          {
+            "package": "@stores/annotationStore",
+            "imports": [
+              "useAnnotationStore"
+            ]
+          },
+          {
+            "package": "@stores/documentStore",
+            "imports": [
+              "useDocumentStore"
+            ]
+          },
+          {
+            "package": "@stores/uiStore",
+            "imports": [
+              "useUIStore"
+            ]
+          },
+          {
+            "package": "@lib/fourjs/events",
+            "imports": [
+              "paperflowEvents"
             ]
           },
           {
@@ -7669,7 +8266,7 @@
         ]
       },
       "src/components/layout/Toolbar.tsx": {
-        "description": "The main editing toolbar has tool buttons, export and import, and view, page and zoom controls.",
+        "description": "The main editing toolbar has tool buttons, signature, OCR, code/JSON inspector,",
         "externalDependencies": [
           {
             "package": "react",
@@ -7680,20 +8277,22 @@
           {
             "package": "lucide-react",
             "imports": [
-              "Highlighter",
-              "StickyNote",
-              "Pencil",
-              "Type",
-              "Hand",
-              "MousePointer",
-              "Square",
-              "Circle",
               "ArrowRight",
-              "Minus",
-              "Underline",
-              "Strikethrough",
+              "Circle",
+              "Code2",
               "FileDown",
-              "PenLine"
+              "Hand",
+              "Highlighter",
+              "Minus",
+              "MousePointer",
+              "Pencil",
+              "PenLine",
+              "ScanText",
+              "Square",
+              "StickyNote",
+              "Strikethrough",
+              "Type",
+              "Underline"
             ]
           },
           {
@@ -7750,6 +8349,12 @@
             "package": "@hooks/useAnnotationShortcuts",
             "imports": [
               "useAnnotationShortcuts"
+            ]
+          },
+          {
+            "package": "@lib/fourjs/events",
+            "imports": [
+              "paperflowEvents"
             ]
           },
           {
@@ -17888,6 +18493,323 @@
           "generateXFDFWithAnnotations"
         ]
       },
+      "src/lib/fourjs/commands.ts": {
+        "description": "Callback handlers invoked by PaperFlow's fourJS command palette actions.",
+        "externalDependencies": [
+          {
+            "package": "@fourjs/core",
+            "imports": [
+              "disposeAll",
+              "Disposable"
+            ]
+          },
+          {
+            "package": "@fourjs/ui/editor",
+            "imports": [
+              "ActionRegistry",
+              "CommandPaletteModel",
+              "CommandRegistry",
+              "ContextKeyService",
+              "KeyCode",
+              "KeyMod",
+              "KeybindingService",
+              "CommandPaletteItem",
+              "IActionDescriptor"
+            ]
+          }
+        ],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "./events",
+            "imports": [
+              "paperflowEvents"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "PaperFlowCommandRegistry",
+          "createPaperFlowCommands"
+        ],
+        "classes": [
+          "PaperFlowCommandRegistry"
+        ],
+        "interfaces": [
+          "PaperFlowCommandHandlers"
+        ],
+        "functions": [
+          "createPaperFlowCommands"
+        ]
+      },
+      "src/lib/fourjs/editorSession.ts": {
+        "description": "Immutable document and viewport settings tracked inside the fourJS editor session.",
+        "externalDependencies": [
+          {
+            "package": "react",
+            "imports": [
+              "useCallback",
+              "useEffect",
+              "useSyncExternalStore"
+            ]
+          },
+          {
+            "package": "@fourjs/core",
+            "imports": [
+              "disposeAll",
+              "Disposable"
+            ]
+          },
+          {
+            "package": "@fourjs/ui/editor",
+            "imports": [
+              "SceneEditorSession",
+              "IEvent",
+              "SceneEditorProject",
+              "SceneEditorSnapshot"
+            ]
+          },
+          {
+            "package": "@stores/annotationStore",
+            "imports": [
+              "useAnnotationStore"
+            ]
+          },
+          {
+            "package": "@stores/documentStore",
+            "imports": [
+              "useDocumentStore"
+            ]
+          },
+          {
+            "package": "@stores/uiStore",
+            "imports": [
+              "useUIStore"
+            ]
+          }
+        ],
+        "nodeDependencies": [],
+        "internalDependencies": [],
+        "workspaceDependencies": [],
+        "exports": [
+          "toPaperFlowAnnotationItem",
+          "PaperFlowEditorSession",
+          "createPaperFlowEditorSession",
+          "getSharedPaperFlowEditorSession",
+          "resetSharedPaperFlowEditorSession",
+          "usePaperFlowEditorSession"
+        ],
+        "classes": [
+          "PaperFlowEditorSession"
+        ],
+        "interfaces": [
+          "PaperFlowDocumentSettings",
+          "PaperFlowAnnotationItem",
+          "PaperFlowEditorSessionOptions",
+          "PaperFlowEditorSessionView",
+          "UsePaperFlowEditorSessionResult"
+        ],
+        "functions": [
+          "toPaperFlowAnnotationItem",
+          "createPaperFlowEditorSession",
+          "getSharedPaperFlowEditorSession",
+          "resetSharedPaperFlowEditorSession",
+          "usePaperFlowEditorSession"
+        ]
+      },
+      "src/lib/fourjs/events.ts": {
+        "description": "Visual tone for user-facing notifications routed through the PaperFlow event bus.",
+        "externalDependencies": [
+          {
+            "package": "@fourjs/core",
+            "imports": [
+              "EventEmitter",
+              "FourError",
+              "disposeAll",
+              "Disposable",
+              "EventListener",
+              "Unsubscribe"
+            ]
+          }
+        ],
+        "nodeDependencies": [],
+        "internalDependencies": [],
+        "workspaceDependencies": [],
+        "exports": [
+          "PaperFlowEventBus",
+          "paperflowEvents",
+          "notify"
+        ],
+        "classes": [
+          "PaperFlowEventBus"
+        ],
+        "interfaces": [
+          "PaperFlowEventMap"
+        ],
+        "functions": [
+          "notify"
+        ],
+        "constants": [
+          "paperflowEvents"
+        ]
+      },
+      "src/lib/fourjs/index.ts": {
+        "description": "Package entry point for fourjs (re-exports 28 symbols)",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "./events",
+            "imports": [
+              "PaperFlowEventBus",
+              "notify",
+              "paperflowEvents",
+              "CodeEditorModalMode",
+              "InspectorTab",
+              "NotificationTone",
+              "PaperFlowEventMap"
+            ],
+            "reExport": true
+          },
+          {
+            "file": "./units",
+            "imports": [
+              "PDF_POINT_TO_METERS",
+              "convertPdfPoints",
+              "createPdfUnitSystem",
+              "formatPdfLength",
+              "formatPdfPageDimensions",
+              "toFourLengthUnit",
+              "PdfDisplayUnit"
+            ],
+            "reExport": true
+          },
+          {
+            "file": "./editorSession",
+            "imports": [
+              "PaperFlowEditorSession",
+              "createPaperFlowEditorSession",
+              "getSharedPaperFlowEditorSession",
+              "resetSharedPaperFlowEditorSession",
+              "toPaperFlowAnnotationItem",
+              "usePaperFlowEditorSession",
+              "PaperFlowAnnotationItem",
+              "PaperFlowDocumentSettings",
+              "PaperFlowEditorSessionOptions",
+              "PaperFlowEditorSessionView",
+              "UsePaperFlowEditorSessionResult"
+            ],
+            "reExport": true
+          },
+          {
+            "file": "./commands",
+            "imports": [
+              "PaperFlowCommandRegistry",
+              "createPaperFlowCommands",
+              "PaperFlowCommandHandlers"
+            ],
+            "reExport": true
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "PaperFlowEventBus",
+          "notify",
+          "paperflowEvents",
+          "CodeEditorModalMode",
+          "InspectorTab",
+          "NotificationTone",
+          "PaperFlowEventMap",
+          "PDF_POINT_TO_METERS",
+          "convertPdfPoints",
+          "createPdfUnitSystem",
+          "formatPdfLength",
+          "formatPdfPageDimensions",
+          "toFourLengthUnit",
+          "PdfDisplayUnit",
+          "PaperFlowEditorSession",
+          "createPaperFlowEditorSession",
+          "getSharedPaperFlowEditorSession",
+          "resetSharedPaperFlowEditorSession",
+          "toPaperFlowAnnotationItem",
+          "usePaperFlowEditorSession",
+          "PaperFlowAnnotationItem",
+          "PaperFlowDocumentSettings",
+          "PaperFlowEditorSessionOptions",
+          "PaperFlowEditorSessionView",
+          "UsePaperFlowEditorSessionResult",
+          "PaperFlowCommandRegistry",
+          "createPaperFlowCommands",
+          "PaperFlowCommandHandlers"
+        ],
+        "reExported": [
+          "PaperFlowEventBus",
+          "notify",
+          "paperflowEvents",
+          "CodeEditorModalMode",
+          "InspectorTab",
+          "NotificationTone",
+          "PaperFlowEventMap",
+          "PDF_POINT_TO_METERS",
+          "convertPdfPoints",
+          "createPdfUnitSystem",
+          "formatPdfLength",
+          "formatPdfPageDimensions",
+          "toFourLengthUnit",
+          "PdfDisplayUnit",
+          "PaperFlowEditorSession",
+          "createPaperFlowEditorSession",
+          "getSharedPaperFlowEditorSession",
+          "resetSharedPaperFlowEditorSession",
+          "toPaperFlowAnnotationItem",
+          "usePaperFlowEditorSession",
+          "PaperFlowAnnotationItem",
+          "PaperFlowDocumentSettings",
+          "PaperFlowEditorSessionOptions",
+          "PaperFlowEditorSessionView",
+          "UsePaperFlowEditorSessionResult",
+          "PaperFlowCommandRegistry",
+          "createPaperFlowCommands",
+          "PaperFlowCommandHandlers"
+        ]
+      },
+      "src/lib/fourjs/units.ts": {
+        "description": "Exact SI length of one PDF typographic point (`1 pt = 1/72 in = 0.0254 / 72 m`).",
+        "externalDependencies": [
+          {
+            "package": "@fourjs/core",
+            "imports": [
+              "formatLength",
+              "lengthToDisplay",
+              "resolveUnitSystem",
+              "worldLengthToMeters",
+              "LengthUnit",
+              "UnitSystem"
+            ]
+          }
+        ],
+        "nodeDependencies": [],
+        "internalDependencies": [],
+        "workspaceDependencies": [],
+        "exports": [
+          "PDF_POINT_TO_METERS",
+          "toFourLengthUnit",
+          "createPdfUnitSystem",
+          "convertPdfPoints",
+          "formatPdfLength",
+          "formatPdfPageDimensions"
+        ],
+        "functions": [
+          "toFourLengthUnit",
+          "createPdfUnitSystem",
+          "convertPdfPoints",
+          "formatPdfLength",
+          "formatPdfPageDimensions"
+        ],
+        "constants": [
+          "PDF_POINT_TO_METERS"
+        ]
+      },
       "src/lib/kiosk/kioskMode.ts": {
         "description": "Kiosk Mode Module (Sprint 24)",
         "externalDependencies": [],
@@ -18779,6 +19701,12 @@
             "imports": [
               "default"
             ]
+          },
+          {
+            "package": "@lib/offline/offlineAssets",
+            "imports": [
+              "getTesseractAssetConfig"
+            ]
           }
         ],
         "nodeDependencies": [],
@@ -19002,6 +19930,28 @@
           "splitDeltaIntoChunks",
           "applyDeltaChunks",
           "calculateSavings"
+        ]
+      },
+      "src/lib/offline/offlineAssets.ts": {
+        "description": "Offline Runtime Asset URL Resolution",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [],
+        "workspaceDependencies": [],
+        "exports": [
+          "resolveAssetBaseUrl",
+          "getPdfJsAssetConfig",
+          "getTesseractAssetConfig"
+        ],
+        "interfaces": [
+          "AssetResolutionOptions",
+          "PdfJsAssetConfig",
+          "TesseractAssetConfig"
+        ],
+        "functions": [
+          "resolveAssetBaseUrl",
+          "getPdfJsAssetConfig",
+          "getTesseractAssetConfig"
         ]
       },
       "src/lib/offline/offlineAvailability.ts": {
@@ -19407,6 +20357,24 @@
             "package": "pdfjs-dist",
             "imports": [
               "*"
+            ]
+          },
+          {
+            "package": "@fourjs/core",
+            "imports": [
+              "Disposable"
+            ]
+          },
+          {
+            "package": "@lib/fourjs/events",
+            "imports": [
+              "paperflowEvents"
+            ]
+          },
+          {
+            "package": "@lib/offline/offlineAssets",
+            "imports": [
+              "getPdfJsAssetConfig"
             ]
           }
         ],
@@ -20043,6 +21011,12 @@
               "OEM",
               "PSM",
               "Page"
+            ]
+          },
+          {
+            "package": "@lib/offline/offlineAssets",
+            "imports": [
+              "getTesseractAssetConfig"
             ]
           }
         ],
@@ -21024,14 +21998,16 @@
     },
     "pages": {
       "src/pages/Editor.tsx": {
-        "description": "Render the editor page for the open PDF, with the toolbar, sidebar and search of the page.",
+        "description": "Render the unified fourJS-backed editor shell for the open PDF: Header, Toolbar,",
         "externalDependencies": [
           {
             "package": "react",
             "imports": [
+              "useCallback",
               "useEffect",
-              "useState",
-              "useCallback"
+              "useMemo",
+              "useRef",
+              "useState"
             ]
           },
           {
@@ -21077,6 +22053,39 @@
             ]
           },
           {
+            "package": "@components/ocr/OCRDialog",
+            "imports": [
+              "OCRDialog"
+            ]
+          },
+          {
+            "package": "@components/export/ImageExportDialog",
+            "imports": [
+              "ImageExportDialog"
+            ]
+          },
+          {
+            "package": "@components/export/CompressDialog",
+            "imports": [
+              "CompressDialog"
+            ]
+          },
+          {
+            "package": "@components/print/PrintDialog",
+            "imports": [
+              "PrintDialog"
+            ]
+          },
+          {
+            "package": "@components/fourjs",
+            "imports": [
+              "EditorInspector",
+              "FourCodeEditorModal",
+              "FourCommandPalette",
+              "FourNotificationHost"
+            ]
+          },
+          {
             "package": "@hooks/useFileSystem",
             "imports": [
               "useFileSystem"
@@ -21101,9 +22110,45 @@
             ]
           },
           {
+            "package": "@stores/annotationStore",
+            "imports": [
+              "useAnnotationStore"
+            ]
+          },
+          {
             "package": "@stores/documentStore",
             "imports": [
               "useDocumentStore"
+            ]
+          },
+          {
+            "package": "@stores/signatureStore",
+            "imports": [
+              "useSignatureStore"
+            ]
+          },
+          {
+            "package": "@stores/uiStore",
+            "imports": [
+              "useUIStore",
+              "EditorTool"
+            ]
+          },
+          {
+            "package": "@lib/export/pdfExport",
+            "imports": [
+              "exportPdf"
+            ]
+          },
+          {
+            "package": "@lib/fourjs",
+            "imports": [
+              "createPaperFlowCommands",
+              "notify",
+              "paperflowEvents",
+              "usePaperFlowEditorSession",
+              "CodeEditorModalMode",
+              "InspectorTab"
             ]
           }
         ],
@@ -23210,6 +24255,13 @@
         "src/components/forms/designer/FormDesigner.tsx",
         "src/components/forms/designer/index.ts",
         "src/components/forms/index.ts",
+        "src/components/fourjs/EditorInspector.tsx",
+        "src/components/fourjs/FourCodeEditorModal.tsx",
+        "src/components/fourjs/FourCommandPalette.tsx",
+        "src/components/fourjs/FourNotificationHost.tsx",
+        "src/components/fourjs/FourOptionGroup.tsx",
+        "src/components/fourjs/FourUIHost.tsx",
+        "src/components/fourjs/index.ts",
         "src/components/help/KeyboardShortcutsDialog.tsx",
         "src/components/home/RecentFiles.tsx",
         "src/components/kiosk/KioskHeader.tsx",
@@ -23466,6 +24518,11 @@
         "src/lib/forms/index.ts",
         "src/lib/forms/validation.ts",
         "src/lib/forms/xfdfExport.ts",
+        "src/lib/fourjs/commands.ts",
+        "src/lib/fourjs/editorSession.ts",
+        "src/lib/fourjs/events.ts",
+        "src/lib/fourjs/index.ts",
+        "src/lib/fourjs/units.ts",
         "src/lib/kiosk/kioskMode.ts",
         "src/lib/lan/serviceDiscovery.ts",
         "src/lib/license/expiryHandler.ts",
@@ -23492,6 +24549,7 @@
         "src/lib/offline/backgroundSync.ts",
         "src/lib/offline/conflictResolver.ts",
         "src/lib/offline/deltaSync.ts",
+        "src/lib/offline/offlineAssets.ts",
         "src/lib/offline/offlineAvailability.ts",
         "src/lib/offline/offlineQueue.ts",
         "src/lib/offline/offlineStorage.ts",

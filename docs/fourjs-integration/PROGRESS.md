@@ -32,4 +32,8 @@ fourJS reference commit: `c238ae9` (`danielsimonjr/fourJS` `main`)
   - Added `scripts/deploy-site-editor.mjs` (`bun run deploy:site-editor`) and `.github/workflows/deploy-editor.yml` for automated GitHub Pages publishing; updated `docs/fourjs-integration/README.md`.
   - Built and mirrored the verified editor PWA into `site/paperflow/editor/` and verified `/paperflow/`, `/paperflow/editor/`, and `/paperflow/editor/editor` live in headless Playwright Chromium (0 failed requests, 0 external requests, 0 console/page errors, active SW + precached OCR/worker assets verified).
   - Added `tests/unit/offline/pwaConfig.test.ts` (194/194 test files, 2,719 passed).
-- [ ] **M5: Tests, verification, docs/architecture regeneration, CHANGELOG, and `RESULT.md`**
+- [x] **M5: Tests, verification, docs/architecture regeneration, CHANGELOG, and `RESULT.md`**
+  - Added one consolidated `CHANGELOG.md` entry under `## [Unreleased]` -> `### Changed`.
+  - Updated `README.md`, `docs/README.md`, `docs/architecture/{offline-first,electron-architecture,ARCHITECTURE,OVERVIEW}.md`, and regenerated `repo-tools` architecture maps (`bunx repo-tools map . --out=docs/architecture`).
+  - Passed all 9 verification gates: `bun install --frozen-lockfile`, `bun audit --audit-level=high` (0 high/critical), `tsc --noEmit`, `oxlint src`, `repo-tools check . --docs=docs/architecture`, `repo-tools docs check src` (1890/1890), `vitest run --maxWorkers=8` (194/194 files, 2,719 passed), `bun run build`, and `bun run electron:build-web && bun run electron:compile`.
+  - Wrote final summary to workspace root `RESULT.md`.

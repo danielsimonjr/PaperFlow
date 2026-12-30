@@ -7,11 +7,11 @@
     "`unreferencedAnywhereNotes`'s dynamic-import check (`_dynamic_import_referrers`) only sees `import(...)` calls with a LITERAL string specifier. A dynamic import built from a variable or template literal (e.g. `import(`./cmds/${name}.js`)`, a command-dispatcher pattern) is invisible to it -- 'found none' in a note means no LITERAL match was found, NOT that nothing imports the file."
   ],
   "summary": {
-    "unusedExportCount": 1295,
-    "unreferencedAnywhereCount": 544,
-    "referencedInModuleCount": 751,
+    "unusedExportCount": 1302,
+    "unreferencedAnywhereCount": 546,
+    "referencedInModuleCount": 756,
     "unclassifiedExportCount": 0,
-    "noImporterFileCount": 241
+    "noImporterFileCount": 244
   },
   "unreferencedAnywhere": {
     "electron/autoSave.ts": [
@@ -645,6 +645,10 @@
       "calculateSavings",
       "isDeltaSyncEfficient",
       "splitDeltaIntoChunks"
+    ],
+    "src/lib/offline/offlineAssets.ts": [
+      "getPdfJsAssetConfig",
+      "getTesseractAssetConfig"
     ],
     "src/lib/offline/offlineAvailability.ts": [
       "offlineAvailability"
@@ -1592,6 +1596,10 @@
       "isDeltaSyncEfficient": "Checked for a dynamic import() call with a LITERAL string specifier resolving to 'src/lib/offline/deltaSync.ts' across the whole repo and found none. This scan can only see import() calls with a literal string specifier -- a dynamic import built from a variable or template literal (e.g. import(`./cmds/${name}.js`)) is invisible to it, so 'found none' means no LITERAL match was found, NOT that nothing imports this. 'isDeltaSyncEfficient' may still be consumed via such a call. Also verify against consumption this scan cannot see at all (docs examples, published API surface, a runtime-built path/`new Worker(...)`) before deleting.",
       "splitDeltaIntoChunks": "Checked for a dynamic import() call with a LITERAL string specifier resolving to 'src/lib/offline/deltaSync.ts' across the whole repo and found none. This scan can only see import() calls with a literal string specifier -- a dynamic import built from a variable or template literal (e.g. import(`./cmds/${name}.js`)) is invisible to it, so 'found none' means no LITERAL match was found, NOT that nothing imports this. 'splitDeltaIntoChunks' may still be consumed via such a call. Also verify against consumption this scan cannot see at all (docs examples, published API surface, a runtime-built path/`new Worker(...)`) before deleting."
     },
+    "src/lib/offline/offlineAssets.ts": {
+      "getPdfJsAssetConfig": "Checked for a dynamic import() call with a LITERAL string specifier resolving to 'src/lib/offline/offlineAssets.ts' across the whole repo and found none. This scan can only see import() calls with a literal string specifier -- a dynamic import built from a variable or template literal (e.g. import(`./cmds/${name}.js`)) is invisible to it, so 'found none' means no LITERAL match was found, NOT that nothing imports this. 'getPdfJsAssetConfig' may still be consumed via such a call. Also verify against consumption this scan cannot see at all (docs examples, published API surface, a runtime-built path/`new Worker(...)`) before deleting.",
+      "getTesseractAssetConfig": "Checked for a dynamic import() call with a LITERAL string specifier resolving to 'src/lib/offline/offlineAssets.ts' across the whole repo and found none. This scan can only see import() calls with a literal string specifier -- a dynamic import built from a variable or template literal (e.g. import(`./cmds/${name}.js`)) is invisible to it, so 'found none' means no LITERAL match was found, NOT that nothing imports this. 'getTesseractAssetConfig' may still be consumed via such a call. Also verify against consumption this scan cannot see at all (docs examples, published API surface, a runtime-built path/`new Worker(...)`) before deleting."
+    },
     "src/lib/offline/offlineAvailability.ts": {
       "offlineAvailability": "Checked for a dynamic import() call with a LITERAL string specifier resolving to 'src/lib/offline/offlineAvailability.ts' across the whole repo and found none. This scan can only see import() calls with a literal string specifier -- a dynamic import built from a variable or template literal (e.g. import(`./cmds/${name}.js`)) is invisible to it, so 'found none' means no LITERAL match was found, NOT that nothing imports this. 'offlineAvailability' may still be consumed via such a call. Also verify against consumption this scan cannot see at all (docs examples, published API surface, a runtime-built path/`new Worker(...)`) before deleting."
     },
@@ -2221,6 +2229,9 @@
     "src/components/kiosk/KioskShell.tsx": [
       "KioskShell"
     ],
+    "src/components/layout/Header.tsx": [
+      "HeaderProps"
+    ],
     "src/components/layout/TitleBar.tsx": [
       "TitleBar"
     ],
@@ -2721,6 +2732,12 @@
       "estimateDeltaSize",
       "validateDeltaChunk"
     ],
+    "src/lib/offline/offlineAssets.ts": [
+      "AssetResolutionOptions",
+      "PdfJsAssetConfig",
+      "TesseractAssetConfig",
+      "resolveAssetBaseUrl"
+    ],
     "src/lib/offline/patchGenerator.ts": [
       "Patch",
       "PatchOperation",
@@ -3199,6 +3216,7 @@
     "src/components/fileWatch/WatchStatusIndicator.tsx",
     "src/components/forms/designer/index.ts",
     "src/components/forms/index.ts",
+    "src/components/fourjs/index.ts",
     "src/components/help/KeyboardShortcutsDialog.tsx",
     "src/components/home/RecentFiles.tsx",
     "src/components/kiosk/KioskShell.tsx",
@@ -3293,6 +3311,7 @@
     "src/lib/fileWatch/index.ts",
     "src/lib/fonts/index.ts",
     "src/lib/forms/index.ts",
+    "src/lib/fourjs/index.ts",
     "src/lib/kiosk/kioskMode.ts",
     "src/lib/lan/serviceDiscovery.ts",
     "src/lib/license/expiryHandler.ts",
@@ -3305,6 +3324,7 @@
     "src/lib/ocr/index.ts",
     "src/lib/offline/backgroundSync.ts",
     "src/lib/offline/conflictResolver.ts",
+    "src/lib/offline/offlineAssets.ts",
     "src/lib/offline/offlineAvailability.ts",
     "src/lib/offline/patchGenerator.ts",
     "src/lib/offline/syncEngine.ts",

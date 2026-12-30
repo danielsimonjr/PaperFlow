@@ -23,14 +23,14 @@ PaperFlow is a PDF editor. It runs as a Progressive Web Application (PWA) in a b
 
 | Item | Count |
 |------|-------|
-| Source files (file inventory) | 786 |
-| Exports (dependency graph) | 3348 |
-| Functions (dependency graph) | 1431 |
-| Classes (dependency graph) | 68 |
-| Interfaces (dependency graph) | 680 |
+| Source files (file inventory) | 806 |
+| Exports (dependency graph) | 3443 |
+| Functions (dependency graph) | 1456 |
+| Classes (dependency graph) | 71 |
+| Interfaces (dependency graph) | 698 |
 | Zustand store modules, excluding index.ts | 25 |
-| Files in src/components, including index.ts | 205 |
-| Files in src/lib, including index.ts | 171 |
+| Files in src/components, including index.ts | 212 |
+| Files in src/lib, including index.ts | 177 |
 | IPC request channels | 113 |
 | IPC event channels | 78 |
 
@@ -38,10 +38,10 @@ PaperFlow is a PDF editor. It runs as a Progressive Web Application (PWA) in a b
 
 ```
 src/
-├── components/     # 205 files in 28 folders
+├── components/     # 212 files in 29 folders (includes fourjs/ editor shell widgets)
 ├── core/           # Core feature catalog, the product boundary
 ├── stores/         # 25 Zustand store modules
-├── lib/            # 171 files in 28 folders
+├── lib/            # 177 files in 29 folders (includes fourjs/ runtime & offline asset resolver)
 ├── hooks/          # 26 hook modules
 ├── types/          # 12 files
 ├── utils/          # Utility functions
@@ -1311,8 +1311,8 @@ Check: `repo-tools check . --docs=docs/architecture`
 
 | Claim | Value | Source |
 |-------|-------|--------|
-| totalFiles | 786 | file-inventory.json |
-| totalExports | 3348 | dependency-graph.json |
-| totalFunctions | 1431 | dependency-graph.json |
-| totalClasses | 68 | dependency-graph.json |
-| totalInterfaces | 680 | dependency-graph.json |
+| totalFiles | 806 | file-inventory.json |
+| totalExports | 3443 | dependency-graph.json |
+| totalFunctions | 1456 | dependency-graph.json |
+| totalClasses | 71 | dependency-graph.json |
+| totalInterfaces | 698 | dependency-graph.json |

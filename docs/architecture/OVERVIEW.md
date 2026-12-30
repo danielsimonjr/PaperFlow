@@ -10,10 +10,10 @@ All PDF processing happens locally by default - documents never leave the user's
 
 | Metric | Value |
 |--------|-------|
-| Codebase Size | 786 source files (whole repository: `src/`, `electron/`, `tests/`, tools and configuration; see Verification) |
-| Frontend Framework | React + TypeScript |
+| Codebase Size | 806 source files (whole repository: `src/`, `electron/`, `tests/`, tools and configuration; see Verification) |
+| Frontend Framework | React + TypeScript + fourJS (`@fourjs/core`, `@fourjs/ui`, `@fourjs/ui/editor`) |
 | Desktop Framework | Electron |
-| Cloud Dependencies | Zero (optional integrations available) |
+| Cloud Dependencies | Zero (all PDF.js, Tesseract OCR, and font assets bundled locally) |
 
 ---
 
@@ -54,7 +54,8 @@ All PDF processing happens locally by default - documents never leave the user's
 |                           UI LAYER (React)                              |
 |  +------------------------------------------------------------------+  |
 |  |  Pages: Home, Viewer, Settings                                    |  |
-|  |  Components: 205 files                                            |  |
+|  |  Components: 212 files                                            |  |
+|  |    - fourjs/     fourJS inspector, command palette, code modal    |  |
 |  |    - viewer/     PDF rendering (PDFViewer, PageCanvas)            |  |
 |  |    - annotations/ Markup tools (Highlight, StickyNote, Drawing)   |  |
 |  |    - forms/      Form fields (TextField, Checkbox, Dropdown)      |  |
@@ -885,7 +886,7 @@ Check: `repo-tools check . --docs=docs/architecture`
 
 | Claim | Value | Source |
 |---|---|---|
-| totalFiles | 786 | repo-tools map (file-inventory.json, whole repository: TypeScript and JavaScript source files) |
+| totalFiles | 806 | repo-tools map (file-inventory.json, whole repository: TypeScript and JavaScript source files) |
 
 The per-folder file counts in the Directory Structure section come from the same `file-inventory.json`. They are not `repo-tools check` metrics.
 

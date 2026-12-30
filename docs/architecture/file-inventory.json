@@ -1,25 +1,25 @@
 {
-  "totalFiles": 786,
+  "totalFiles": 806,
   "byDisposition": {
     "reachable": 40,
     "build-entry": 3,
     "test-only": 2,
-    "orphan": 505,
-    "test": 218,
-    "tool": 10,
+    "orphan": 518,
+    "test": 222,
+    "tool": 13,
     "config": 8,
     "bench": 0,
     "example": 0
   },
   "byArea": {
-    "src": 550,
+    "src": 563,
     "config": 8,
-    "tools": 10,
-    "tests": 218
+    "tools": 13,
+    "tests": 222
   },
   "byPackage": {
-    "(root)": 310,
-    "paperflow": 476
+    "(root)": 317,
+    "paperflow": 489
   },
   "files": [
     {
@@ -321,14 +321,14 @@
       "package": "(root)",
       "area": "src",
       "disposition": "reachable",
-      "loc": 458
+      "loc": 460
     },
     {
       "file": "electron/main/updater.ts",
       "package": "(root)",
       "area": "src",
       "disposition": "reachable",
-      "loc": 429
+      "loc": 442
     },
     {
       "file": "electron/main/updates/differential.ts",
@@ -562,6 +562,13 @@
       "loc": 157
     },
     {
+      "file": "scripts/deploy-site-editor.mjs",
+      "package": "(root)",
+      "area": "tools",
+      "disposition": "tool",
+      "loc": 170
+    },
+    {
       "file": "scripts/dev-electron.js",
       "package": "(root)",
       "area": "tools",
@@ -602,6 +609,20 @@
       "area": "tools",
       "disposition": "tool",
       "loc": 158
+    },
+    {
+      "file": "scripts/sync-offline-assets.mjs",
+      "package": "(root)",
+      "area": "tools",
+      "disposition": "tool",
+      "loc": 110
+    },
+    {
+      "file": "scripts/vendor-fourjs.mjs",
+      "package": "(root)",
+      "area": "tools",
+      "disposition": "tool",
+      "loc": 455
     },
     {
       "file": "server/update/types.ts",
@@ -1255,6 +1276,55 @@
       "loc": 8
     },
     {
+      "file": "src/components/fourjs/EditorInspector.tsx",
+      "package": "paperflow",
+      "area": "src",
+      "disposition": "orphan",
+      "loc": 648
+    },
+    {
+      "file": "src/components/fourjs/FourCodeEditorModal.tsx",
+      "package": "paperflow",
+      "area": "src",
+      "disposition": "orphan",
+      "loc": 396
+    },
+    {
+      "file": "src/components/fourjs/FourCommandPalette.tsx",
+      "package": "paperflow",
+      "area": "src",
+      "disposition": "orphan",
+      "loc": 219
+    },
+    {
+      "file": "src/components/fourjs/FourNotificationHost.tsx",
+      "package": "paperflow",
+      "area": "src",
+      "disposition": "orphan",
+      "loc": 146
+    },
+    {
+      "file": "src/components/fourjs/FourOptionGroup.tsx",
+      "package": "paperflow",
+      "area": "src",
+      "disposition": "orphan",
+      "loc": 173
+    },
+    {
+      "file": "src/components/fourjs/FourUIHost.tsx",
+      "package": "paperflow",
+      "area": "src",
+      "disposition": "orphan",
+      "loc": 108
+    },
+    {
+      "file": "src/components/fourjs/index.ts",
+      "package": "paperflow",
+      "area": "src",
+      "disposition": "orphan",
+      "loc": 31
+    },
+    {
       "file": "src/components/help/KeyboardShortcutsDialog.tsx",
       "package": "paperflow",
       "area": "src",
@@ -1301,7 +1371,7 @@
       "package": "paperflow",
       "area": "src",
       "disposition": "orphan",
-      "loc": 145
+      "loc": 315
     },
     {
       "file": "src/components/layout/MobileToolbar.tsx",
@@ -1315,7 +1385,7 @@
       "package": "paperflow",
       "area": "src",
       "disposition": "orphan",
-      "loc": 93
+      "loc": 163
     },
     {
       "file": "src/components/layout/TitleBar.tsx",
@@ -1329,7 +1399,7 @@
       "package": "paperflow",
       "area": "src",
       "disposition": "orphan",
-      "loc": 201
+      "loc": 268
     },
     {
       "file": "src/components/lazy/index.ts",
@@ -2872,6 +2942,41 @@
       "loc": 169
     },
     {
+      "file": "src/lib/fourjs/commands.ts",
+      "package": "paperflow",
+      "area": "src",
+      "disposition": "orphan",
+      "loc": 356
+    },
+    {
+      "file": "src/lib/fourjs/editorSession.ts",
+      "package": "paperflow",
+      "area": "src",
+      "disposition": "orphan",
+      "loc": 617
+    },
+    {
+      "file": "src/lib/fourjs/events.ts",
+      "package": "paperflow",
+      "area": "src",
+      "disposition": "orphan",
+      "loc": 200
+    },
+    {
+      "file": "src/lib/fourjs/index.ts",
+      "package": "paperflow",
+      "area": "src",
+      "disposition": "orphan",
+      "loc": 39
+    },
+    {
+      "file": "src/lib/fourjs/units.ts",
+      "package": "paperflow",
+      "area": "src",
+      "disposition": "orphan",
+      "loc": 100
+    },
+    {
       "file": "src/lib/kiosk/kioskMode.ts",
       "package": "paperflow",
       "area": "src",
@@ -3016,7 +3121,7 @@
       "package": "paperflow",
       "area": "src",
       "disposition": "orphan",
-      "loc": 465
+      "loc": 468
     },
     {
       "file": "src/lib/ocr/textLayerEmbed.ts",
@@ -3052,6 +3157,13 @@
       "area": "src",
       "disposition": "orphan",
       "loc": 415
+    },
+    {
+      "file": "src/lib/offline/offlineAssets.ts",
+      "package": "paperflow",
+      "area": "src",
+      "disposition": "orphan",
+      "loc": 175
     },
     {
       "file": "src/lib/offline/offlineAvailability.ts",
@@ -3149,7 +3261,7 @@
       "package": "paperflow",
       "area": "src",
       "disposition": "orphan",
-      "loc": 232
+      "loc": 257
     },
     {
       "file": "src/lib/pdf/saver.ts",
@@ -3303,7 +3415,7 @@
       "package": "paperflow",
       "area": "src",
       "disposition": "orphan",
-      "loc": 324
+      "loc": 326
     },
     {
       "file": "src/lib/scanner/scanProfiles.ts",
@@ -3492,7 +3604,7 @@
       "package": "paperflow",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 20
+      "loc": 32
     },
     {
       "file": "src/modules/optional/OptionalModuleCommands.tsx",
@@ -3576,7 +3688,7 @@
       "package": "paperflow",
       "area": "src",
       "disposition": "orphan",
-      "loc": 112
+      "loc": 328
     },
     {
       "file": "src/pages/Home.tsx",
@@ -4080,7 +4192,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 56
+      "loc": 57
     },
     {
       "file": "tests/electron/fileHandlers.test.ts",
@@ -4157,7 +4269,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 70
+      "loc": 77
     },
     {
       "file": "tests/electron/securityGuards.test.ts",
@@ -4755,6 +4867,20 @@
       "loc": 79
     },
     {
+      "file": "tests/unit/fourjs/fourjsComponents.test.tsx",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 346
+    },
+    {
+      "file": "tests/unit/fourjs/fourjsIntegration.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 260
+    },
+    {
       "file": "tests/unit/hooks/useAnnotationShortcuts.test.ts",
       "package": "(root)",
       "area": "tests",
@@ -5336,6 +5462,20 @@
       "loc": 295
     },
     {
+      "file": "tests/unit/offline/offlineAssets.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 143
+    },
+    {
+      "file": "tests/unit/offline/pwaConfig.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 143
+    },
+    {
       "file": "tests/unit/pages/Privacy.test.tsx",
       "package": "(root)",
       "area": "tests",
@@ -5452,7 +5592,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 67
+      "loc": 68
     },
     {
       "file": "tests/unit/styles/theme.test.tsx",
@@ -5501,7 +5641,7 @@
       "package": "(root)",
       "area": "config",
       "disposition": "config",
-      "loc": 154
+      "loc": 209
     },
     {
       "file": "vite.electron.config.ts",
