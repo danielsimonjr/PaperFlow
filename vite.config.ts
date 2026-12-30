@@ -141,6 +141,7 @@ export default defineConfig({
       output: {
         manualChunks: {
           'pdf-engine': ['pdfjs-dist', 'pdf-lib'],
+          fourjs: ['@fourjs/core', '@fourjs/ui', '@fourjs/ui/editor'],
           'ui-framework': ['react', 'react-dom', 'react-router'],
           'ui-components': [
             '@radix-ui/react-dialog',

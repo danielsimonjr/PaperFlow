@@ -1,4 +1,6 @@
 import * as pdfjsLib from 'pdfjs-dist';
+import type { Disposable } from '@fourjs/core';
+import { paperflowEvents } from '@lib/fourjs/events';
 import type { PDFDocumentInfo, PDFPageInfo, PDFOutlineItem } from '@/types/pdf';
 
 // Configure worker - must be set before loading any documents
@@ -18,8 +20,9 @@ export interface RenderResult {
 
 /**
  * Loads a PDF with PDF.js, then renders its pages, reads their text and outline, and releases it.
+ * Implements `@fourjs/core`'s `Disposable` interface and emits document lifecycle events.
  */
-export class PDFRenderer {
+export class PDFRenderer implements Disposable {
   private document: pdfjsLib.PDFDocumentProxy | null = null;
   private renderTasks: Map<number, pdfjsLib.RenderTask> = new Map();
 
@@ -50,7 +53,7 @@ export class PDFRenderer {
     const metadata = await this.document.getMetadata();
     const info = metadata.info as Record<string, unknown>;
 
-    return {
+    const documentInfo: PDFDocumentInfo = {
       numPages: this.document.numPages,
       title: info?.Title as string | undefined,
       author: info?.Author as string | undefined,
@@ -59,6 +62,15 @@ export class PDFRenderer {
       creator: info?.Creator as string | undefined,
       producer: info?.Producer as string | undefined,
     };
+
+    if (!paperflowEvents.isDisposed) {
+      paperflowEvents.emit('document:loaded', {
+        numPages: documentInfo.numPages,
+        title: documentInfo.title,
+      });
+    }
+
+    return documentInfo;
   }
 
   async renderPage(
@@ -227,6 +239,16 @@ export class PDFRenderer {
     if (this.document) {
       this.document.destroy();
       this.document = null;
+      if (!paperflowEvents.isDisposed) {
+        paperflowEvents.emit('document:closed', {});
+      }
     }
+  }
+
+  /**
+   * Disposes this renderer and releases its active PDF.js document (`@fourjs/core` `Disposable`).
+   */
+  dispose(): void {
+    this.destroy();
   }
 }
