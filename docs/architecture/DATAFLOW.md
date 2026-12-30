@@ -1,7 +1,5 @@
 # Data Flow Architecture
 
-<!-- repo-map:no-verification -->
-
 This document describes how data moves through PaperFlow. It covers user actions, state management, storage and persistence.
 
 ## Table of Contents
@@ -55,10 +53,10 @@ The web build and the desktop build open a PDF through the same Open action. The
 
 ### Open Action
 
-1. The Home page Open button calls `open()` from `useFileSystem` (`src/hooks/useFileSystem.ts:46`).
-2. `open()` calls `openPdfFile()` (`src/lib/storage/fileHandler.ts:13`). The function opens the file picker with `browser-fs-access`.
+1. The Home page Open button calls `open()` from `useFileSystem` (`src/hooks/useFileSystem.ts:35`).
+2. `open()` calls `openPdfFile()` (`src/lib/storage/fileHandler.ts:20`). The function opens the file picker with `browser-fs-access`.
 3. `open()` calls `loadDocument(file)` on the document store.
-4. `loadDocument()` reads the bytes with `file.arrayBuffer()`. It then calls `loadDocumentFromArrayBuffer()` (`src/stores/documentStore.ts:52-57`).
+4. `loadDocument()` reads the bytes with `file.arrayBuffer()`. It then calls `loadDocumentFromArrayBuffer()` (`src/stores/documentStore.ts:67`).
 5. `loadDocumentFromArrayBuffer()` destroys the previous renderer. `loadDocumentFromArrayBuffer()` creates a `PDFRenderer` and loads the bytes with PDF.js.
 6. `open()` navigates to `/editor`.
 
@@ -84,7 +82,7 @@ Home page        useFileSystem       documentStore          PDFRenderer      PDF
 
 ### Open From URL
 
-The editor page reads the `url` query parameter. It calls `openFromUrl()` (`src/pages/Editor.tsx:41-46`). `openFromUrl()` (`src/hooks/useFileSystem.ts:71`) calls `fetchPdfFromUrl()` (`src/lib/storage/fileHandler.ts:74`). It then calls `loadDocumentFromArrayBuffer()`.
+The editor page reads the `url` query parameter. It calls `openFromUrl()` (`src/pages/Editor.tsx:50`). `openFromUrl()` (`src/hooks/useFileSystem.ts:76`) calls `fetchPdfFromUrl()` (`src/lib/storage/fileHandler.ts:98`). It then calls `loadDocumentFromArrayBuffer()`.
 
 ### Desktop Build
 
@@ -111,6 +109,7 @@ PDF.js loads its worker from `./pdf.worker.min.js` in the desktop build. The web
   pageCount: 0,
   currentPage: 1,
   zoom: 100,
+  zoomMode: 'manual',
   viewMode: 'single',
   isModified: false,
   isLoading: false,
@@ -138,7 +137,21 @@ PDF.js loads its worker from `./pdf.worker.min.js` in the desktop build. The web
 }
 ```
 
-The document store persists only `zoom` and `viewMode`. It writes them to localStorage under the key `paperflow-document` (`src/stores/documentStore.ts:181-185`).
+The document store persists only `zoom` and `viewMode`. It writes them to localStorage under the key `paperflow-document` ([document store](../../src/stores/documentStore.ts)).
+After a successful load, the store clears the previous document’s signature placements. Closing a document also clears the placements.
+
+### Fitting and signature placement
+
+1. [ZoomControls](../../src/components/viewer/ZoomControls.tsx) selects width or page fitting in the document store.
+2. [VirtualizedViewer](../../src/components/viewer/VirtualizedViewer.tsx) reads the page size and the available container area.
+3. Width fitting divides the available width by the total page width.
+4. Page fitting takes the smaller of the width and height ratios.
+5. The viewer passes the percentage and the active mode to `setZoom`. A `ResizeObserver` repeats the calculation on resize.
+6. [PageCanvas](../../src/components/viewer/PageCanvas.tsx) divides the percentage by 100 for the signature controls.
+7. [SignaturePlacer](../../src/components/signatures/SignaturePlacer.tsx) converts the click position into page coordinates and clamps the signature to the page.
+
+The spread layout reserves space for a blank facing page and subtracts the column gap.
+Manual zoom stops automatic fitting.
 
 ---
 
@@ -169,7 +182,7 @@ The store uses the `Annotation` interface in `src/types/index.ts:30`.
 
 The history store is one shared stack. The text store (`src/stores/textStore.ts`) and the thumbnail sidebar also push entries to it.
 
-- `addAnnotation()` and `deleteAnnotation()` call `push()`. `updateAnnotation()` does not call `push()` (`annotationStore.ts:88-94`).
+- `addAnnotation()` and `deleteAnnotation()` call `push()` (`src/stores/annotationStore.ts:77-112`). The `updateAnnotation()` action updates the array directly.
 - `push()` appends an entry to `past`. It keeps the newest 50 entries (`maxHistory`). It clears `future` (`src/stores/historyStore.ts:32-43`).
 - `undo()` calls `entry.undo()` on the last entry in `past`. It moves that entry to the start of `future` (`historyStore.ts:45-58`).
 - `redo()` calls `entry.redo()` on the first entry in `future`. It moves that entry to the end of `past` (`historyStore.ts:60-73`).
@@ -193,7 +206,7 @@ The `useFormFields` hook runs an effect when the renderer, the page count or the
 2. The hook sorts the fields with `sortFieldsByTabOrder()` (`formParser.ts:361`).
 3. The hook calls `formStore.setFields()` (`src/stores/formStore.ts`).
 4. If the file has fields, the hook calls `loadFormData(documentId)`. The document ID equals `form-` plus the file name (`useFormFields.ts:50-52`). The function `loadFormData()` resides in `src/lib/storage/formStorage.ts:81`.
-5. If saved values exist, the hook calls `formStore.importFormData()` (`formStore.ts:244`).
+5. If saved values exist, the hook calls `importFormData()` (`src/stores/formStore.ts:244`).
 
 ### Form Field Update Flow
 
@@ -266,27 +279,27 @@ The application does not write annotations or form values into the PDF file. The
 
 The autosave path works in two steps.
 
-1. `useAutoSave` calls `savePdf(fileData)` (`src/hooks/useAutoSave.ts:51`). `savePdf()` (`src/lib/pdf/saver.ts:14`) returns the bytes unchanged.
-2. The hook calls `storage.saveAutoSave()` (`src/lib/storage/indexeddb.ts:177`). It also calls `cleanupOldAutoSaves(5)`, which is defined at `indexeddb.ts:238`.
+1. `useAutoSave` calls `savePdf(fileData)` (`src/hooks/useAutoSave.ts:61`). `savePdf()` (`src/lib/pdf/saver.ts:8`) loads the original document with pdf-lib and serializes it without embedding edits.
+2. The hook calls `saveAutoSave()` (`src/lib/storage/indexeddb.ts:183`). It also calls `cleanupOldAutoSaves(5)`, which is defined at `src/lib/storage/indexeddb.ts:244`.
 
 Two save controls have no effect:
 
-- The Save button in the header (`src/components/layout/Header.tsx:64-71`) has no click handler.
-- `KEYBOARD_SHORTCUTS` (`src/constants/shortcuts.ts:8`) lists Ctrl+S as `file.save`. No module imports that constant, so the binding has no effect.
+- The Save button in the header (`src/components/layout/Header.tsx:71-77`) has no click handler.
+- `KEYBOARD_SHORTCUTS` (`src/constants/shortcuts.ts:11`) lists Ctrl+S as `file.save`. No module imports that constant, so the binding has no effect.
 
-The desktop File > Save menu item sends `menu-file-save` to the renderer (`electron/menuTemplate.ts:164`). The renderer does not subscribe to that event. The only subscriber, `useElectronMenuEvents()` (`src/hooks/usePlatform.ts:168`), has no caller.
+The desktop File > Save menu item sends `menu-file-save` to the renderer (`electron/menuTemplate.ts:164`). The renderer does not subscribe to that event. The only subscriber, `useElectronMenuEvents()` (`src/hooks/usePlatform.ts:177`), has no caller.
 
 ### Export Variants
 
 | Export | Function | Reached from |
 |--------|----------|--------------|
-| Images, one page or a ZIP of pages | `exportSinglePage()`, `exportPagesAsZip()` (`src/lib/export/imageExport.ts`) | `ImageExportDialog` (`src/components/export/ImageExportDialog.tsx:15`), rendered in `Header.tsx:134` |
-| Compressed PDF | `compressPdf()` (`src/lib/export/compressPdf.ts:44`) | `CompressDialog` (`src/components/export/CompressDialog.tsx:32`), rendered in `Header.tsx:135` |
-| Annotations as JSON | `annotationStore.exportAnnotations()` (`src/stores/annotationStore.ts:179`) | `ExportImportDialog` (`src/components/annotations/ExportImportDialog.tsx:38`), rendered in `Toolbar.tsx:169` |
+| Images, one page or a ZIP of pages | `exportSinglePage()`, `exportPagesAsZip()` (`src/lib/export/imageExport.ts`) | `ImageExportDialog` (`src/components/export/ImageExportDialog.tsx:20`), rendered in `src/components/layout/Header.tsx:140` |
+| Compressed PDF | `compressPdf()` (`src/lib/export/compressPdf.ts:48`) | `CompressDialog` (`src/components/export/CompressDialog.tsx:19`), rendered in `src/components/layout/Header.tsx:141` |
+| Annotations as JSON | `exportAnnotations()` (`src/stores/annotationStore.ts:185`) | `ExportImportDialog` (`src/components/annotations/ExportImportDialog.tsx:21`), rendered in `src/components/layout/Toolbar.tsx:192` |
 | Form data as JSON, FDF or XFDF | `downloadFormDataAs*()` (see Form Field Operations) | `FormActions`, which no page renders |
-| Flattened PDF | `flattenPdf()` (`src/lib/export/flattenPdf.ts:15`) calls `exportPdf()` (`src/lib/export/pdfExport.ts:20`) | No caller |
+| Flattened PDF | `flattenPdf()` (`src/lib/export/flattenPdf.ts:18`) calls `exportPdf()` (`src/lib/export/pdfExport.ts:29`) | No caller |
 
-Image export renders each page to a canvas with `renderPageToCanvas()` (`src/lib/export/imageExport.ts:190`). It then converts the canvas to a `Blob` with `canvasToBlob()` (`imageExport.ts:227`).
+Image export renders each page to a canvas with `renderPageToCanvas()` (`src/lib/export/imageExport.ts:200`). It then converts the canvas to a `Blob` with `canvasToBlob()` (`src/lib/export/imageExport.ts:237`).
 
 ### Desktop Save Flow
 
@@ -319,7 +332,7 @@ Channel names are constants in `electron/ipc/channels.ts`. Each value is a lower
 | `window.electron.saveFile(data)` | `saveFile` | `DIALOG_SAVE_FILE`, then `FILE_SAVE` | `electron/ipc/fileHandlers.ts` |
 | `window.electron.watchFile(path)` | `watchFile` | `WATCHER_START` | `electron/ipc/fileHandlers.ts` |
 
-No module in `src` calls `window.electron.openFile()`. In `src`, only `fileOperations.saveFile` (`src/lib/electron/ipc.ts:39`) calls `window.electron.saveFile()`, and no module calls that wrapper.
+No module in `src` calls `window.electron.openFile()`. In `src`, only the `fileOperations` method `saveFile` (`src/lib/electron/ipc.ts:39`) calls `window.electron.saveFile()`, and no module calls that wrapper.
 
 `electron/ipc/handlers.ts` calls `setupFileHandlers()`, which registers these handlers.
 
@@ -398,7 +411,7 @@ The application code defines the entry points.
 - `offlineStore` registers listeners for the browser `online` and `offline` events (`src/stores/offlineStore.ts:282-283`).
 - `useOfflineData` (`src/hooks/useOfflineData.ts`) queues writes while offline (line 222). Its hooks `useOfflineDocument()` and `useOfflineDocuments()` have no caller.
 - `useOfflineSync()` (`src/hooks/useOfflineSync.ts`) calls `syncEngine.sync()`. No module calls `useOfflineSync()`.
-- `backgroundSync.initialize()` (`src/lib/offline/backgroundSync.ts:288`) starts the queue processor and adds the `online` listener. No module calls `initialize()`.
+- The `initialize()` method (`src/lib/offline/backgroundSync.ts:288`) starts the queue processor and adds the `online` listener. No module calls `initialize()`.
 - `OfflineBanner`, `OfflineIndicator` and `ConflictDialog` (`src/components/offline/`) are not rendered by any module.
 
 ### Offline Modules
@@ -435,14 +448,14 @@ Queued items return in priority order: high, then normal, then low. Items with t
 
 ### Conflict Detection
 
-`syncEngine.sync()` (`src/lib/offline/syncEngine.ts:90`) compares each local document with its remote copy.
+The `sync()` method (`src/lib/offline/syncEngine.ts:90`) compares each local document with its remote copy.
 
 1. A different checksum and a different `modifiedAt` value make a conflict (`syncEngine.ts:259-262`). The engine adds the conflict to `result.conflicts` and to the offline store (`syncEngine.ts:275-277`). When `autoResolveConflicts` is set, the engine resolves the conflict with the default strategy instead (`syncEngine.ts:273-274`). The option defaults to false (`syncEngine.ts:72`).
 2. Otherwise, the copy with the higher `version` is saved to the other side (`syncEngine.ts:284-289`).
 
 ### Resolving Conflicts
 
-`ConflictDialog` offers four choices: Keep Local, Keep Cloud, Keep Newest and Merge Changes. Its choice calls `syncEngine.resolveConflict()` (`src/components/offline/ConflictDialog.tsx:93`).
+`ConflictDialog` offers four choices: Keep Local, Keep Cloud, Keep Newest and Merge Changes. Its choice calls `syncEngine.resolveConflict()` (`src/components/offline/ConflictDialog.tsx:105`).
 
 `conflictResolver.getRecommendedStrategy()` recommends a strategy. The function recommends the newest copy when the two copies differ by more than one hour. The function recommends a merge for annotations. The function recommends the local copy for forms. Otherwise, the function recommends manual resolution. The function only recommends. The function does not apply a strategy.
 
@@ -485,7 +498,7 @@ PaperFlow uses four kinds of cache. The thumbnail cache lives in memory. The rec
 ### Recent Files
 
 - Desktop: `electron/recentFiles.ts` keeps at most 10 entries (`MAX_RECENT_FILES`).
-- Web: `src/lib/storage/indexeddb.ts` stores recent files in the `recentFiles` object store of the `paperflow` database. The store has a `lastOpened` index (lines 42-43). The list reads that index (line 85). The web store has no size limit. The Home page calls `addRecentFile()` (`src/pages/Home.tsx:30,66`).
+- Web: `src/lib/storage/indexeddb.ts` stores recent files in the `recentFiles` object store of the `paperflow` database. The store has a `lastOpened` index (lines 42-43). The list reads that index (line 85). The web store has no size limit. The Home page calls `addRecentFile()` (`src/pages/Home.tsx:35-71`).
 
 ### Service Worker Caches
 
@@ -526,13 +539,13 @@ Errors reach the user in three ways. Store actions write the error message to an
 
 ### Store Error States
 
-`documentStore.loadDocument()` (`src/stores/documentStore.ts:52-65`):
+The document store handles errors in `loadDocument()` (`src/stores/documentStore.ts:62-75`):
 
 1. Sets `isLoading` to true and `error` to null.
 2. Reads the file and loads the document.
 3. If loading fails, sets `error` to the error message and `isLoading` to false.
 
-`useFileSystem.open()` (`src/hooks/useFileSystem.ts:46-69`) sets its own `error` field the same way. A cancelled file picker is not an error.
+The file system hook action `open()` (`src/hooks/useFileSystem.ts:51-74`) sets its own `error` field the same way. A cancelled file picker is not an error.
 
 ### Error Handling by Source
 
@@ -576,3 +589,12 @@ PaperFlow's data flow follows these principles:
 | Save | useAutoSave (editor) | documentStore | saver.ts | IndexedDB (`autoSave`) |
 | Offline | Browser online and offline events | offlineStore | queueProcessor, syncEngine | IndexedDB (`paperflow-queue`, `paperflow-offline`) |
 | IPC | window.electron (preload) | Various | - | Node.js fs (main process) |
+
+## Verification
+
+The [repository graph](dependency-graph.json) includes application code, tools, tests and configuration.
+
+| Claim | Value | Source |
+| --- | ---: | --- |
+| entryRoots | 4 | dependency-graph.json |
+| runtimeCircularDeps | 0 | dependency-graph.json |
