@@ -9,6 +9,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Run `npm run tools:deps` to refresh the architecture reports with the project version of repo-tools.
+  The documentation index links the guides, reports and Electron design notes.
+- Documented the scanner addon interfaces and the TWAIN mock data fields.
+
 - A [project website](https://danielsimonjr.com/PaperFlow/) with a searchable feature and API reference. Run `bun run docs:site` to generate the pages. The Site workflow publishes them with GitHub Pages.
 
 ### Changed

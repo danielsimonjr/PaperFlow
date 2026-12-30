@@ -12,11 +12,15 @@
 #include <string>
 #include <vector>
 
+/** Native scanner bindings for WIA on Windows. */
 namespace WiaWrapper {
 
+/** Expose the placeholder scanner through the Node.js addon interface. */
 class WiaScanner : public Napi::ObjectWrap<WiaScanner> {
 public:
+    /** Register the scanner constructor and its methods on the module exports. */
     static Napi::Object Init(Napi::Env env, Napi::Object exports);
+    /** Create a scanner instance in the uninitialized state. */
     WiaScanner(const Napi::CallbackInfo& info);
 
 private:

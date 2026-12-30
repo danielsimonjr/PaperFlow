@@ -32,8 +32,8 @@ No file under `src/` or `electron/` imports `AppLayout`.
 | Component | Props | Store hooks |
 |---|---|---|
 | `PDFViewer` | None | `useDocumentStore` |
-| `VirtualizedViewer` | `layout`, `renderer`, `pageCount`, `currentPage`, `zoom`, `onPageChange?`, `onWheel?` | `useUIStore` |
-| `PageCanvas` | `renderer`, `pageNumber`, `scale`, `onPageRendered?` | `useAnnotationStore`, `useUIStore`, `useFormStore` |
+| `VirtualizedViewer` | `layout`, `renderer`, `pageCount`, `currentPage`, `zoom`, `onPageChange?`, `onWheel?` | `useUIStore`, `useDocumentStore` |
+| `PageCanvas` | `renderer`, `pageNumber`, `scale`, `onPageRendered?` | `useAnnotationStore`, `useUIStore`, `useFormStore`, `useSignatureStore` |
 | `TextLayer` | `renderer`, `pageNumber`, `scale`, `width`, `height`, `onTextSelected?` | None |
 | `PageNavigation` | `className?` | `useDocumentStore` |
 | `ZoomControls` | `className?` | `useDocumentStore` |
@@ -403,25 +403,30 @@ The excerpts below show the state fields and some actions. Each excerpt line app
 ```typescript
 // src/stores/documentStore.ts (excerpt)
 interface DocumentState {
+  // State
   fileName: string | null;
   fileData: ArrayBuffer | null;
   documentInfo: PDFDocumentInfo | null;
   pageCount: number;
   currentPage: number;
   zoom: number;
+  zoomMode: 'manual' | 'width' | 'page';
   viewMode: 'single' | 'continuous' | 'spread';
   isModified: boolean;
   isLoading: boolean;
   error: string | null;
   renderer: PDFRenderer | null;
 
+  // Actions
   loadDocument: (file: File) => Promise<void>;
+  loadDocumentFromArrayBuffer: (data: ArrayBuffer | Uint8Array, fileName: string) => Promise<void>;
   setCurrentPage: (page: number) => void;
   nextPage: () => void;
   prevPage: () => void;
-  setZoom: (zoom: number) => void;
+  setZoom: (zoom: number, mode?: DocumentState['zoomMode']) => void;
   zoomIn: () => void;
   zoomOut: () => void;
+  resetZoom: () => void;
   fitToWidth: () => void;
   fitToPage: () => void;
   setViewMode: (mode: 'single' | 'continuous' | 'spread') => void;
@@ -724,7 +729,7 @@ electron/
 ├── ipc/                     # IPC handlers
 ├── main/                    # Main process
 ├── preload/                 # Preload scripts
-├── native/                  # Native scanner addons: ImageCapture (macOS), SANE (Linux), TWAIN and WIA (Windows)
+├── native/                  # Placeholder scanner addons: ImageCapture (macOS), SANE (Linux), TWAIN and WIA (Windows)
 ├── touchbar/                # Touch Bar manager
 ├── workers/                 # Worker threads
 └── tsconfig.json            # TypeScript configuration
@@ -743,7 +748,14 @@ The lists show the import edges that the source files declare.
 - `src/components/sidebar/ThumbnailSidebar.tsx` imports `DraggableThumbnail`, `PageContextMenu`, `MoveToDialog`, `InsertPageDialog`, `MergeDialog` and `SplitDialog`.
 - `src/components/viewer/PDFViewer.tsx` imports `VirtualizedViewer`.
 - `VirtualizedViewer` imports `PageCanvas` and `PageSkeleton`.
-- `src/components/viewer/PageCanvas.tsx` imports `TextLayer`, `AnnotationLayer`, `FormLayer`, `SelectionPopup`, `NoteTool`, `DrawingCanvas`, `RectangleTool`, `EllipseTool`, `ArrowTool` and `LineTool`.
+- `src/components/viewer/PageCanvas.tsx` imports `TextLayer`, `AnnotationLayer`, `FormLayer`, `SelectionPopup`, `NoteTool`, `DrawingCanvas`, `RectangleTool`, `EllipseTool`, `ArrowTool`, `LineTool`, `SignaturePlacer` and `SignatureResize`.
 - `src/components/lazy/index.ts` loads `SignatureModal`, `DrawingCanvas`, `ImageExportDialog`, `CompressDialog`, `PrintDialog`, `MergeDialog` and `SplitDialog` with dynamic imports.
 
-<!-- repo-map:no-verification -->
+## Verification
+
+The [repository graph](dependency-graph.json) includes application code, tools, tests and configuration.
+
+| Claim | Value | Source |
+| --- | ---: | --- |
+| totalFunctions | 1456 | dependency-graph.json |
+| totalClasses | 71 | dependency-graph.json |

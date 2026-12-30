@@ -11,11 +11,15 @@
 #include <napi.h>
 #include <string>
 
+/** Native scanner bindings for Image Capture on macOS. */
 namespace ImageCaptureWrapper {
 
+/** Expose the placeholder scanner through the Node.js addon interface. */
 class ImageCaptureScanner : public Napi::ObjectWrap<ImageCaptureScanner> {
 public:
+    /** Register the scanner constructor and its methods on the module exports. */
     static Napi::Object Init(Napi::Env env, Napi::Object exports);
+    /** Create a scanner instance in the uninitialized state. */
     ImageCaptureScanner(const Napi::CallbackInfo& info);
 
 private:

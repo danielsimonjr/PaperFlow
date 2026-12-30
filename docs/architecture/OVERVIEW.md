@@ -4,9 +4,9 @@
 
 ## What Is This?
 
-PaperFlow is a comprehensive PDF editing solution available as both a Progressive Web Application (PWA) and a native desktop application built with Electron. It provides a modern, privacy-first alternative to Adobe Acrobat with full offline capabilities.
-
-All PDF processing happens locally by default - documents never leave the user's device unless explicitly shared. The application supports advanced features including OCR text recognition, interactive form filling, digital signatures, document comparison, and high-volume batch processing.
+PaperFlow is a PDF reader for web and desktop. The React app renders pages with PDF.js.
+Electron adds a desktop shell. The [feature catalog](../../src/core/features.ts) defines the default reader and the optional modules.
+The optional modules start disabled. See the [core feature guide](../core-features.md) for their status.
 
 | Metric | Value |
 |--------|-------|
@@ -19,31 +19,17 @@ All PDF processing happens locally by default - documents never leave the user's
 
 ## Key Capabilities
 
-| Category | Feature | Description | Phase |
-|----------|---------|-------------|-------|
-| **Viewing** | PDF Rendering | PDF.js-powered rendering with continuous, single, and spread view modes | 1 |
-| **Viewing** | Navigation | Thumbnail sidebar, outline panel, text search, zoom controls | 1 |
-| **Editing** | Page Operations | Merge, split, rotate, extract, reorder, delete pages | 1 |
-| **Editing** | Text Editing | Add/edit text boxes with font customization | 1 |
-| **Annotations** | Markup | Highlights, underlines, strikethroughs, sticky notes | 1 |
-| **Annotations** | Drawing | Freehand drawing, shapes (rectangle, ellipse, arrow, line) | 1 |
-| **Annotations** | Stamps | Predefined stamps (Approved, Rejected, etc.) and custom stamps | 1 |
-| **Forms** | Form Filling | Text fields, checkboxes, radio buttons, dropdowns, dates | 1 |
-| **Forms** | Form Design | Create and edit interactive PDF form fields | 2 |
-| **Signatures** | Digital Signatures | Draw, type, or upload signatures; signature field placement | 1 |
-| **OCR** | Text Recognition | Tesseract.js-powered OCR for scanned documents | 2 |
-| **Comparison** | Document Diff | Side-by-side comparison with change highlighting | 2 |
-| **Batch** | Bulk Operations | Watermarks, headers/footers, Bates numbering, compression | 2 |
-| **Accessibility** | PDF/UA Compliance | Accessibility checking and WCAG compliance validation | 2 |
-| **Desktop** | Native File System | Direct file access, auto-save, file watching | 3 |
-| **Desktop** | System Integration | Tray icon, native menus, keyboard shortcuts, Touch Bar | 3 |
-| **Desktop** | Scanning | TWAIN/WIA/SANE scanner integration with batch scanning | 3 |
-| **Desktop** | Hardware Security | WebAuthn/FIDO2 hardware key authentication | 3 |
-| **Desktop** | Worker Threads | Parallel PDF processing for batch operations | 3 |
-| **Enterprise** | MDM/GPO | Centralized configuration via Group Policy or MDM profiles | 3 |
-| **Enterprise** | Licensing | Offline-capable hardware-bound license validation | 3 |
-| **Enterprise** | LAN Sync | Peer-to-peer document synchronization on local network | 3 |
-| **Enterprise** | Kiosk Mode | Locked-down interface for public terminals | 3 |
+| Reader task | Entry point | Responsibility |
+| --- | --- | --- |
+| Open a PDF | [File system hook](../../src/hooks/useFileSystem.ts) | Read the selected file and load the document store |
+| Read a page | [Virtualized viewer](../../src/components/viewer/VirtualizedViewer.tsx) | Select the visible pages and fit them to the viewport |
+| Mark up a page | [Page canvas](../../src/components/viewer/PageCanvas.tsx) | Display annotations and signature controls over a rendered page |
+| Place a signature | [Signature placer](../../src/components/signatures/SignaturePlacer.tsx) | Convert the click to page coordinates and constrain the placement |
+
+The [optional module catalog](../../src/core/features.ts) records current limitations.
+The scanner dialog lists sample devices. The [scanner bridge](../../electron/main/scanner/scannerBridge.ts) uses a mock scanner.
+The license module checks the format of a key. No reader feature depends on that check.
+The enterprise policy does not control settings. See the [enterprise notes](enterprise-features.md).
 
 ---
 
@@ -53,16 +39,16 @@ All PDF processing happens locally by default - documents never leave the user's
 +------------------------------------------------------------------------+
 |                           UI LAYER (React)                              |
 |  +------------------------------------------------------------------+  |
-|  |  Pages: Home, Viewer, Settings                                    |  |
+|  |  Pages: Home, Editor, Settings                                    |  |
 |  |  Components: 212 files                                            |  |
 |  |    - fourjs/     fourJS inspector, command palette, code modal    |  |
 |  |    - viewer/     PDF rendering (PDFViewer, PageCanvas)            |  |
-|  |    - annotations/ Markup tools (Highlight, StickyNote, Drawing)   |  |
+|  |    - annotations/ Markup tools (StickyNote, DrawingCanvas)        |  |
 |  |    - forms/      Form fields (TextField, Checkbox, Dropdown)      |  |
-|  |    - signatures/ Signature handling (SignaturePad, SignatureModal)|  |
-|  |    - batch/      Batch processing UI (BatchWizard, Dashboard)     |  |
+|  |    - signatures/ Place and draw (SignaturePlacer, DrawSignature)  |  |
+|  |    - batch/      Batch UI (BatchWizard, BatchDashboard)           |  |
 |  |    - offline/    Sync indicators (OfflineBanner, ConflictDialog)  |  |
-|  |  Hooks: 26 hook files (usePDF, useAnnotations, useOfflineSync)    |  |
+|  |  Hooks: 27 hook files (useSearch, useAutoSave, useOfflineSync)    |  |
 |  +------------------------------------------------------------------+  |
 +------------------------------------------------------------------------+
                                    |
@@ -83,7 +69,7 @@ All PDF processing happens locally by default - documents never leave the user's
 |  |    nativeBatchStore  - Worker thread batch processing             |  |
 |  |  Enterprise Stores:                                               |  |
 |  |    enterprisePolicyStore - MDM/GPO policy state                   |  |
-|  |    licenseStore      - License validation and feature gating      |  |
+|  |    licenseStore      - License format and storage                 |  |
 |  +------------------------------------------------------------------+  |
 +------------------------------------------------------------------------+
                                    |
@@ -103,7 +89,7 @@ All PDF processing happens locally by default - documents never leave the user's
 |  |    - Client-side OCR processing                                   |  |
 |  |    - Multi-language text recognition                              |  |
 |  |                                                                   |  |
-|  |  IndexedDB (via idb)                                              |  |
+|  |  IndexedDB                                                        |  |
 |  |    - Local document storage                                       |  |
 |  |    - Offline data persistence                                     |  |
 |  +------------------------------------------------------------------+  |
@@ -138,7 +124,9 @@ All PDF processing happens locally by default - documents never leave the user's
 
 ### PDFDocument
 
-The core document representation used throughout the application.
+The [shared types](../../src/types/index.ts) define `PDFDocument`.
+The [document store](../../src/stores/documentStore.ts) keeps the renderer, [PDF metadata](../../src/types/pdf.ts), current page and zoom mode.
+The zoom mode selects a manual scale, a fit to width or a fit to page.
 
 ```typescript
 interface PDFDocument {
@@ -147,7 +135,7 @@ interface PDFDocument {
   data: ArrayBuffer;       // Raw PDF binary data
   pageCount: number;       // Total number of pages
   currentPage: number;     // Currently displayed page (1-indexed)
-  zoom: number;            // Current zoom level (0.25 - 5.0)
+  zoom: number;            // Current zoom level
   rotation: number;        // Document rotation (0, 90, 180, 270)
   modified: boolean;       // Has unsaved changes
   createdAt: Date;         // First opened timestamp
@@ -176,7 +164,9 @@ type ViewMode = 'single' | 'continuous' | 'spread';
 
 ### Annotation
 
-All annotation types share common properties and are stored per-page.
+The [annotation types](../../src/types/annotations.ts) define `AnyAnnotation`.
+The [annotation store](../../src/stores/annotationStore.ts) keeps a list of [`Annotation` records](../../src/types/index.ts).
+`getPageAnnotations` filters the list by page index.
 
 ```typescript
 type AnyAnnotation =
@@ -266,7 +256,8 @@ interface AnnotationReply {
 
 ### FormField
 
-Interactive form field types for PDF forms.
+The [form store](../../src/stores/formStore.ts) groups [fields](../../src/types/forms.ts) by page index.
+`setFields` saves the original values for a later reset.
 
 ```typescript
 type FormField =
@@ -342,369 +333,76 @@ interface DateFormField extends BaseFormField {
 
 ## Directory Structure
 
-```
-paperflow/
-├── src/                          # Web application source
-│   ├── components/               # React components (205 files)
-│   │   ├── ui/                   # Reusable primitives
-│   │   │   ├── Button.tsx        # Button with variants
-│   │   │   ├── Dialog.tsx        # Modal dialog
-│   │   │   ├── Dropdown.tsx      # Dropdown menu
-│   │   │   ├── Tooltip.tsx       # Hover tooltips
-│   │   │   └── Skeleton.tsx      # Loading skeletons
-│   │   ├── layout/               # App shell
-│   │   │   ├── Header.tsx        # Top navigation bar
-│   │   │   ├── Sidebar.tsx       # Side panel container
-│   │   │   ├── Toolbar.tsx       # Tool selection bar
-│   │   │   └── StatusBar.tsx     # Bottom status bar
-│   │   ├── viewer/               # PDF rendering
-│   │   │   ├── PDFViewer.tsx     # Main viewer component
-│   │   │   ├── PageCanvas.tsx    # Individual page renderer
-│   │   │   ├── Thumbnails.tsx    # Page thumbnail strip
-│   │   │   └── VirtualizedViewer.tsx  # Virtualized scrolling
-│   │   ├── annotations/          # Markup tools
-│   │   │   ├── Highlight.tsx     # Text highlights
-│   │   │   ├── StickyNote.tsx    # Note annotations
-│   │   │   ├── Drawing.tsx       # Freehand drawing
-│   │   │   └── ShapeOverlay.tsx  # Shape annotations
-│   │   ├── forms/                # Form field components
-│   │   │   ├── TextField.tsx     # Text input field
-│   │   │   ├── Checkbox.tsx      # Checkbox field
-│   │   │   └── Dropdown.tsx      # Select dropdown
-│   │   ├── signatures/           # Signature handling
-│   │   │   ├── SignaturePad.tsx  # Drawing canvas
-│   │   │   └── SignatureModal.tsx # Signature dialog
-│   │   ├── editor/               # Text editing
-│   │   │   ├── TextEditor.tsx    # Rich text editor
-│   │   │   └── FontPicker.tsx    # Font selection
-│   │   ├── pages/                # Page management
-│   │   │   ├── PageManager.tsx   # Page operations UI
-│   │   │   ├── MergeDialog.tsx   # PDF merge wizard
-│   │   │   └── SplitDialog.tsx   # PDF split wizard
-│   │   ├── batch/                # Batch processing UI
-│   │   │   ├── BatchWizard.tsx   # Batch job wizard
-│   │   │   ├── BatchDashboard.tsx # Job monitoring
-│   │   │   └── TemplateManager.tsx # Saved templates
-│   │   ├── offline/              # Offline indicators
-│   │   │   ├── OfflineIndicator.tsx # Status icon
-│   │   │   ├── SyncStatusPanel.tsx  # Sync progress
-│   │   │   └── ConflictDialog.tsx   # Conflict resolution
-│   │   └── enterprise/           # Enterprise features
-│   │       ├── PolicyStatusIndicator.tsx
-│   │       └── ConfigurationViewer.tsx
-│   │
-│   ├── stores/                   # Zustand state stores (26 files)
-│   │   ├── documentStore.ts      # PDF document state
-│   │   ├── annotationStore.ts    # Annotation state
-│   │   ├── historyStore.ts       # Undo/redo
-│   │   ├── uiStore.ts            # UI state
-│   │   ├── settingsStore.ts      # User preferences
-│   │   ├── formStore.ts          # Form field state
-│   │   ├── signatureStore.ts     # Signatures
-│   │   ├── offlineStore.ts       # Offline sync
-│   │   ├── fileWatchStore.ts     # File watching
-│   │   └── nativeBatchStore.ts   # Native batch ops
-│   │
-│   ├── hooks/                    # Custom React hooks
-│   │   ├── usePDF.ts             # PDF loading/rendering
-│   │   ├── useAnnotations.ts     # Annotation operations
-│   │   ├── useTextSelection.ts   # Text selection
-│   │   ├── useOfflineSync.ts     # Offline sync
-│   │   └── useConnectionStatus.ts # Network status
-│   │
-│   ├── lib/                      # Core libraries (171 files)
-│   │   ├── pdf/                  # PDF operations
-│   │   │   ├── renderer.ts       # PDF.js wrapper
-│   │   │   ├── saver.ts          # pdf-lib save operations
-│   │   │   └── textSaver.ts      # Text layer extraction
-│   │   ├── pages/                # Page operations
-│   │   │   ├── mergePdf.ts       # PDF merging
-│   │   │   ├── splitPdf.ts       # PDF splitting
-│   │   │   └── rotate.ts         # Page rotation
-│   │   ├── forms/                # Form handling
-│   │   │   ├── formParser.ts     # Form field parsing
-│   │   │   └── validation.ts     # Field validation
-│   │   ├── storage/              # Data persistence
-│   │   │   ├── indexeddb.ts      # IndexedDB wrapper
-│   │   │   └── fileHandler.ts    # File system access
-│   │   ├── ocr/                  # OCR processing
-│   │   │   ├── ocrEngine.ts      # Tesseract.js wrapper
-│   │   │   └── imagePreprocessor.ts # Image preprocessing
-│   │   ├── offline/              # Offline support
-│   │   │   ├── syncEngine.ts     # Sync logic
-│   │   │   └── conflictResolver.ts
-│   │   └── enterprise/           # Enterprise features
-│   │       ├── gpoReader.ts      # Group Policy reader
-│   │       └── policyMerger.ts   # Policy merging
-│   │
-│   ├── types/                    # TypeScript definitions
-│   │   ├── index.ts              # Common types
-│   │   ├── pdf.ts                # PDF-related types
-│   │   ├── annotations.ts        # Annotation types
-│   │   ├── forms.ts              # Form field types
-│   │   └── electronTypes.ts      # Electron API types
-│   │
-│   ├── constants/                # Configuration
-│   │   ├── config.ts             # App config (zoom limits, etc.)
-│   │   ├── shortcuts.ts          # Keyboard shortcuts
-│   │   └── tools.ts              # Tool definitions
-│   │
-│   ├── pages/                    # Route components
-│   │   ├── Home.tsx              # Landing page
-│   │   ├── Viewer.tsx            # PDF viewer page
-│   │   └── Settings.tsx          # Settings page
-│   │
-│   ├── utils/                    # Utility functions
-│   │   └── coordinates.ts        # PDF/screen conversion
-│   │
-│   ├── main.tsx                  # App bootstrap
-│   ├── App.tsx                   # Router and layout
-│   └── sw.ts                     # Service worker
-│
-├── electron/                     # Desktop application (70 files)
-│   ├── main/                     # Main process
-│   │   ├── index.ts              # Entry point, app lifecycle
-│   │   ├── windowManager.ts      # BrowserWindow management
-│   │   ├── windowState.ts        # Window state persistence
-│   │   ├── lifecycle.ts          # App lifecycle handlers
-│   │   ├── security.ts           # CSP and security setup
-│   │   ├── updater.ts            # Auto-update integration
-│   │   ├── print/                # Native print integration
-│   │   ├── scanner/              # Scanner bridge
-│   │   └── updates/              # Differential updates
-│   │
-│   ├── preload/                  # Preload scripts
-│   │   ├── index.ts              # Main preload (electronAPI)
-│   │   └── networkPreload.ts     # Network status
-│   │
-│   ├── ipc/                      # IPC handlers
-│   │   ├── channels.ts           # Channel name constants
-│   │   ├── types.ts              # TypeScript definitions
-│   │   ├── handlers.ts           # Core handlers
-│   │   ├── fileHandlers.ts       # File operations
-│   │   └── printHandlers.ts      # Print operations
-│   │
-│   ├── workers/                  # Worker threads
-│   │   ├── workerPool.ts         # Thread pool manager
-│   │   ├── workerManager.ts      # Worker lifecycle
-│   │   └── pdfWorker.ts          # PDF processing worker
-│   │
-│   ├── touchbar/                 # macOS Touch Bar
-│   │   └── touchBarManager.ts    # Context-aware Touch Bar
-│   │
-│   └── *.ts                      # Feature modules
-│       ├── tray.ts               # System tray
-│       ├── menu.ts               # Native menus
-│       └── shortcuts.ts          # Global shortcuts
-│
-├── tests/                        # Test suites (218 files)
-│   ├── unit/                     # Unit tests (Vitest)
-│   ├── integration/              # Integration tests
-│   └── e2e/                      # E2E tests (Playwright)
-│
-├── docs/                         # Documentation
-│   ├── architecture/             # Architecture docs
-│   │   ├── OVERVIEW.md           # This file
-│   │   ├── electron-architecture.md
-│   │   ├── ipc-patterns.md
-│   │   ├── offline-first.md
-│   │   └── enterprise-features.md
-│   └── planning/                 # Sprint planning
-│       └── sprints/              # Sprint TODO files
-│
-├── public/                       # Static assets
-│   ├── pdf.worker.min.js         # PDF.js worker
-│   └── _headers                  # Cloudflare headers
-│
-├── dist/                         # Web build output
-├── dist-electron/                # Electron build output
-└── release/                      # Desktop installers
-```
+See the [generated file inventory](FILE_INVENTORY.md) for paths and dispositions.
+Run `npm run tools:deps` to regenerate the reports.
+The [test report](TEST_COVERAGE.md) shows direct imports from tests. Line coverage requires a separate test run.
 
-The file counts in the tree are path counts from `docs/architecture/file-inventory.json`. They cover the TypeScript and JavaScript files that `repo-tools map` parses. They are not `repo-tools check` metrics, so the gate does not compare them. `stores/` and `hooks/` each count their `index.ts` barrel file. The `dist/`, `dist-electron/` and `release/` folders are build output that git does not track.
+The [inventory data](file-inventory.json) counts parsed source files by path.
+Each directory includes its subdirectories and index modules.
+
+| Directory | Files | Where to start |
+| --- | ---: | --- |
+| `src/` | 489 | [Application entry](../../src/main.tsx) and [routes](../../src/App.tsx) |
+| `src/pages/` | 6 | [Editor](../../src/pages/Editor.tsx) |
+| `src/components/` | 212 | [Page canvas](../../src/components/viewer/PageCanvas.tsx) |
+| `src/hooks/` | 27 | [File operations](../../src/hooks/useFileSystem.ts) |
+| `src/stores/` | 26 | [Document state](../../src/stores/documentStore.ts) |
+| `src/lib/` | 177 | [Browser storage](../../src/lib/storage/indexeddb.ts) |
+| `src/types/` | 12 | [PDF types](../../src/types/pdf.ts) |
+| `electron/` | 70 | [Desktop architecture](electron-architecture.md) |
+| `electron/main/` | 21 | [Window setup](../../electron/main/index.ts) |
+| `electron/preload/` | 2 | [Renderer bridge](../../electron/preload/index.ts) |
+| `electron/ipc/` | 14 | [Channel names](../../electron/ipc/channels.ts) |
+| `electron/workers/` | 3 | [PDF worker](../../electron/workers/pdfWorker.ts) |
+| `tests/` | 222 | [Document store tests](../../tests/unit/stores/documentStore.test.ts) |
 
 ---
 
 ## Key Design Principles
 
-### 1. Privacy-First
+The reader loads PDFs locally. The [service worker](../../src/sw.ts) handles caching.
+The [offline design](offline-first.md) describes the optional synchronization module.
 
-All PDF processing happens client-side by default. Documents never leave the user's device unless explicitly shared. No telemetry without consent. Cloud integrations (Google Drive, Dropbox, OneDrive) are optional and require explicit user authentication.
-
-### 2. Offline-First
-
-The application works fully offline via multiple mechanisms:
-
-| Layer | Technology | Purpose |
-|-------|------------|---------|
-| Static Assets | Service Worker (Workbox) | Cache app shell and static resources |
-| Document Storage | IndexedDB | Store PDF binary data locally |
-| Sync Queue | Background Sync API | Queue operations for later sync |
-| Conflict Resolution | Last-write-wins + Manual | Handle concurrent edits |
-
-### 3. Context Isolation (Desktop)
-
-Electron security model enforces strict process separation:
-
-```typescript
-// Main process configuration
-webPreferences: {
-  contextIsolation: true,    // Isolate preload from renderer
-  nodeIntegration: false,    // No Node.js in renderer
-  sandbox: true,             // Chromium sandbox enabled
-  preload: path.join(__dirname, 'preload.js')
-}
-```
-
-All renderer-main communication goes through typed preload scripts. No direct access to Node.js APIs from renderer.
-
-### 4. Progressive Enhancement
-
-Core PDF viewing works everywhere. Advanced features degrade gracefully:
-
-| Feature | Web | Desktop | Fallback |
-|---------|-----|---------|----------|
-| File System Access | File System Access API | Native fs | Download/upload |
-| OCR | Tesseract.js (WASM) | Tesseract.js + Native | Manual text entry |
-| Scanning | Not available | TWAIN/WIA/SANE | Import images |
-| Hardware Keys | WebAuthn | WebAuthn + Native bridge | Password auth |
-
-### 5. Type Safety
-
-Full TypeScript coverage with strict mode enabled:
-
-- All Zustand stores have complete type definitions
-- IPC channels are typed end-to-end via `electron/ipc/types.ts`
-- PDF coordinate systems documented and typed
-- React props fully typed with no `any` escape hatches
-
----
+The [main process](../../electron/main/index.ts) configures the browser window.
+The window enables context isolation and the sandbox. Node integration stays off.
+The [preload bridge](../../electron/preload/index.ts) exposes operations to the renderer.
+See the [IPC patterns](ipc-patterns.md) and [IPC types](../../electron/ipc/types.ts).
 
 ## Performance Characteristics
 
-### Web Application
-
-| Metric | Target | Measurement |
-|--------|--------|-------------|
-| PDF Open (10 pages) | < 2 seconds | Time to first render |
-| PDF Open (100 pages) | < 5 seconds | Time to first render |
-| Edit Save | < 1 second | Local save to IndexedDB |
-| PDF Size Limit | 100 MB | Without performance degradation |
-| Memory (100-page PDF) | < 300 MB | Active editing session |
-| Lighthouse PWA Score | 100 | Full PWA compliance |
-| First Contentful Paint | < 1.5 seconds | Initial load |
-| Time to Interactive | < 3 seconds | Initial load |
-
-### Desktop Application
-
-| Metric | Target | Measurement |
-|--------|--------|-------------|
-| Cold Start | < 3 seconds | First launch after reboot |
-| Warm Start | < 1 second | Subsequent launches |
-| Memory (Idle) | < 150 MB | No document open |
-| Memory (100-page PDF) | < 500 MB | Active editing |
-| Native File Save | < 500 ms | Direct file system write |
-| IPC Round Trip | < 10 ms | Main-renderer communication |
-| Worker Thread Spawn | < 100 ms | Worker pool initialization |
-
-### Batch Processing
-
-| Operation | Throughput | Notes |
-|-----------|------------|-------|
-| Compress | ~5 pages/second | Quality-dependent |
-| Merge | ~10 files/second | File size dependent |
-| OCR | ~3 seconds/page | Language and complexity dependent |
-| Watermark | ~20 pages/second | Single watermark |
-| Split | ~15 operations/second | Single-page extraction |
-| Bates Numbering | ~25 pages/second | Sequential numbering |
-
----
+The [virtualized viewer](../../src/components/viewer/VirtualizedViewer.tsx) uses the viewport and scroll position to select pages for rendering.
+See the [performance targets](../PERFORMANCE.md) for the project goals.
 
 ## Storage Files
 
 ### IndexedDB Databases
 
-**Primary Database:** `paperflow` (version 2)
-
-| Store | Purpose | Key | Data |
-|-------|---------|-----|------|
-| `recentFiles` | Recent file metadata | `id` | Filename, path, last opened |
-| `documents` | PDF binary data | `id` | ArrayBuffer of PDF |
-| `signatures` | Saved user signatures | `id` | Base64 image, type, name |
-| `autoSave` | Auto-save recovery | `id` | Temporary save data |
-| `stamps` | Custom stamp images | `id` | Base64 image, name |
-
-**Offline Database:** `paperflow-offline` (version 1)
-
-| Store | Purpose | Key | Data |
-|-------|---------|-----|------|
-| `documents` | Offline-available PDFs | `id` | Full PDF with metadata |
-| `metadata` | Document metadata | `id` | Title, author, page count |
-| `annotations` | Annotation data | `documentId` | Per-document annotations |
-| `editHistory` | Edit history for sync | `id` | Operation log entries |
-| `settings` | Offline settings | `key` | Configuration values |
+| Database | Source | Object stores |
+| --- | --- | --- |
+| `paperflow` | [Reader storage](../../src/lib/storage/indexeddb.ts) | `recentFiles`, `documents`, `signatures`, `autoSave` |
+| `paperflow-stamps` | [Stamp storage](../../src/lib/storage/stampStorage.ts) | `custom-stamps` |
+| `paperflow-offline` | [Offline storage](../../src/lib/offline/offlineStorage.ts) | `documents`, `metadata`, `annotations`, `editHistory`, `settings` |
+| `paperflow-queue` | [Offline queue](../../src/lib/offline/offlineQueue.ts) | `queue` |
 
 ### localStorage Keys
 
-| Key | Purpose | Type |
-|-----|---------|------|
-| `paperflow-settings` | User preferences (theme, zoom, view mode) | JSON object |
-| `paperflow-shortcuts` | Custom keyboard shortcut mappings | JSON object |
-| `paperflow-recent-count` | Number of recent files to display | number |
-| `paperflow-license` | Encrypted license data (enterprise) | string |
-| `paperflow-sidebar-state` | Sidebar collapsed/expanded state | boolean |
-| `paperflow-last-tool` | Last selected annotation tool | string |
+The [settings store](../../src/stores/settingsStore.ts) uses `paperflow-settings`.
+The [shortcut store](../../src/stores/shortcutsStore.ts) uses `paperflow-shortcuts`.
 
 ### Desktop File Locations
 
-| Platform | App Data Path |
-|----------|---------------|
-| Windows | `%APPDATA%\PaperFlow\` |
-| macOS | `~/Library/Application Support/PaperFlow/` |
-| Linux | `~/.config/paperflow/` |
-
-**Files stored in app data:**
-
-```
-PaperFlow/
-├── settings.json          # User preferences
-├── recent-files.json      # Recent file list with paths
-├── window-state.json      # Window position, size, maximized state
-├── shortcuts.json         # Custom keyboard shortcuts
-├── backups/               # Auto-backup directory
-│   └── {document-id}/     # Per-document backups
-├── cache/                 # Thumbnail and preview cache
-│   ├── thumbnails/        # Page thumbnail images
-│   └── previews/          # Document preview images
-├── logs/                  # Application logs (debug builds)
-└── enterprise/            # Enterprise configuration
-    ├── policy.json        # Applied GPO/MDM policy
-    └── license.dat        # License file
-```
+Electron resolves the application data directory with `app.getPath('userData')`.
+The [window state module](../../electron/main/windowState.ts) uses `window-state.json`.
+The [recent file module](../../electron/recentFiles.ts) uses `recent-files.json`.
+[Auto-save](../../electron/autoSave.ts) and [backup](../../electron/backup.ts) use `recovery/` and `backups/` under the same directory.
 
 ---
 
 ## Getting Started
 
-### Prerequisites
-
-- Node.js 18+ (LTS recommended)
-- npm 9+
-- Git
-
-### Installation
-
-```bash
-# Clone the repository
-git clone https://github.com/your-org/paperflow.git
-cd paperflow
-
-# Install dependencies
-npm install
-
-# Copy environment file (optional, for cloud integrations)
-cp .env.example .env.local
-```
+See the [installation instructions](../../README.md#installation).
+[CI](../../.github/workflows/ci.yml) uses Node.js 20 and Bun 1.4.2.
+Run `bun install --frozen-lockfile` from the repository root.
 
 ### Development
 
@@ -715,8 +413,6 @@ npm run dev
 # Desktop development (Electron with hot reload)
 npm run electron:dev
 
-# Run both web and electron in parallel
-npm run dev & npm run electron:dev
 ```
 
 ### Building
@@ -779,24 +475,8 @@ npm run typecheck
 
 ## Environment Variables
 
-All environment variables are optional. Copy `.env.example` to `.env.local` for local development.
-
-| Variable | Purpose | Default | Example |
-|----------|---------|---------|---------|
-| `VITE_ANALYTICS_ID` | Google Analytics tracking ID | - | `G-XXXXXXXXXX` |
-| `VITE_GOOGLE_CLIENT_ID` | Google Drive integration OAuth | - | `xxx.apps.googleusercontent.com` |
-| `VITE_DROPBOX_APP_KEY` | Dropbox integration | - | `xxxxxxxxx` |
-| `VITE_ONEDRIVE_CLIENT_ID` | OneDrive integration OAuth | - | `xxxxxxxx-xxxx-xxxx-xxxx` |
-| `VITE_SENTRY_DSN` | Error tracking (Sentry) | - | `https://xxx@sentry.io/xxx` |
-| `VITE_API_URL` | Optional cloud API endpoint | - | `https://api.paperflow.app` |
-
-**Desktop-specific variables** (set in system environment):
-
-| Variable | Purpose | Default |
-|----------|---------|---------|
-| `PAPERFLOW_DEV` | Enable development features | `false` |
-| `PAPERFLOW_LOG_LEVEL` | Logging verbosity | `info` |
-| `PAPERFLOW_DISABLE_GPU` | Disable GPU acceleration | `false` |
+The `electron:build-web` script sets `ELECTRON=true` for the [Vite configuration](../../vite.config.ts).
+The [desktop entry point](../../electron/main/index.ts) passes `VITE_DEV_SERVER_URL` and the packaging state to `resolveDevServerUrl`.
 
 ---
 
@@ -804,6 +484,7 @@ All environment variables are optional. Copy `.env.example` to `.env.local` for 
 
 | Document | Description | Path |
 |----------|-------------|------|
+| [fourJS Integration & Vendoring Guide](../fourjs-integration/README.md) | Vendored `@fourjs/*` package graph, editor shell widgets, and `/paperflow/editor/` PWA deployment | `docs/fourjs-integration/README.md` |
 | [Electron Architecture](./electron-architecture.md) | Desktop application architecture, IPC design, security model | `docs/architecture/electron-architecture.md` |
 | [IPC Patterns](./ipc-patterns.md) | Inter-process communication patterns and best practices | `docs/architecture/ipc-patterns.md` |
 | [Offline-First Architecture](./offline-first.md) | Offline capabilities, sync engine, conflict resolution | `docs/architecture/offline-first.md` |
@@ -851,9 +532,9 @@ Configured in `vite.config.ts` and `tsconfig.json`:
 | Type | Convention | Example |
 |------|------------|---------|
 | Components | PascalCase | `PDFViewer.tsx` |
-| Hooks | camelCase with `use` | `usePDF.ts` |
+| Hooks | camelCase with `use` | `useFileSystem.ts` |
 | Stores | camelCase with `Store` | `documentStore.ts` |
-| Utils | camelCase | `pdfHelpers.ts` |
+| Utils | camelCase | `coordinates.ts` |
 | Types | PascalCase | `Annotation` |
 | Constants | SCREAMING_SNAKE_CASE | `MAX_ZOOM` |
 | IPC Channels | UPPER_SNAKE_CASE | `FILE_READ` |
@@ -866,10 +547,11 @@ PDF coordinates use origin at bottom-left, while screen coordinates use top-left
 import { pdfToScreen, screenToPdf } from '@utils/coordinates';
 
 // Convert PDF point to screen coordinates
-const screenPoint = pdfToScreen(pdfPoint, pageHeight, scale);
+const context = { pageHeight: 792, scale: 1 };
+const screenPoint = pdfToScreen({ x: 36, y: 72 }, context);
 
 // Convert screen coordinates to PDF point
-const pdfPoint = screenToPdf(screenPoint, pageHeight, scale);
+const pdfPoint = screenToPdf(screenPoint, context);
 ```
 
 ---

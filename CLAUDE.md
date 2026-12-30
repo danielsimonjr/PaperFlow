@@ -311,8 +311,8 @@ The `tools/` directory contains CLI utilities for development workflows (see `to
 - **File Chunker**: Splits large files into chunks for editing, then merges back
   `npx tsx tools/chunking-for-files/chunking-for-files.ts split <file>` (merge and status take `<manifest.json>`)
 
-- **Dependency Graph**: Analyzes imports and generates dependency graphs to `docs/architecture/`
-  `npx tsx tools/create-dependency-graph/create-dependency-graph.ts [options]`
+Run `npm run tools:deps` to generate the reports in `docs/architecture/` with the pinned version of `repo-tools`.
+Run `repo-tools check . --docs=docs/architecture` to verify the claims.
 
 ## Import Patterns
 
