@@ -6,6 +6,7 @@
  */
 
 import { createWorker, Worker, OEM, PSM, Page } from 'tesseract.js';
+import { getTesseractAssetConfig } from '@lib/offline/offlineAssets';
 import type { ScanResult } from './types';
 
 /**
@@ -77,6 +78,7 @@ export class ScanOCR {
     }
 
     this.worker = await createWorker(language, OEM.LSTM_ONLY, {
+      ...getTesseractAssetConfig(),
       logger: (m) => {
         if (m.status === 'recognizing text') {
           // Could emit progress events here

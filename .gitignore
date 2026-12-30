@@ -10,6 +10,10 @@ dist-electron/
 release/
 release2/
 
+# Regenerable offline assets synced from node_modules
+public/pdfjs/
+public/tesseract/
+
 # Playwright test artifacts
 playwright-report/
 playwright-report-electron/

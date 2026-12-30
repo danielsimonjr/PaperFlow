@@ -1,14 +1,11 @@
 import * as pdfjsLib from 'pdfjs-dist';
 import type { Disposable } from '@fourjs/core';
 import { paperflowEvents } from '@lib/fourjs/events';
+import { getPdfJsAssetConfig } from '@lib/offline/offlineAssets';
 import type { PDFDocumentInfo, PDFPageInfo, PDFOutlineItem } from '@/types/pdf';
 
-// Configure worker - must be set before loading any documents
-// Use relative path for Electron (file:// protocol) since absolute paths resolve to drive root
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
-const isElectron = typeof (window as any).electron !== 'undefined' ||
-  (typeof window !== 'undefined' && window.location?.protocol === 'file:');
-pdfjsLib.GlobalWorkerOptions.workerSrc = isElectron ? './pdf.worker.min.js' : '/pdf.worker.min.js';
+// Configure local worker - must be set before loading any documents
+pdfjsLib.GlobalWorkerOptions.workerSrc = getPdfJsAssetConfig().workerSrc;
 
 /**
  * The size of a rendered page, in CSS pixels.
@@ -35,15 +32,21 @@ export class PDFRenderer implements Disposable {
       this.destroy();
     }
 
-    // Security-driven defaults:
-    //   isEvalSupported: false  — blocks PDF.js eval-based exploit paths
-    //                             (mitigates CVE-2024-4367 class issues).
-    //   disableAutoFetch: true   — no speculative network fetches that could
-    //                             leak document fragments before user intent.
+    // Security-driven & offline-first defaults:
+    //   cMapUrl / standardFontDataUrl — serve local CMaps and standard fonts
+    //                                   without any runtime CDN fetches.
+    //   isEvalSupported: false        — blocks PDF.js eval-based exploit paths
+    //                                   (mitigates CVE-2024-4367 class issues).
+    //   disableAutoFetch: true        — no speculative network fetches that could
+    //                                   leak document fragments before user intent.
+    const { cMapUrl, cMapPacked, standardFontDataUrl } = getPdfJsAssetConfig();
     const loadingTask = pdfjsLib.getDocument({
       data: source instanceof ArrayBuffer ? source : undefined,
       url: typeof source === 'string' ? source : undefined,
       password,
+      cMapUrl,
+      cMapPacked,
+      standardFontDataUrl,
       isEvalSupported: false,
       disableAutoFetch: true,
     });

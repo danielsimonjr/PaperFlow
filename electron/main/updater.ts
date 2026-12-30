@@ -77,6 +77,9 @@ let settings: UpdateSettings = { ...defaultSettings };
 // Timer for periodic checks
 let checkTimer: ReturnType<typeof setInterval> | null = null;
 
+// Timer for delayed startup check
+let startupTimer: ReturnType<typeof setTimeout> | null = null;
+
 // Startup check delay in milliseconds (5 seconds)
 const STARTUP_CHECK_DELAY = 5000;
 
@@ -334,7 +337,13 @@ function checkOnStartup(): void {
     return;
   }
 
-  setTimeout(() => {
+  if (startupTimer) {
+    clearTimeout(startupTimer);
+    startupTimer = null;
+  }
+
+  startupTimer = setTimeout(() => {
+    startupTimer = null;
     log.info('Startup update check');
     autoUpdater.checkForUpdates().catch((error) => {
       log.error('Startup update check failed:', error);
@@ -390,6 +399,10 @@ export function cleanupUpdater(): void {
   if (checkTimer) {
     clearInterval(checkTimer);
     checkTimer = null;
+  }
+  if (startupTimer) {
+    clearTimeout(startupTimer);
+    startupTimer = null;
   }
 }
 

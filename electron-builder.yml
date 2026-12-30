@@ -78,15 +78,13 @@ generateUpdatesFilesForAllChannels: true
 # ========================
 win:
   target:
-    # NSIS installer disabled temporarily - use portable for testing
-    # - target: nsis
-    #   arch:
-    #     - x64
-    #     - ia32
+    - target: nsis
+      arch:
+        - x64
     - target: portable
       arch:
         - x64
-  # icon: build/icon.ico  # Commented out - icon not yet created
+  icon: build/icon.ico
   legalTrademarks: PaperFlow
 
   # Code signing (set via environment variables)
@@ -98,6 +96,7 @@ win:
 
 # NSIS installer configuration
 nsis:
+  artifactName: "${productName}-${version}-${os}-${arch}-Setup.${ext}"
   oneClick: false
   perMachine: false
   allowToChangeInstallationDirectory: true
@@ -105,9 +104,9 @@ nsis:
   createDesktopShortcut: true
   createStartMenuShortcut: true
   shortcutName: PaperFlow
-  # installerIcon: build/installerIcon.ico  # Commented out - icons not yet created
-  # uninstallerIcon: build/uninstallerIcon.ico
-  # installerHeaderIcon: build/icon.ico
+  installerIcon: build/icon.ico
+  uninstallerIcon: build/icon.ico
+  installerHeaderIcon: build/icon.ico
   license: LICENSE
   deleteAppDataOnUninstall: false
   runAfterFinish: true
@@ -124,6 +123,10 @@ nsis:
   # MUI configuration
   unicode: true
   warningsAsErrors: false
+
+# Portable executable configuration
+portable:
+  artifactName: "${productName}-${version}-${os}-${arch}-Portable.${ext}"
 
 # MSI installer configuration
 msi:
