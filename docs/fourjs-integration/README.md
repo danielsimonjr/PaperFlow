@@ -61,3 +61,39 @@ bunx repo-tools check . --docs=docs/architecture
 ```
 
 > Note: `@fourjs/wasm-kernels` commits its prebuilt `src/*-binary.ts` modules upstream, so no AssemblyScript toolchain is required during vendoring.
+
+## Web/PWA Build & GitHub Pages Deploy
+
+PaperFlow's web editor is published as a standalone offline-first Progressive Web App under `danielsimonjr.com`. GitHub Pages paths are **case-sensitive**, so the three PaperFlow URLs remain cleanly separated:
+
+| URL | Source Repository & Path | Purpose |
+| --- | --- | --- |
+| `https://danielsimonjr.com/paperflow/` | `danielsimonjr/danielsimonjr.github.io` -> `paperflow/` | Product landing page (features, desktop downloads, Buy Me a Coffee support link, CTA to editor). |
+| `https://danielsimonjr.com/paperflow/editor/` | `danielsimonjr/danielsimonjr.github.io` -> `paperflow/editor/` | Live PaperFlow offline-first web & PWA editor (`VITE_BASE_PATH=/paperflow/editor/`). |
+| `https://danielsimonjr.com/PaperFlow/` | `danielsimonjr/PaperFlow` -> `.github/workflows/site.yml` | Existing PaperFlow repository docs & API reference (unchanged). |
+
+### Subpath & Offline PWA Configuration
+
+- **Vite Base Path (`vite.config.ts`)**: Production web builds default to `base: '/paperflow/editor/'` (overridable via `VITE_BASE_PATH`), dev server (`vite`) defaults to `'/'`, and Electron builds (`ELECTRON=true` or `electron:*` scripts) use `base: './'` with the PWA plugin disabled.
+- **Router Basename (`src/main.tsx`)**: Web builds pass `basename` derived from `import.meta.env.BASE_URL` (e.g. `'/paperflow/editor'`) to React Router's `BrowserRouter`, while Electron keeps `HashRouter`.
+- **PWA Manifest & Service Worker (`VitePWA`)**:
+  - Manifest sets `id`, `scope`, and `start_url` to `base` (`/paperflow/editor/`) with relative icon paths (`icons/icon-192.png`, `icons/icon-512.png`, `icons/maskable-icon.png`).
+  - Workbox sets `navigateFallback: '/paperflow/editor/index.html'` and `maximumFileSizeToCacheInBytes: 6 * 1024 * 1024` (6 MiB).
+  - **Precached for immediate offline use**: app shell (`**/*.{js,css,html,ico,png,svg,woff2}`), `pdf.worker.min.js`, `tesseract/worker.min.js`, all three LSTM WASM cores (`tesseract/core/tesseract-core-lstm.wasm.js`, `tesseract/core/tesseract-core-simd-lstm.wasm.js`, `tesseract/core/tesseract-core-relaxedsimd-lstm.wasm.js`), and English OCR traineddata (`tesseract/lang-data/eng.traineddata.gz`).
+  - **Runtime `CacheFirst` (excluded from precache)**: bulk `pdfjs/{cmaps,standard_fonts}/**` and legacy non-LSTM Tesseract cores (`tesseract-core{,-simd,-relaxedsimd}.wasm.js`). Per `tesseract.js/src/createWorker.js` and `worker-script/browser/getCore.js`, both `OEM.LSTM_ONLY` (`1`, used by PaperFlow) and `OEM.DEFAULT` (`3`) select the `*-lstm.wasm.js` core matching the browser's Relaxed-SIMD, SIMD, or baseline WASM capability.
+
+### Manual & Automated Deployment
+
+1. **Committed local snapshot (`site/paperflow/editor/`)**:
+   ```bash
+   # Builds PaperFlow with VITE_BASE_PATH=/paperflow/editor/ and mirrors dist/ into ../site/paperflow/editor
+   # (omitting Cloudflare-only _headers and verifying manifest, SW, PDF.js worker, and Tesseract assets)
+   bun run deploy:site-editor
+   ```
+   You can also pass `--skip-build` or `--target <dir>` to `scripts/deploy-site-editor.mjs`.
+
+2. **Automated GitHub Actions workflow (`.github/workflows/deploy-editor.yml`)**:
+   - Triggers on pushes to `main` touching web/editor sources or `workflow_dispatch`.
+   - Runs `bun install --frozen-lockfile` and `bun run build:web`, and uploads `dist/` as the `paperflow-editor-dist` workflow artifact.
+   - When the `SITE_DEPLOY_TOKEN` repository secret (a fine-grained PAT with `contents: write` on `danielsimonjr/danielsimonjr.github.io`) is configured, the workflow checks out `danielsimonjr/danielsimonjr.github.io`, mirrors `dist/` into `paperflow/editor/`, and commits/pushes if files changed.
+   - When `SITE_DEPLOY_TOKEN` is not set, the workflow logs a notice and skips the cross-repo push without failing.

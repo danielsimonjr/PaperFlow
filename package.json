@@ -17,6 +17,8 @@
     "docs:site": "bun scripts/generate-site.mjs",
     "sync:assets": "bun scripts/sync-offline-assets.mjs",
     "build": "bun run sync:assets && tsc -b && vite build",
+    "build:web": "bun run sync:assets && tsc -b && cross-env VITE_BASE_PATH=/paperflow/editor/ vite build",
+    "deploy:site-editor": "bun scripts/deploy-site-editor.mjs",
     "lint": "oxlint src",
     "preview": "vite preview",
     "test": "vitest",
