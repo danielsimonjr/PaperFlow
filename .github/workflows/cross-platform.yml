@@ -269,7 +269,7 @@ jobs:
     # the bottom of this file.
     needs: [build, e2e-tests]
     if: github.event_name == 'release' || (github.event_name == 'workflow_dispatch' && github.event.inputs.full_matrix == 'true')
-    runs-on: ${{ vars.CI_RUNNER || 'ubuntu-latest' }}
+    runs-on: ubuntu-latest
 
     steps:
       - name: Checkout
@@ -302,7 +302,7 @@ jobs:
   publish-release:
     needs: release-candidate
     if: github.event_name == 'release'
-    runs-on: ${{ vars.CI_RUNNER || 'ubuntu-latest' }}
+    runs-on: ubuntu-latest
 
     steps:
       - name: Download all artifacts
