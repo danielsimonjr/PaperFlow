@@ -7,11 +7,11 @@
     "`unreferencedAnywhereNotes`'s dynamic-import check (`_dynamic_import_referrers`) only sees `import(...)` calls with a LITERAL string specifier. A dynamic import built from a variable or template literal (e.g. `import(`./cmds/${name}.js`)`, a command-dispatcher pattern) is invisible to it -- 'found none' in a note means no LITERAL match was found, NOT that nothing imports the file."
   ],
   "summary": {
-    "unusedExportCount": 1298,
-    "unreferencedAnywhereCount": 545,
-    "referencedInModuleCount": 753,
+    "unusedExportCount": 1295,
+    "unreferencedAnywhereCount": 544,
+    "referencedInModuleCount": 751,
     "unclassifiedExportCount": 0,
-    "noImporterFileCount": 242
+    "noImporterFileCount": 241
   },
   "unreferencedAnywhere": {
     "electron/autoSave.ts": [
@@ -431,7 +431,6 @@
     ],
     "src/core/features.ts": [
       "defaultOptionalModuleFlags",
-      "getCoreFeature",
       "getOptionalModule",
       "isCoreFeatureId",
       "isOptionalModuleId"
@@ -1378,7 +1377,6 @@
     },
     "src/core/features.ts": {
       "defaultOptionalModuleFlags": "Checked for a dynamic import() call with a LITERAL string specifier resolving to 'src/core/features.ts' across the whole repo and found none. This scan can only see import() calls with a literal string specifier -- a dynamic import built from a variable or template literal (e.g. import(`./cmds/${name}.js`)) is invisible to it, so 'found none' means no LITERAL match was found, NOT that nothing imports this. 'defaultOptionalModuleFlags' may still be consumed via such a call. Also verify against consumption this scan cannot see at all (docs examples, published API surface, a runtime-built path/`new Worker(...)`) before deleting.",
-      "getCoreFeature": "Checked for a dynamic import() call with a LITERAL string specifier resolving to 'src/core/features.ts' across the whole repo and found none. This scan can only see import() calls with a literal string specifier -- a dynamic import built from a variable or template literal (e.g. import(`./cmds/${name}.js`)) is invisible to it, so 'found none' means no LITERAL match was found, NOT that nothing imports this. 'getCoreFeature' may still be consumed via such a call. Also verify against consumption this scan cannot see at all (docs examples, published API surface, a runtime-built path/`new Worker(...)`) before deleting.",
       "getOptionalModule": "Checked for a dynamic import() call with a LITERAL string specifier resolving to 'src/core/features.ts' across the whole repo and found none. This scan can only see import() calls with a literal string specifier -- a dynamic import built from a variable or template literal (e.g. import(`./cmds/${name}.js`)) is invisible to it, so 'found none' means no LITERAL match was found, NOT that nothing imports this. 'getOptionalModule' may still be consumed via such a call. Also verify against consumption this scan cannot see at all (docs examples, published API surface, a runtime-built path/`new Worker(...)`) before deleting.",
       "isCoreFeatureId": "Checked for a dynamic import() call with a LITERAL string specifier resolving to 'src/core/features.ts' across the whole repo and found none. This scan can only see import() calls with a literal string specifier -- a dynamic import built from a variable or template literal (e.g. import(`./cmds/${name}.js`)) is invisible to it, so 'found none' means no LITERAL match was found, NOT that nothing imports this. 'isCoreFeatureId' may still be consumed via such a call. Also verify against consumption this scan cannot see at all (docs examples, published API surface, a runtime-built path/`new Worker(...)`) before deleting.",
       "isOptionalModuleId": "Checked for a dynamic import() call with a LITERAL string specifier resolving to 'src/core/features.ts' across the whole repo and found none. This scan can only see import() calls with a literal string specifier -- a dynamic import built from a variable or template literal (e.g. import(`./cmds/${name}.js`)) is invisible to it, so 'found none' means no LITERAL match was found, NOT that nothing imports this. 'isOptionalModuleId' may still be consumed via such a call. Also verify against consumption this scan cannot see at all (docs examples, published API surface, a runtime-built path/`new Worker(...)`) before deleting."
@@ -2419,11 +2417,9 @@
       "usePlatformContext"
     ],
     "src/core/features.ts": [
-      "CORE_FEATURES",
       "CORE_FEATURE_IDS",
       "CoreFeature",
       "CoreFeatureId",
-      "OPTIONAL_MODULES",
       "OPTIONAL_MODULE_IDS",
       "OptionalModule",
       "OptionalModuleId"
@@ -3269,7 +3265,6 @@
     "src/constants/tools.ts",
     "src/constants/version.ts",
     "src/contexts/PlatformContext.tsx",
-    "src/core/features.ts",
     "src/hooks/index.ts",
     "src/lib/accessibility/index.ts",
     "src/lib/annotations/drawingGeometry.ts",

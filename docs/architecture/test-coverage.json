@@ -1,19 +1,19 @@
 {
   "metadata": {
     "totalSourceFiles": 549,
-    "totalTestFiles": 211,
-    "testedCount": 15,
-    "untestedCount": 534,
-    "coveragePercent": "2.7",
+    "totalTestFiles": 212,
+    "testedCount": 16,
+    "untestedCount": 533,
+    "coveragePercent": "2.9",
     "effectiveCoverage": {
       "policyLoaded": false,
       "activeFiles": 549,
-      "testedActive": 15,
-      "activeUntested": 534,
+      "testedActive": 16,
+      "activeUntested": 533,
       "excludedTotal": 0,
-      "percent": "2.7",
+      "percent": "2.9",
       "breakdown": {
-        "active_untested": 534
+        "active_untested": 533
       }
     }
   },
@@ -290,7 +290,6 @@
     "src/constants/tools.ts",
     "src/constants/version.ts",
     "src/contexts/PlatformContext.tsx",
-    "src/core/features.ts",
     "src/hooks/index.ts",
     "src/hooks/useAnnotationShortcuts.ts",
     "src/hooks/useAnnounce.ts",
@@ -568,6 +567,7 @@
     "electron/notifications.ts",
     "electron/shortcuts.ts",
     "electron/tray.ts",
+    "src/core/features.ts",
     "src/lib/electron/platform.ts"
   ],
   "coverageMap": {
@@ -888,7 +888,9 @@
     "src/constants/tools.ts": [],
     "src/constants/version.ts": [],
     "src/contexts/PlatformContext.tsx": [],
-    "src/core/features.ts": [],
+    "src/core/features.ts": [
+      "tests/unit/scripts/site.test.ts"
+    ],
     "src/hooks/index.ts": [],
     "src/hooks/useAnnotationShortcuts.ts": [],
     "src/hooks/useAnnounce.ts": [],
@@ -1382,6 +1384,9 @@
     "tests/unit/modules/optionalModules.test.tsx": [],
     "tests/unit/pages/Privacy.test.tsx": [],
     "tests/unit/pages/Terms.test.tsx": [],
+    "tests/unit/scripts/site.test.ts": [
+      "src/core/features.ts"
+    ],
     "tests/unit/stores/annotationStore.test.ts": [],
     "tests/unit/stores/batchStore.test.ts": [],
     "tests/unit/stores/comparisonStore.test.ts": [],
@@ -2487,10 +2492,6 @@
     },
     {
       "file": "src/contexts/PlatformContext.tsx",
-      "category": null
-    },
-    {
-      "file": "src/core/features.ts",
       "category": null
     },
     {

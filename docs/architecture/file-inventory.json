@@ -1,12 +1,12 @@
 {
-  "totalFiles": 783,
+  "totalFiles": 786,
   "byDisposition": {
     "reachable": 40,
     "build-entry": 3,
-    "test-only": 1,
-    "orphan": 506,
-    "test": 217,
-    "tool": 8,
+    "test-only": 2,
+    "orphan": 505,
+    "test": 218,
+    "tool": 10,
     "config": 8,
     "bench": 0,
     "example": 0
@@ -14,11 +14,11 @@
   "byArea": {
     "src": 550,
     "config": 8,
-    "tools": 8,
-    "tests": 217
+    "tools": 10,
+    "tests": 218
   },
   "byPackage": {
-    "(root)": 307,
+    "(root)": 310,
     "paperflow": 476
   },
   "files": [
@@ -576,6 +576,13 @@
       "loc": 113
     },
     {
+      "file": "scripts/generate-site.mjs",
+      "package": "(root)",
+      "area": "tools",
+      "disposition": "tool",
+      "loc": 114
+    },
+    {
       "file": "scripts/notarize.js",
       "package": "(root)",
       "area": "tools",
@@ -588,6 +595,13 @@
       "area": "tools",
       "disposition": "tool",
       "loc": 183
+    },
+    {
+      "file": "scripts/site.mjs",
+      "package": "(root)",
+      "area": "tools",
+      "disposition": "tool",
+      "loc": 158
     },
     {
       "file": "server/update/types.ts",
@@ -1798,14 +1812,14 @@
       "package": "paperflow",
       "area": "src",
       "disposition": "orphan",
-      "loc": 117
+      "loc": 119
     },
     {
       "file": "src/components/signatures/SignatureResize.tsx",
       "package": "paperflow",
       "area": "src",
       "disposition": "orphan",
-      "loc": 213
+      "loc": 214
     },
     {
       "file": "src/components/signatures/SignatureRotation.tsx",
@@ -1994,7 +2008,7 @@
       "package": "paperflow",
       "area": "src",
       "disposition": "orphan",
-      "loc": 280
+      "loc": 298
     },
     {
       "file": "src/components/viewer/PageNavigation.tsx",
@@ -2022,14 +2036,14 @@
       "package": "paperflow",
       "area": "src",
       "disposition": "orphan",
-      "loc": 367
+      "loc": 406
     },
     {
       "file": "src/components/viewer/ZoomControls.tsx",
       "package": "paperflow",
       "area": "src",
       "disposition": "orphan",
-      "loc": 102
+      "loc": 93
     },
     {
       "file": "src/components/viewer/viewLayout.ts",
@@ -2084,7 +2098,7 @@
       "file": "src/core/features.ts",
       "package": "paperflow",
       "area": "src",
-      "disposition": "orphan",
+      "disposition": "test-only",
       "loc": 244
     },
     {
@@ -3625,7 +3639,7 @@
       "package": "paperflow",
       "area": "src",
       "disposition": "orphan",
-      "loc": 188
+      "loc": 194
     },
     {
       "file": "src/stores/enterprisePolicyStore.ts",
@@ -3982,14 +3996,14 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 190
+      "loc": 204
     },
     {
       "file": "tests/e2e/cross-platform/editing.spec.ts",
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 230
+      "loc": 238
     },
     {
       "file": "tests/e2e/full-feature-test.spec.ts",
@@ -4661,7 +4675,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 235
+      "loc": 246
     },
     {
       "file": "tests/unit/components/toolbar/SearchBar.test.tsx",
@@ -5336,6 +5350,13 @@
       "loc": 107
     },
     {
+      "file": "tests/unit/scripts/site.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 58
+    },
+    {
       "file": "tests/unit/stores/annotationStore.test.ts",
       "package": "(root)",
       "area": "tests",
@@ -5361,7 +5382,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 172
+      "loc": 199
     },
     {
       "file": "tests/unit/stores/formDesignerStore.test.ts",

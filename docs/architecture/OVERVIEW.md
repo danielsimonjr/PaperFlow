@@ -10,9 +10,9 @@ All PDF processing happens locally by default - documents never leave the user's
 
 | Metric | Value |
 |--------|-------|
-| Codebase Size | 796 source files (whole repository: `src/`, `electron/`, `tests/`, tools and configuration; see Verification) |
-| Frontend Framework | React 18 + TypeScript |
-| Desktop Framework | Electron 28+ |
+| Codebase Size | 786 source files (whole repository: `src/`, `electron/`, `tests/`, tools and configuration; see Verification) |
+| Frontend Framework | React + TypeScript |
+| Desktop Framework | Electron |
 | Cloud Dependencies | Zero (optional integrations available) |
 
 ---
@@ -411,7 +411,7 @@ paperflow/
 │   │   ├── useOfflineSync.ts     # Offline sync
 │   │   └── useConnectionStatus.ts # Network status
 │   │
-│   ├── lib/                      # Core libraries (168 files)
+│   ├── lib/                      # Core libraries (171 files)
 │   │   ├── pdf/                  # PDF operations
 │   │   │   ├── renderer.ts       # PDF.js wrapper
 │   │   │   ├── saver.ts          # pdf-lib save operations
@@ -460,7 +460,7 @@ paperflow/
 │   ├── App.tsx                   # Router and layout
 │   └── sw.ts                     # Service worker
 │
-├── electron/                     # Desktop application (72 files)
+├── electron/                     # Desktop application (70 files)
 │   ├── main/                     # Main process
 │   │   ├── index.ts              # Entry point, app lifecycle
 │   │   ├── windowManager.ts      # BrowserWindow management
@@ -496,7 +496,7 @@ paperflow/
 │       ├── menu.ts               # Native menus
 │       └── shortcuts.ts          # Global shortcuts
 │
-├── tests/                        # Test suites (181 files)
+├── tests/                        # Test suites (218 files)
 │   ├── unit/                     # Unit tests (Vitest)
 │   ├── integration/              # Integration tests
 │   └── e2e/                      # E2E tests (Playwright)
@@ -885,7 +885,7 @@ Check: `repo-tools check . --docs=docs/architecture`
 
 | Claim | Value | Source |
 |---|---|---|
-| totalFiles | 783 | repo-tools map (file-inventory.json, whole repository: TypeScript and JavaScript source files) |
+| totalFiles | 786 | repo-tools map (file-inventory.json, whole repository: TypeScript and JavaScript source files) |
 
 The per-folder file counts in the Directory Structure section come from the same `file-inventory.json`. They are not `repo-tools check` metrics.
 

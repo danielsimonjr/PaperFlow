@@ -21,6 +21,21 @@ The source of truth is `src/core/features.ts`. This page lists the same ids, in 
 | print | Print | Print the open document. |
 | drag-drop-open | Drag and drop open | Open a PDF by dropping the file on the app. |
 
+### Zoom and signatures
+
+**Fit to width** uses the available width of the viewer.
+**Fit to page** also limits the height.
+Both modes follow changes to the viewport and page dimensions.
+Choose a manual zoom level to stop automatic fitting.
+
+Apply a signature and click the page to place it. Press Escape before placement to cancel.
+Move the image or drag a corner to resize it.
+Each placement belongs to one page in the open document.
+Opening another document clears the placements.
+
+The catalog lists the intended save operation. The Save and Download buttons in the header have no handlers.
+The viewer does not write the placed images into the PDF.
+
 ## Optional modules
 
 These modules stay in the repository. The default app does not load them. Each one has `defaultEnabled: false`. The settings page stores the flag in `optionalModules`. Turning a flag on dynamic-imports that module.

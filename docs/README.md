@@ -2,6 +2,29 @@
 
 Active documents. Completed plans live in [archive/](archive/).
 
+## Website
+
+The [project website](https://danielsimonjr.com/PaperFlow/) includes a
+[feature and API reference](https://danielsimonjr.com/PaperFlow/api/).
+The generator reads the README and the feature catalog in `src/core/features.ts`.
+It uses `repo-tools map` to extract the catalog and coordinate APIs from TypeScript.
+
+Run these commands at the root of a Git checkout.
+
+```sh
+bun install --frozen-lockfile
+bun run docs:site
+npm run test -- --run tests/unit/scripts/site.test.ts
+```
+
+Serve `site/` with a static HTTP server. Open `/` and `/api/`.
+The [Site workflow](../.github/workflows/site.yml) runs on pushes to `main` and manual requests on `main`.
+A separate job checks the read-only build's output and packages only the two HTML files.
+The deployment job sends the artifact to GitHub Pages.
+A final job compares the live pages with the generated files.
+Use GitHub Actions as the Pages source after merge.
+The web application has a separate build in `dist/`.
+
 ## Use the app
 
 - [Installation](installation.md)

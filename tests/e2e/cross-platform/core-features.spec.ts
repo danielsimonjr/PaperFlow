@@ -92,6 +92,20 @@ test.describe('Cross-Platform Core Features', () => {
       // Verify zoom mode
       const zoomMode = await page.locator('[data-testid="zoom-mode"]').textContent();
       expect(zoomMode?.toLowerCase()).toContain('width');
+
+      const fit = page.getByTestId('fit-width-btn');
+      await expect(fit).toHaveAttribute('aria-pressed', 'true');
+      const remainingWidth = () => page.getByTestId('view-mode').evaluate((viewer) => {
+        const style = getComputedStyle(viewer);
+        const available = viewer.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
+        const canvas = viewer.querySelector('canvas')!;
+        return Math.abs(available - canvas.getBoundingClientRect().width);
+      });
+      await expect.poll(remainingWidth).toBeLessThan(1);
+      await page.setViewportSize({ width: 1100, height: 760 });
+      await expect.poll(remainingWidth).toBeLessThan(1);
+      await page.getByTestId('zoom-out-btn').click();
+      await expect(fit).toHaveAttribute('aria-pressed', 'false');
     });
   });
 

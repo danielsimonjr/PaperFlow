@@ -6,13 +6,13 @@
 
 ## Summary
 
-- **Files with no in-repo importer**: 242
+- **Files with no in-repo importer**: 241
 - **Dormant files**: 507
-  - **Orphaned (reachable from nothing)**: 506
-  - **Test-only (only a test reaches them)**: 1
-- **Potentially unused exports**: 1298
-  - **Unreferenced anywhere**: 545
-  - **Referenced in their own module**: 753
+  - **Orphaned (reachable from nothing)**: 505
+  - **Test-only (only a test reaches them)**: 2
+- **Potentially unused exports**: 1295
+  - **Unreferenced anywhere**: 544
+  - **Referenced in their own module**: 751
   - **Not classified**: 0
 
 ## Caveats
@@ -271,7 +271,6 @@ Source files that no root and no test reaches. Verify each one before you delete
 - `src/constants/tools.ts`
 - `src/constants/version.ts`
 - `src/contexts/PlatformContext.tsx`
-- `src/core/features.ts`
 - `src/hooks/index.ts`
 - `src/hooks/useAnnotationShortcuts.ts`
 - `src/hooks/useAnnounce.ts`
@@ -538,6 +537,7 @@ Source files that no root and no test reaches. Verify each one before you delete
 
 Source files that only a test reaches. They ship nothing, but a test uses them.
 
+- `src/core/features.ts`
 - `src/lib/electron/platform.ts`
 
 ## Files with no in-repo importer
@@ -669,7 +669,6 @@ No file of this repository imports these files. Do not use the list as a deletio
 - `src/constants/tools.ts`
 - `src/constants/version.ts`
 - `src/contexts/PlatformContext.tsx`
-- `src/core/features.ts`
 - `src/hooks/index.ts`
 - `src/lib/accessibility/index.ts`
 - `src/lib/annotations/drawingGeometry.ts`
@@ -891,7 +890,7 @@ No other file imports these names, and their own module does not use them.
 - `src/constants/tools.ts`: `DRAWING_COLORS`, `HIGHLIGHT_COLORS`, `NOTE_COLORS`, `STAMP_TYPES`, `ToolId`
 - `src/constants/version.ts`: `VERSION_INFO`, `compareVersions`, `getDisplayVersion`, `isPrerelease`
 - `src/contexts/PlatformContext.tsx`: `usePlatformCondition`, `usePlatformValue`
-- `src/core/features.ts`: `defaultOptionalModuleFlags`, `getCoreFeature`, `getOptionalModule`, `isCoreFeatureId`, `isOptionalModuleId`
+- `src/core/features.ts`: `defaultOptionalModuleFlags`, `getOptionalModule`, `isCoreFeatureId`, `isOptionalModuleId`
 - `src/hooks/useKeyboardNavigation.ts`: `useFocusTrap`
 - `src/hooks/useOfflineData.ts`: `useOfflineDocument`, `useOfflineDocuments`
 - `src/hooks/usePlatform.ts`: `useElectronMenuEvents`
@@ -1210,7 +1209,6 @@ No other file imports these names, and their own module does not use them.
 - `src/contexts/PlatformContext.tsx` `usePlatformCondition`: Checked for a dynamic import() call with a LITERAL string specifier resolving to 'src/contexts/PlatformContext.tsx' across the whole repo and found none. This scan can only see import() calls with a literal string specifier -- a dynamic import built from a variable or template literal (e.g. import(`./cmds/${name}.js`)) is invisible to it, so 'found none' means no LITERAL match was found, NOT that nothing imports this. 'usePlatformCondition' may still be consumed via such a call. Also verify against consumption this scan cannot see at all (docs examples, published API surface, a runtime-built path/`new Worker(...)`) before deleting.
 - `src/contexts/PlatformContext.tsx` `usePlatformValue`: Checked for a dynamic import() call with a LITERAL string specifier resolving to 'src/contexts/PlatformContext.tsx' across the whole repo and found none. This scan can only see import() calls with a literal string specifier -- a dynamic import built from a variable or template literal (e.g. import(`./cmds/${name}.js`)) is invisible to it, so 'found none' means no LITERAL match was found, NOT that nothing imports this. 'usePlatformValue' may still be consumed via such a call. Also verify against consumption this scan cannot see at all (docs examples, published API surface, a runtime-built path/`new Worker(...)`) before deleting.
 - `src/core/features.ts` `defaultOptionalModuleFlags`: Checked for a dynamic import() call with a LITERAL string specifier resolving to 'src/core/features.ts' across the whole repo and found none. This scan can only see import() calls with a literal string specifier -- a dynamic import built from a variable or template literal (e.g. import(`./cmds/${name}.js`)) is invisible to it, so 'found none' means no LITERAL match was found, NOT that nothing imports this. 'defaultOptionalModuleFlags' may still be consumed via such a call. Also verify against consumption this scan cannot see at all (docs examples, published API surface, a runtime-built path/`new Worker(...)`) before deleting.
-- `src/core/features.ts` `getCoreFeature`: Checked for a dynamic import() call with a LITERAL string specifier resolving to 'src/core/features.ts' across the whole repo and found none. This scan can only see import() calls with a literal string specifier -- a dynamic import built from a variable or template literal (e.g. import(`./cmds/${name}.js`)) is invisible to it, so 'found none' means no LITERAL match was found, NOT that nothing imports this. 'getCoreFeature' may still be consumed via such a call. Also verify against consumption this scan cannot see at all (docs examples, published API surface, a runtime-built path/`new Worker(...)`) before deleting.
 - `src/core/features.ts` `getOptionalModule`: Checked for a dynamic import() call with a LITERAL string specifier resolving to 'src/core/features.ts' across the whole repo and found none. This scan can only see import() calls with a literal string specifier -- a dynamic import built from a variable or template literal (e.g. import(`./cmds/${name}.js`)) is invisible to it, so 'found none' means no LITERAL match was found, NOT that nothing imports this. 'getOptionalModule' may still be consumed via such a call. Also verify against consumption this scan cannot see at all (docs examples, published API surface, a runtime-built path/`new Worker(...)`) before deleting.
 - `src/core/features.ts` `isCoreFeatureId`: Checked for a dynamic import() call with a LITERAL string specifier resolving to 'src/core/features.ts' across the whole repo and found none. This scan can only see import() calls with a literal string specifier -- a dynamic import built from a variable or template literal (e.g. import(`./cmds/${name}.js`)) is invisible to it, so 'found none' means no LITERAL match was found, NOT that nothing imports this. 'isCoreFeatureId' may still be consumed via such a call. Also verify against consumption this scan cannot see at all (docs examples, published API surface, a runtime-built path/`new Worker(...)`) before deleting.
 - `src/core/features.ts` `isOptionalModuleId`: Checked for a dynamic import() call with a LITERAL string specifier resolving to 'src/core/features.ts' across the whole repo and found none. This scan can only see import() calls with a literal string specifier -- a dynamic import built from a variable or template literal (e.g. import(`./cmds/${name}.js`)) is invisible to it, so 'found none' means no LITERAL match was found, NOT that nothing imports this. 'isOptionalModuleId' may still be consumed via such a call. Also verify against consumption this scan cannot see at all (docs examples, published API surface, a runtime-built path/`new Worker(...)`) before deleting.
@@ -1671,7 +1669,7 @@ No other file imports these names, but their own module uses them.
 - `src/constants/tools.ts`: `TOOL_IDS`
 - `src/constants/version.ts`: `APP_DESCRIPTION`, `APP_NAME`, `APP_VERSION`, `BUILD_DATE`, `COPYRIGHT`, `RELEASE_CHANNEL`, `ReleaseChannel`, `parseVersion`
 - `src/contexts/PlatformContext.tsx`: `PlatformContextValue`, `PlatformProvider`, `ThemeMode`, `usePlatformContext`
-- `src/core/features.ts`: `CORE_FEATURES`, `CORE_FEATURE_IDS`, `CoreFeature`, `CoreFeatureId`, `OPTIONAL_MODULES`, `OPTIONAL_MODULE_IDS`, `OptionalModule`, `OptionalModuleId`
+- `src/core/features.ts`: `CORE_FEATURE_IDS`, `CoreFeature`, `CoreFeatureId`, `OPTIONAL_MODULE_IDS`, `OptionalModule`, `OptionalModuleId`
 - `src/hooks/usePageDrag.ts`: `DragState`, `UsePageDragOptions`, `UsePageDragReturn`
 - `src/hooks/usePageSelection.ts`: `UsePageSelectionOptions`, `UsePageSelectionReturn`
 - `src/hooks/usePlatform.ts`: `ElectronMenuEventHandlers`
