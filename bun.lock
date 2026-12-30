@@ -5,6 +5,14 @@
     "": {
       "name": "paperflow",
       "dependencies": {
+        "@fourjs/core": "file:./vendor/fourjs/fourjs-core-0.2.2.tgz",
+        "@fourjs/geometry": "file:./vendor/fourjs/fourjs-geometry-0.5.1.tgz",
+        "@fourjs/input": "file:./vendor/fourjs/fourjs-input-0.3.3.tgz",
+        "@fourjs/math": "file:./vendor/fourjs/fourjs-math-0.3.1.tgz",
+        "@fourjs/scene": "file:./vendor/fourjs/fourjs-scene-0.3.1.tgz",
+        "@fourjs/text": "file:./vendor/fourjs/fourjs-text-1.0.1.tgz",
+        "@fourjs/ui": "file:./vendor/fourjs/fourjs-ui-0.4.0.tgz",
+        "@fourjs/wasm-kernels": "file:./vendor/fourjs/fourjs-wasm-kernels-0.1.0.tgz",
         "@radix-ui/react-dialog": "^1.1.0",
         "@radix-ui/react-dropdown-menu": "^2.1.0",
         "@radix-ui/react-tabs": "^1.1.0",
@@ -56,6 +64,14 @@
     },
   },
   "overrides": {
+    "@fourjs/core": "file:./vendor/fourjs/fourjs-core-0.2.2.tgz",
+    "@fourjs/geometry": "file:./vendor/fourjs/fourjs-geometry-0.5.1.tgz",
+    "@fourjs/input": "file:./vendor/fourjs/fourjs-input-0.3.3.tgz",
+    "@fourjs/math": "file:./vendor/fourjs/fourjs-math-0.3.1.tgz",
+    "@fourjs/scene": "file:./vendor/fourjs/fourjs-scene-0.3.1.tgz",
+    "@fourjs/text": "file:./vendor/fourjs/fourjs-text-1.0.1.tgz",
+    "@fourjs/ui": "file:./vendor/fourjs/fourjs-ui-0.4.0.tgz",
+    "@fourjs/wasm-kernels": "file:./vendor/fourjs/fourjs-wasm-kernels-0.1.0.tgz",
     "@rollup/plugin-terser": "^1.0.0",
     "serialize-javascript": "^7.0.5",
     "tar": "^8.0.0",
@@ -359,6 +375,22 @@
     "@floating-ui/react-dom": ["@floating-ui/react-dom@2.1.8", "", { "dependencies": { "@floating-ui/dom": "^1.7.6" }, "peerDependencies": { "react": ">=16.8.0", "react-dom": ">=16.8.0" } }, "sha512-cC52bHwM/n/CxS87FH0yWdngEZrjdtLW/qVruo68qg+prK7ZQ4YGdut2GyDVpoGeAYe/h899rVeOVm6Oi40k2A=="],
 
     "@floating-ui/utils": ["@floating-ui/utils@0.2.11", "", {}, "sha512-RiB/yIh78pcIxl6lLMG0CgBXAZ2Y0eVHqMPYugu+9U0AeT6YBeiJpf7lbdJNIugFP5SIjwNRgo4DhR1Qxi26Gg=="],
+
+    "@fourjs/core": ["@fourjs/core@./vendor/fourjs/fourjs-core-0.2.2.tgz", {}, "sha512-AP/b7tXRXPRxbH8/XDJz5+RMLiWfUQ7mcjYrlPmHHGAVRJbWvAy3vhtKtSvke6O3HmvNtA+7XCO8g2MilpsI9A=="],
+
+    "@fourjs/geometry": ["@fourjs/geometry@./vendor/fourjs/fourjs-geometry-0.5.1.tgz", { "dependencies": { "@fourjs/core": "0.2.2", "@fourjs/math": "0.3.1", "@fourjs/wasm-kernels": "0.1.0" } }, "sha512-lUT7mY2eRJV64Konxcj3y8v8QtChvE4Fk8mhg4Ba7ZwdnSdsPgwZ02U5Q+DXmC8V4wPA07IY5LOxA8HyCTdSJA=="],
+
+    "@fourjs/input": ["@fourjs/input@./vendor/fourjs/fourjs-input-0.3.3.tgz", { "dependencies": { "@fourjs/core": "0.2.2", "@fourjs/geometry": "0.5.1", "@fourjs/math": "0.3.1", "@fourjs/scene": "0.3.1" } }, "sha512-9SPbj5mNkCLnnKb83eRMVfh2kK0kDBP7bawfYP2EZOWYmfRw1CHSp4RROIdcsZ+Vrp9k0USW1XLwswYkiq0jlw=="],
+
+    "@fourjs/math": ["@fourjs/math@./vendor/fourjs/fourjs-math-0.3.1.tgz", {}, "sha512-S+YzY1P0Y8CvvdIaE7TRezMCFZHvXPrmldfUbfqMhxCAHNSnIOycJHBSHA7zlcDeoB8zAKN2C/5+D730UDNEhQ=="],
+
+    "@fourjs/scene": ["@fourjs/scene@./vendor/fourjs/fourjs-scene-0.3.1.tgz", { "dependencies": { "@fourjs/core": "0.2.2", "@fourjs/math": "0.3.1" } }, "sha512-H/ZLVZhG2RV7WMu4w1JMQW7lr4uwcLGoTwpg7OzA+EzpK8TDal8rYG8nUNa5LvU3aV4JzpDg974WwuW1dBgFTg=="],
+
+    "@fourjs/text": ["@fourjs/text@./vendor/fourjs/fourjs-text-1.0.1.tgz", { "dependencies": { "@fourjs/core": "0.2.2", "@fourjs/geometry": "0.5.1", "@fourjs/math": "0.3.1" } }, "sha512-fE8+Jx17PlnHYrF56BLCXhRJ4HN4TAFJ4TXdIJkYDJca4yaHoGAwrNXQGRaEVvjgYJjfqZTp4izUsV8MPP3GBQ=="],
+
+    "@fourjs/ui": ["@fourjs/ui@./vendor/fourjs/fourjs-ui-0.4.0.tgz", { "dependencies": { "@fourjs/core": "0.2.2", "@fourjs/input": "0.3.3", "@fourjs/math": "0.3.1", "@fourjs/scene": "0.3.1", "@fourjs/text": "1.0.1" } }, "sha512-B/1lb117BTiVCwr4ObuQ0dWvLBlfCk8en5+Ct3dCtMpAG56jf4lymh40PoXrQhFDgMF/FTZ9oM9CRIX/Ko0RPQ=="],
+
+    "@fourjs/wasm-kernels": ["@fourjs/wasm-kernels@./vendor/fourjs/fourjs-wasm-kernels-0.1.0.tgz", {}, "sha512-MUKcsV0RosqBcxixEUlb4wAJ9qWpNimbv9rvX84xulzLc9ZILSMHfeVcogLQIRWX3NRHV85yni3qlr1WOXaxPA=="],
 
     "@isaacs/cliui": ["@isaacs/cliui@9.0.0", "", {}, "sha512-AokJm4tuBHillT+FpMtxQ60n8ObyXBatq7jD2/JA9dxbDDokKQm8KMht5ibGzLVU9IJDIKK4TPKgMHEYMn3lMg=="],
 
