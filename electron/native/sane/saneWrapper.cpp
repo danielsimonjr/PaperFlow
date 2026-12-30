@@ -85,6 +85,6 @@ Napi::Object Init(Napi::Env env, Napi::Object exports) {
     return SaneScanner::Init(env, exports);
 }
 
-NODE_API_MODULE(sane_wrapper, Init)
+NODE_API_MODULE(sane_wrapper, Init);
 
 } // namespace SaneWrapper

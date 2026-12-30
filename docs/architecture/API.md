@@ -101,6 +101,7 @@ import { useDocumentStore } from '@stores/documentStore';
 | `pageCount` | `number` | Total number of pages |
 | `currentPage` | `number` | Current page number (1-indexed) |
 | `zoom` | `number` | Zoom level (10-400) |
+| `zoomMode` | `manual`, `width` or `page` | Selected fitting mode |
 | `viewMode` | `'single' \| 'continuous' \| 'spread'` | Page view mode |
 | `isModified` | `boolean` | Whether document has unsaved changes |
 | `isLoading` | `boolean` | Loading state |
@@ -196,7 +197,7 @@ prevPage(); // currentPage becomes currentPage - 1 (min: 1)
 
 ---
 
-##### `setZoom(zoom: number): void`
+##### `setZoom(zoom: number, mode?: DocumentState['zoomMode']): void`
 
 Sets the zoom level directly.
 
@@ -212,12 +213,18 @@ setZoom(500); // Actually sets to 400
 
 **Parameters:**
 - `zoom` - Zoom percentage (10-400)
+- `mode` - The [document store](../../src/stores/documentStore.ts) selects `manual` when the caller omits the mode.
+
+##### `fitToWidth(): void` and `fitToPage(): void`
+
+These actions select `width` or `page`. The [viewer](../../src/components/viewer/VirtualizedViewer.tsx) computes the percentage after it reads the page dimensions.
+See [fitting and signature placement](DATAFLOW.md#fitting-and-signature-placement).
 
 ---
 
 ##### `zoomIn(): void`
 
-Increases zoom by 25%.
+Adds 25 percentage points, up to 400%, and returns to manual zoom.
 
 ```typescript
 const { zoomIn, zoom } = useDocumentStore();
@@ -228,7 +235,7 @@ zoomIn(); // zoom: 100 -> 125
 
 ##### `zoomOut(): void`
 
-Decreases zoom by 25%.
+Subtracts 25 percentage points, down to 10%, and returns to manual zoom.
 
 ```typescript
 const { zoomOut, zoom } = useDocumentStore();
@@ -239,7 +246,7 @@ zoomOut(); // zoom: 100 -> 75
 
 ##### `resetZoom(): void`
 
-Resets zoom to 100%.
+Sets manual zoom to 100%.
 
 ```typescript
 const { resetZoom } = useDocumentStore();
@@ -2326,4 +2333,11 @@ interface FileWatcherEvent {
 - [Offline-First Architecture](./offline-first.md)
 - [Enterprise Features](./enterprise-features.md)
 
-<!-- repo-map:no-verification -->
+## Verification
+
+The [repository graph](dependency-graph.json) includes application code, tools, tests and configuration.
+
+| Claim | Value | Source |
+| --- | ---: | --- |
+| totalExports | 3348 | dependency-graph.json |
+| totalInterfaces | 680 | dependency-graph.json |

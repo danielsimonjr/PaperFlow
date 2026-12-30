@@ -182,6 +182,6 @@ Napi::Object Init(Napi::Env env, Napi::Object exports) {
     return TwainScanner::Init(env, exports);
 }
 
-NODE_API_MODULE(twain_wrapper, Init)
+NODE_API_MODULE(twain_wrapper, Init);
 
 } // namespace TwainWrapper

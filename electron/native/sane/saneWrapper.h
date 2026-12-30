@@ -11,11 +11,15 @@
 #include <napi.h>
 #include <string>
 
+/** Native scanner bindings for SANE on Linux. */
 namespace SaneWrapper {
 
+/** Expose the placeholder scanner through the Node.js addon interface. */
 class SaneScanner : public Napi::ObjectWrap<SaneScanner> {
 public:
+    /** Register the scanner constructor and its methods on the module exports. */
     static Napi::Object Init(Napi::Env env, Napi::Object exports);
+    /** Create a scanner instance in the uninitialized state. */
     SaneScanner(const Napi::CallbackInfo& info);
 
 private:

@@ -1,6 +1,6 @@
 # PaperFlow Architecture
 
-PaperFlow is a PDF editor. It runs as a Progressive Web Application (PWA) in a browser and as a native Electron desktop application. This document describes the system architecture.
+PaperFlow is a PDF reader with markup and editing tools. It runs as a Progressive Web Application (PWA) in a browser and as a native Electron desktop application. This document describes the system architecture.
 
 ## Table of Contents
 
@@ -49,8 +49,8 @@ src/
 └── constants/      # Configuration constants
 
 electron/
-├── main/           # Main process modules (22 files)
-├── preload/        # Preload scripts (3 files)
+├── main/           # Main process modules (21 files)
+├── preload/        # Preload scripts (2 files)
 ├── ipc/            # IPC handlers (14 files)
 ├── workers/        # Worker threads (3 files)
 └── *.ts            # Feature modules (29 files)
@@ -296,6 +296,7 @@ interface DocumentState {
   pageCount: number;
   currentPage: number;
   zoom: number;
+  zoomMode: 'manual' | 'width' | 'page';
   viewMode: 'single' | 'continuous' | 'spread';
   isModified: boolean;
   isLoading: boolean;
@@ -306,9 +307,17 @@ interface DocumentState {
   loadDocument: (file: File) => Promise<void>;
   loadDocumentFromArrayBuffer: (data: ArrayBuffer | Uint8Array, fileName: string) => Promise<void>;
   setCurrentPage: (page: number) => void;
-  setZoom: (zoom: number) => void;
+  nextPage: () => void;
+  prevPage: () => void;
+  setZoom: (zoom: number, mode?: DocumentState['zoomMode']) => void;
+  zoomIn: () => void;
+  zoomOut: () => void;
+  resetZoom: () => void;
+  fitToWidth: () => void;
+  fitToPage: () => void;
   setViewMode: (mode: 'single' | 'continuous' | 'spread') => void;
   setModified: (modified: boolean) => void;
+  closeDocument: () => void;
 }
 ```
 

@@ -124,6 +124,7 @@ Run `npm run preview` to serve the production web build.
 | `npm run lint` | Run oxlint (`oxlint src`) |
 | `npm run typecheck` | Run TypeScript type checking |
 | `npm run test -- --run` | Run the Vitest suites once |
+| `npm run tools:deps` | Refresh the [architecture reports](docs/architecture/), including test imports |
 | `bun run docs:site` | Generate the website and reference in `site/` |
 | `npm run test:unit` | Run unit tests only |
 | `npm run test:integration` | Run integration tests |
@@ -137,6 +138,7 @@ Run `npm run preview` to serve the production web build.
 ## Documentation
 
 - [Documentation index](docs/README.md)
+- [Architecture overview](docs/architecture/OVERVIEW.md) and [data flow](docs/architecture/DATAFLOW.md)
 - [Product Roadmap](docs/roadmap/FUTURE_FEATURES.md)
 - [Phase 1 Development Plan (archived)](docs/archive/PHASE_1_DEVELOPMENT_PLAN.md)
 - [Phase 2 Development Plan](docs/planning/PHASE_2_DEVELOPMENT_PLAN.md)
