@@ -2,9 +2,9 @@ metadata:
   name: paperflow
   schemaVersion: 2.0.0
   language: typescript
-  totalFiles: 806
+  totalFiles: 809
   totalModules: 4
-  totalExports: 3443
+  totalExports: 3444
 modules:
   src:
     cli/config-schema-check.ts:
@@ -3144,14 +3144,11 @@ modules:
         - '@components/print/PrintDialog'
         - '@components/ui/Button'
         - '@components/ui/ThemeToggle'
-        - '@hooks/useFileSystem'
-        - '@lib/export/pdfExport'
+        - '@hooks/useEditorFileActions'
         - '@lib/fourjs/events'
         - '@lib/share/copyLink'
         - '@lib/share/emailShare'
-        - '@stores/annotationStore'
         - '@stores/documentStore'
-        - '@stores/formStore'
         - '@utils/cn'
         - lucide-react
         - react
@@ -4832,6 +4829,22 @@ modules:
       internalDependencies: []
       exports:
         - useDropZone
+    src/hooks/useEditorFileActions.ts:
+      externalDependencies:
+        - '@lib/export/pdfExport'
+        - '@lib/fourjs/events'
+        - '@stores/annotationStore'
+        - '@stores/documentStore'
+        - '@stores/formStore'
+        - react
+      nodeDependencies: []
+      internalDependencies:
+        - file: src/hooks/useFileSystem.ts
+          imports:
+            - useFileSystem
+          typeOnly: false
+      exports:
+        - useEditorFileActions
     src/hooks/useFileSystem.ts:
       externalDependencies:
         - '@lib/storage/fileHandler'
@@ -9381,9 +9394,8 @@ modules:
         - '@components/viewer/PDFViewer'
         - '@hooks/useAutoSave'
         - '@hooks/useBeforeUnload'
-        - '@hooks/useFileSystem'
+        - '@hooks/useEditorFileActions'
         - '@hooks/useFormFields'
-        - '@lib/export/pdfExport'
         - '@lib/fourjs'
         - '@stores/annotationStore'
         - '@stores/documentStore'
@@ -11013,6 +11025,14 @@ modules:
       nodeDependencies: []
       internalDependencies: []
       exports: []
+    tests/integration/export/editedPdf.test.ts:
+      externalDependencies:
+        - '@lib/export/pdfExport'
+        - pdf-lib
+        - vitest
+      nodeDependencies: []
+      internalDependencies: []
+      exports: []
     tests/integration/export/exportFlow.test.tsx:
       externalDependencies:
         - '@lib/export/compressPdf'
@@ -11667,6 +11687,8 @@ modules:
       exports: []
     tests/unit/hooks/useAutoSave.test.ts:
       externalDependencies:
+        - '@lib/pdf/saver'
+        - '@lib/storage/indexeddb'
         - '@testing-library/react'
         - vitest
       nodeDependencies: []
@@ -12253,6 +12275,20 @@ modules:
             - normalizeBasePath
           typeOnly: false
       exports: []
+    tests/unit/pages/EditorSaveDownload.test.tsx:
+      externalDependencies:
+        - '@lib/export/pdfExport'
+        - '@lib/fourjs'
+        - '@stores/annotationStore'
+        - '@stores/documentStore'
+        - '@stores/formStore'
+        - '@testing-library/react'
+        - '@testing-library/user-event'
+        - react-router
+        - vitest
+      nodeDependencies: []
+      internalDependencies: []
+      exports: []
     tests/unit/pages/Privacy.test.tsx:
       externalDependencies:
         - '@testing-library/react'
@@ -12403,21 +12439,21 @@ modules:
       internalDependencies: []
       exports: []
 statistics:
-  totalTypeScriptFiles: 806
-  totalSourceFiles: 806
+  totalTypeScriptFiles: 809
+  totalSourceFiles: 809
   totalModules: 4
-  totalLinesOfCode: 183642
-  totalExports: 3443
+  totalLinesOfCode: 183855
+  totalExports: 3444
   entryRoots: 4
   reachableFiles: 43
-  dormantFiles: 520
-  orphanedFiles: 518
+  dormantFiles: 521
+  orphanedFiles: 519
   testOnlyFiles: 2
   runtimeCircularDeps: 0
   typeOnlyCircularDeps: 3
   totalTypeOnlyImports: 91
-  noImporterFileCount: 244
-  unusedExportsCount: 1302
+  noImporterFileCount: 245
+  unusedExportsCount: 1303
   circularDepsTruncated: false
   runtimeCyclicComponents: 0
   typeOnlyCyclicComponents: 1
@@ -12425,7 +12461,7 @@ statistics:
   typeOnlyFilesInCycles: 4
   totalClasses: 71
   totalInterfaces: 698
-  totalFunctions: 1456
+  totalFunctions: 1457
   totalTypeGuards: 62
   totalEnums: 3
   totalConstants: 225
@@ -12437,7 +12473,7 @@ reachability:
     - tests/setup.ts
     - src/main.tsx
   reachableCount: 43
-  dormantCount: 520
+  dormantCount: 521
   orphaned:
     - cli/config-schema-check.ts
     - cli/validate-config.ts
@@ -12698,6 +12734,7 @@ reachability:
     - src/hooks/useClipboard.ts
     - src/hooks/useConnectionStatus.ts
     - src/hooks/useDropZone.ts
+    - src/hooks/useEditorFileActions.ts
     - src/hooks/useFileSystem.ts
     - src/hooks/useFormFields.ts
     - src/hooks/useFormNavigation.ts

@@ -16,7 +16,7 @@ import {
   FourCommandPalette,
   FourNotificationHost,
 } from '@components/fourjs';
-import { useFileSystem } from '@hooks/useFileSystem';
+import { useEditorFileActions } from '@hooks/useEditorFileActions';
 import { useBeforeUnload } from '@hooks/useBeforeUnload';
 import { useAutoSave } from '@hooks/useAutoSave';
 import { useFormFields } from '@hooks/useFormFields';
@@ -24,7 +24,6 @@ import { useAnnotationStore } from '@stores/annotationStore';
 import { useDocumentStore } from '@stores/documentStore';
 import { useSignatureStore } from '@stores/signatureStore';
 import { useUIStore, type EditorTool } from '@stores/uiStore';
-import { exportPdf } from '@lib/export/pdfExport';
 import {
   createPaperFlowCommands,
   notify,
@@ -54,8 +53,8 @@ export default function Editor() {
   const [showCompress, setShowCompress] = useState(false);
   const [showPrint, setShowPrint] = useState(false);
 
-  const { open, openFromUrl, save, download, isLoading, loadProgress, error } =
-    useFileSystem();
+  const { open, openFromUrl, handleSaveOrDownload, isLoading, loadProgress, error } =
+    useEditorFileActions();
   const isModified = useDocumentStore((state) => state.isModified);
   const documentError = useDocumentStore((state) => state.error);
   const fileName = useDocumentStore((state) => state.fileName);
@@ -153,50 +152,6 @@ export default function Editor() {
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [fileName]);
-
-  const handleSaveOrDownload = useCallback(
-    async (mode: 'save' | 'download') => {
-      const { fileData, fileName: currentFileName } =
-        useDocumentStore.getState();
-      if (!fileData) {
-        notify('No document open to save', 'warning');
-        return;
-      }
-      const annotations = useAnnotationStore.getState().annotations;
-      let bytes: Uint8Array;
-      try {
-        bytes = await exportPdf(
-          fileData,
-          { includeAnnotations: true, includeFormData: true },
-          annotations,
-          []
-        );
-      } catch {
-        bytes = new Uint8Array(fileData.slice(0));
-      }
-      const targetName = currentFileName ?? 'document.pdf';
-      if (mode === 'save') {
-        const saved = await save(bytes);
-        if (saved) {
-          paperflowEvents.emit('document:saved', {
-            fileName: targetName,
-            byteLength: bytes.byteLength,
-            mode: 'save',
-          });
-          notify(`Saved ${targetName}`, 'success');
-        }
-      } else {
-        download(bytes, targetName);
-        paperflowEvents.emit('document:saved', {
-          fileName: targetName,
-          byteLength: bytes.byteLength,
-          mode: 'download',
-        });
-        notify(`Downloaded ${targetName}`, 'success');
-      }
-    },
-    [download, save]
-  );
 
   const commandRegistry = useMemo(() => {
     const isMac =

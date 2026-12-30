@@ -7,11 +7,11 @@
     "`unreferencedAnywhereNotes`'s dynamic-import check (`_dynamic_import_referrers`) only sees `import(...)` calls with a LITERAL string specifier. A dynamic import built from a variable or template literal (e.g. `import(`./cmds/${name}.js`)`, a command-dispatcher pattern) is invisible to it -- 'found none' in a note means no LITERAL match was found, NOT that nothing imports the file."
   ],
   "summary": {
-    "unusedExportCount": 1302,
-    "unreferencedAnywhereCount": 546,
+    "unusedExportCount": 1303,
+    "unreferencedAnywhereCount": 547,
     "referencedInModuleCount": 756,
     "unclassifiedExportCount": 0,
-    "noImporterFileCount": 244
+    "noImporterFileCount": 245
   },
   "unreferencedAnywhere": {
     "electron/autoSave.ts": [
@@ -434,6 +434,9 @@
       "getOptionalModule",
       "isCoreFeatureId",
       "isOptionalModuleId"
+    ],
+    "src/hooks/useEditorFileActions.ts": [
+      "useEditorFileActions"
     ],
     "src/hooks/useKeyboardNavigation.ts": [
       "useFocusTrap"
@@ -1384,6 +1387,9 @@
       "getOptionalModule": "Checked for a dynamic import() call with a LITERAL string specifier resolving to 'src/core/features.ts' across the whole repo and found none. This scan can only see import() calls with a literal string specifier -- a dynamic import built from a variable or template literal (e.g. import(`./cmds/${name}.js`)) is invisible to it, so 'found none' means no LITERAL match was found, NOT that nothing imports this. 'getOptionalModule' may still be consumed via such a call. Also verify against consumption this scan cannot see at all (docs examples, published API surface, a runtime-built path/`new Worker(...)`) before deleting.",
       "isCoreFeatureId": "Checked for a dynamic import() call with a LITERAL string specifier resolving to 'src/core/features.ts' across the whole repo and found none. This scan can only see import() calls with a literal string specifier -- a dynamic import built from a variable or template literal (e.g. import(`./cmds/${name}.js`)) is invisible to it, so 'found none' means no LITERAL match was found, NOT that nothing imports this. 'isCoreFeatureId' may still be consumed via such a call. Also verify against consumption this scan cannot see at all (docs examples, published API surface, a runtime-built path/`new Worker(...)`) before deleting.",
       "isOptionalModuleId": "Checked for a dynamic import() call with a LITERAL string specifier resolving to 'src/core/features.ts' across the whole repo and found none. This scan can only see import() calls with a literal string specifier -- a dynamic import built from a variable or template literal (e.g. import(`./cmds/${name}.js`)) is invisible to it, so 'found none' means no LITERAL match was found, NOT that nothing imports this. 'isOptionalModuleId' may still be consumed via such a call. Also verify against consumption this scan cannot see at all (docs examples, published API surface, a runtime-built path/`new Worker(...)`) before deleting."
+    },
+    "src/hooks/useEditorFileActions.ts": {
+      "useEditorFileActions": "Checked for a dynamic import() call with a LITERAL string specifier resolving to 'src/hooks/useEditorFileActions.ts' across the whole repo and found none. This scan can only see import() calls with a literal string specifier -- a dynamic import built from a variable or template literal (e.g. import(`./cmds/${name}.js`)) is invisible to it, so 'found none' means no LITERAL match was found, NOT that nothing imports this. 'useEditorFileActions' may still be consumed via such a call. Also verify against consumption this scan cannot see at all (docs examples, published API surface, a runtime-built path/`new Worker(...)`) before deleting."
     },
     "src/hooks/useKeyboardNavigation.ts": {
       "useFocusTrap": "Checked for a dynamic import() call with a LITERAL string specifier resolving to 'src/hooks/useKeyboardNavigation.ts' across the whole repo and found none. This scan can only see import() calls with a literal string specifier -- a dynamic import built from a variable or template literal (e.g. import(`./cmds/${name}.js`)) is invisible to it, so 'found none' means no LITERAL match was found, NOT that nothing imports this. 'useFocusTrap' may still be consumed via such a call. Also verify against consumption this scan cannot see at all (docs examples, published API surface, a runtime-built path/`new Worker(...)`) before deleting."
@@ -3284,6 +3290,7 @@
     "src/constants/version.ts",
     "src/contexts/PlatformContext.tsx",
     "src/hooks/index.ts",
+    "src/hooks/useEditorFileActions.ts",
     "src/lib/accessibility/index.ts",
     "src/lib/annotations/drawingGeometry.ts",
     "src/lib/annotations/drawingSerializer.ts",

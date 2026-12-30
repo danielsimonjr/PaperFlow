@@ -1,4 +1,4 @@
-import { PDFDocument, rgb, StandardFonts } from 'pdf-lib';
+import { PDFDocument, type PDFFont, rgb, StandardFonts } from 'pdf-lib';
 import type { Annotation } from '@/types';
 import type { FormField } from '@/types';
 
@@ -141,6 +141,7 @@ export async function exportPdf(
 
   if (includeFormData && formFields.length > 0) {
     const font = await pdfDoc.embedFont(StandardFonts.Helvetica);
+    let checkFont: PDFFont | undefined;
 
     for (const field of formFields) {
       const page = pages[field.pageIndex];
@@ -158,13 +159,15 @@ export async function exportPdf(
           maxWidth: field.bounds.width - 4,
         });
       } else if (field.type === 'checkbox' && field.value === true) {
+        // Helvetica cannot encode the check mark.
+        checkFont ??= await pdfDoc.embedFont(StandardFonts.ZapfDingbats);
         const centerX = field.bounds.x + field.bounds.width / 2;
         const centerY = pageHeight - field.bounds.y - field.bounds.height / 2;
         page.drawText('\u2713', {
           x: centerX - 4,
           y: centerY - 4,
           size: 12,
-          font,
+          font: checkFont,
           color: rgb(0, 0, 0),
         });
       }

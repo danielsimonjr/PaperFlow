@@ -553,6 +553,7 @@ interface SettingsState {
 | `useClipboard.ts` | `useClipboard`, `copyToClipboard` |
 | `useConnectionStatus.ts` | `useConnectionStatus`, `useIsOnline`, `useOnReconnect`, `useOnDisconnect` |
 | `useDropZone.ts` | `useDropZone` |
+| `useEditorFileActions.ts` | `useEditorFileActions` |
 | `useFileSystem.ts` | `useFileSystem` |
 | `useFormFields.ts` | `useFormFields` |
 | `useFormNavigation.ts` | `useFormNavigation` |
@@ -573,7 +574,7 @@ interface SettingsState {
 | `useVirtualization.ts` | `useVirtualization`, `useDynamicVirtualization` |
 | `useVisiblePages.ts` | `useVisiblePages` |
 
-`src/hooks/index.ts` re-exports these hooks.
+`src/hooks/index.ts` re-exports selected hooks. The editor and header import `useEditorFileActions` directly.
 
 ---
 
@@ -757,5 +758,5 @@ The [repository graph](dependency-graph.json) includes application code, tools, 
 
 | Claim | Value | Source |
 | --- | ---: | --- |
-| totalFunctions | 1456 | dependency-graph.json |
+| totalFunctions | 1457 | dependency-graph.json |
 | totalClasses | 71 | dependency-graph.json |

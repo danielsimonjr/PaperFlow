@@ -63,7 +63,7 @@ The codebase is organized into the following modules:
 - **constants**: 5 files
 - **contexts**: 1 file
 - **core**: 1 file
-- **hooks**: 27 files
+- **hooks**: 28 files
 - **lib**: 177 files
 - **modules**: 11 files
 - **pages**: 6 files
@@ -3337,19 +3337,16 @@ The codebase is organized into the following modules:
 **External Dependencies:**
 | Package | Import |
 |---------|--------|
-| `react` | `useCallback, useState` |
+| `react` | `useState` |
 | `lucide-react` | `Command, Download, FileUp, Image, Link, Mail, Minimize2, PanelRight, Printer, Save, Settings` |
 | `react-router` | `Link` |
 | `@components/ui/Button` | `Button` |
 | `@components/ui/ThemeToggle` | `ThemeToggle` |
 | `@stores/documentStore` | `useDocumentStore` |
-| `@stores/annotationStore` | `useAnnotationStore` |
-| `@stores/formStore` | `useFormStore` |
-| `@hooks/useFileSystem` | `useFileSystem` |
+| `@hooks/useEditorFileActions` | `useEditorFileActions` |
 | `@components/export/ImageExportDialog` | `ImageExportDialog` |
 | `@components/export/CompressDialog` | `CompressDialog` |
 | `@components/print/PrintDialog` | `PrintDialog` |
-| `@lib/export/pdfExport` | `exportPdf` |
 | `@lib/share/emailShare` | `openEmailWithDocument` |
 | `@lib/share/copyLink` | `copyLinkToClipboard, isDocumentFromUrl` |
 | `@lib/fourjs/events` | `notify, paperflowEvents` |
@@ -5276,6 +5273,28 @@ The codebase is organized into the following modules:
 
 ---
 
+### `src/hooks/useEditorFileActions.ts` - Provide file actions for the editor and header. Only a successful export
+
+**External Dependencies:**
+| Package | Import |
+|---------|--------|
+| `react` | `useCallback` |
+| `@stores/annotationStore` | `useAnnotationStore` |
+| `@stores/documentStore` | `useDocumentStore` |
+| `@stores/formStore` | `useFormStore` |
+| `@lib/export/pdfExport` | `exportPdf` |
+| `@lib/fourjs/events` | `notify, paperflowEvents` |
+
+**Internal Dependencies:**
+| File | Imports | Type |
+|------|---------|------|
+| `./useFileSystem` | `useFileSystem` | Import |
+
+**Exports:**
+- Functions: `useEditorFileActions`
+
+---
+
 ### `src/hooks/useFileSystem.ts` - Open, save and download PDF files for the document store.
 
 **External Dependencies:**
@@ -6507,7 +6526,7 @@ The codebase is organized into the following modules:
 **External Dependencies:**
 | Package | Import |
 |---------|--------|
-| `pdf-lib` | `PDFDocument, rgb, StandardFonts` |
+| `pdf-lib` | `PDFDocument, PDFFont, rgb, StandardFonts` |
 
 **Exports:**
 - Interfaces: `PdfExportOptions`
@@ -8326,7 +8345,7 @@ The codebase is organized into the following modules:
 | `@components/export/CompressDialog` | `CompressDialog` |
 | `@components/print/PrintDialog` | `PrintDialog` |
 | `@components/fourjs` | `EditorInspector, FourCodeEditorModal, FourCommandPalette, FourNotificationHost` |
-| `@hooks/useFileSystem` | `useFileSystem` |
+| `@hooks/useEditorFileActions` | `useEditorFileActions` |
 | `@hooks/useBeforeUnload` | `useBeforeUnload` |
 | `@hooks/useAutoSave` | `useAutoSave` |
 | `@hooks/useFormFields` | `useFormFields` |
@@ -8334,7 +8353,6 @@ The codebase is organized into the following modules:
 | `@stores/documentStore` | `useDocumentStore` |
 | `@stores/signatureStore` | `useSignatureStore` |
 | `@stores/uiStore` | `useUIStore, EditorTool` |
-| `@lib/export/pdfExport` | `exportPdf` |
 | `@lib/fourjs` | `createPaperFlowCommands, notify, paperflowEvents, usePaperFlowEditorSession, CodeEditorModalMode, InspectorTab` |
 
 **Exports:**
@@ -9314,9 +9332,9 @@ graph TD
         N70[useClipboard]
         N71[useConnectionStatus]
         N72[useDropZone]
-        N73[useFileSystem]
-        N74[useFormFields]
-        N75[...17 more]
+        N73[useEditorFileActions]
+        N74[useFileSystem]
+        N75[...18 more]
     end
 
     subgraph Lib
@@ -9444,15 +9462,15 @@ graph TD
     N50 --> N49
     N50 --> N48
     N51 --> N55
-    N65 --> N73
+    N65 --> N74
     N65 --> N68
     N65 --> N72
     N65 --> N69
     N65 --> N66
-    N65 --> N74
     N65 --> N70
     N65 --> N67
     N65 --> N71
+    N73 --> N74
     N76 --> N78
     N77 --> N78
     N77 --> N76
@@ -9481,14 +9499,14 @@ graph TD
 
 | Category | Count |
 |----------|-------|
-| Total Source Files | 806 |
+| Total Source Files | 809 |
 | Subsystems | 23 |
-| Total Lines of Code | 183642 |
-| Total Exports | 3443 |
+| Total Lines of Code | 183855 |
+| Total Exports | 3444 |
 | Total Re-exports | 801 |
 | Total Classes | 71 |
 | Total Interfaces | 698 |
-| Total Functions | 1456 |
+| Total Functions | 1457 |
 | Total Type Guards | 62 |
 | Total Enums | 3 |
 | Type-only Imports | 91 |

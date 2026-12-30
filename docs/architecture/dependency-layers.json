@@ -7973,7 +7973,6 @@
           {
             "package": "react",
             "imports": [
-              "useCallback",
               "useState"
             ]
           },
@@ -8018,21 +8017,9 @@
             ]
           },
           {
-            "package": "@stores/annotationStore",
+            "package": "@hooks/useEditorFileActions",
             "imports": [
-              "useAnnotationStore"
-            ]
-          },
-          {
-            "package": "@stores/formStore",
-            "imports": [
-              "useFormStore"
-            ]
-          },
-          {
-            "package": "@hooks/useFileSystem",
-            "imports": [
-              "useFileSystem"
+              "useEditorFileActions"
             ]
           },
           {
@@ -8051,12 +8038,6 @@
             "package": "@components/print/PrintDialog",
             "imports": [
               "PrintDialog"
-            ]
-          },
-          {
-            "package": "@lib/export/pdfExport",
-            "imports": [
-              "exportPdf"
             ]
           },
           {
@@ -13287,6 +13268,64 @@
           "useDropZone"
         ]
       },
+      "src/hooks/useEditorFileActions.ts": {
+        "description": "Provide file actions for the editor and header. Only a successful export",
+        "externalDependencies": [
+          {
+            "package": "react",
+            "imports": [
+              "useCallback"
+            ]
+          },
+          {
+            "package": "@stores/annotationStore",
+            "imports": [
+              "useAnnotationStore"
+            ]
+          },
+          {
+            "package": "@stores/documentStore",
+            "imports": [
+              "useDocumentStore"
+            ]
+          },
+          {
+            "package": "@stores/formStore",
+            "imports": [
+              "useFormStore"
+            ]
+          },
+          {
+            "package": "@lib/export/pdfExport",
+            "imports": [
+              "exportPdf"
+            ]
+          },
+          {
+            "package": "@lib/fourjs/events",
+            "imports": [
+              "notify",
+              "paperflowEvents"
+            ]
+          }
+        ],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "./useFileSystem",
+            "imports": [
+              "useFileSystem"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "useEditorFileActions"
+        ],
+        "functions": [
+          "useEditorFileActions"
+        ]
+      },
       "src/hooks/useFileSystem.ts": {
         "description": "Open, save and download PDF files for the document store.",
         "externalDependencies": [
@@ -16900,6 +16939,7 @@
             "package": "pdf-lib",
             "imports": [
               "PDFDocument",
+              "PDFFont",
               "rgb",
               "StandardFonts"
             ]
@@ -22086,9 +22126,9 @@
             ]
           },
           {
-            "package": "@hooks/useFileSystem",
+            "package": "@hooks/useEditorFileActions",
             "imports": [
-              "useFileSystem"
+              "useEditorFileActions"
             ]
           },
           {
@@ -22132,12 +22172,6 @@
             "imports": [
               "useUIStore",
               "EditorTool"
-            ]
-          },
-          {
-            "package": "@lib/export/pdfExport",
-            "imports": [
-              "exportPdf"
             ]
           },
           {
@@ -24411,6 +24445,7 @@
         "src/hooks/useClipboard.ts",
         "src/hooks/useConnectionStatus.ts",
         "src/hooks/useDropZone.ts",
+        "src/hooks/useEditorFileActions.ts",
         "src/hooks/useFileSystem.ts",
         "src/hooks/useFormFields.ts",
         "src/hooks/useFormNavigation.ts",

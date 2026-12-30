@@ -41,7 +41,8 @@ export class PDFRenderer implements Disposable {
     //                                   leak document fragments before user intent.
     const { cMapUrl, cMapPacked, standardFontDataUrl } = getPdfJsAssetConfig();
     const loadingTask = pdfjsLib.getDocument({
-      data: source instanceof ArrayBuffer ? source : undefined,
+      // PDF.js transfers this buffer to its worker. Keep the editor's bytes for export.
+      data: source instanceof ArrayBuffer ? source.slice(0) : undefined,
       url: typeof source === 'string' ? source : undefined,
       password,
       cMapUrl,

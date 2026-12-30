@@ -2339,5 +2339,5 @@ The [repository graph](dependency-graph.json) includes application code, tools, 
 
 | Claim | Value | Source |
 | --- | ---: | --- |
-| totalExports | 3443 | dependency-graph.json |
+| totalExports | 3444 | dependency-graph.json |
 | totalInterfaces | 698 | dependency-graph.json |

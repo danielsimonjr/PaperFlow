@@ -10,7 +10,7 @@ The optional modules start disabled. See the [core feature guide](../core-featur
 
 | Metric | Value |
 |--------|-------|
-| Codebase Size | 806 source files (whole repository: `src/`, `electron/`, `tests/`, tools and configuration; see Verification) |
+| Codebase Size | 809 source files across the repository (see Verification) |
 | Frontend Framework | React + TypeScript + fourJS (`@fourjs/core`, `@fourjs/ui`, `@fourjs/ui/editor`) |
 | Desktop Framework | Electron |
 | Cloud Dependencies | Zero (all PDF.js, Tesseract OCR, and font assets bundled locally) |
@@ -22,6 +22,7 @@ The optional modules start disabled. See the [core feature guide](../core-featur
 | Reader task | Entry point | Responsibility |
 | --- | --- | --- |
 | Open a PDF | [File system hook](../../src/hooks/useFileSystem.ts) | Read the selected file and load the document store |
+| Save or download a PDF | [Editor file actions](../../src/hooks/useEditorFileActions.ts) | Export the edits before writing a file or starting a download |
 | Read a page | [Virtualized viewer](../../src/components/viewer/VirtualizedViewer.tsx) | Select the visible pages and fit them to the viewport |
 | Mark up a page | [Page canvas](../../src/components/viewer/PageCanvas.tsx) | Display annotations and signature controls over a rendered page |
 | Place a signature | [Signature placer](../../src/components/signatures/SignaturePlacer.tsx) | Convert the click to page coordinates and constrain the placement |
@@ -342,10 +343,10 @@ Each directory includes its subdirectories and index modules.
 
 | Directory | Files | Where to start |
 | --- | ---: | --- |
-| `src/` | 489 | [Application entry](../../src/main.tsx) and [routes](../../src/App.tsx) |
+| `src/` | 490 | [Application entry](../../src/main.tsx) and [routes](../../src/App.tsx) |
 | `src/pages/` | 6 | [Editor](../../src/pages/Editor.tsx) |
 | `src/components/` | 212 | [Page canvas](../../src/components/viewer/PageCanvas.tsx) |
-| `src/hooks/` | 27 | [File operations](../../src/hooks/useFileSystem.ts) |
+| `src/hooks/` | 28 | [File operations](../../src/hooks/useFileSystem.ts) |
 | `src/stores/` | 26 | [Document state](../../src/stores/documentStore.ts) |
 | `src/lib/` | 177 | [Browser storage](../../src/lib/storage/indexeddb.ts) |
 | `src/types/` | 12 | [PDF types](../../src/types/pdf.ts) |
@@ -354,7 +355,7 @@ Each directory includes its subdirectories and index modules.
 | `electron/preload/` | 2 | [Renderer bridge](../../electron/preload/index.ts) |
 | `electron/ipc/` | 14 | [Channel names](../../electron/ipc/channels.ts) |
 | `electron/workers/` | 3 | [PDF worker](../../electron/workers/pdfWorker.ts) |
-| `tests/` | 222 | [Document store tests](../../tests/unit/stores/documentStore.test.ts) |
+| `tests/` | 224 | [Document store tests](../../tests/unit/stores/documentStore.test.ts) |
 
 ---
 
@@ -568,7 +569,7 @@ Check: `repo-tools check . --docs=docs/architecture`
 
 | Claim | Value | Source |
 |---|---|---|
-| totalFiles | 806 | repo-tools map (file-inventory.json, whole repository: TypeScript and JavaScript source files) |
+| totalFiles | 809 | repo-tools map (file-inventory.json, whole repository: TypeScript and JavaScript source files) |
 
 The per-folder file counts in the Directory Structure section come from the same `file-inventory.json`. They are not `repo-tools check` metrics.
 

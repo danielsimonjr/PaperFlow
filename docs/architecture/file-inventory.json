@@ -1,25 +1,25 @@
 {
-  "totalFiles": 806,
+  "totalFiles": 809,
   "byDisposition": {
     "reachable": 40,
     "build-entry": 3,
     "test-only": 2,
-    "orphan": 518,
-    "test": 222,
+    "orphan": 519,
+    "test": 224,
     "tool": 13,
     "config": 8,
     "bench": 0,
     "example": 0
   },
   "byArea": {
-    "src": 563,
+    "src": 564,
     "config": 8,
     "tools": 13,
-    "tests": 222
+    "tests": 224
   },
   "byPackage": {
-    "(root)": 317,
-    "paperflow": 489
+    "(root)": 319,
+    "paperflow": 490
   },
   "files": [
     {
@@ -1371,7 +1371,7 @@
       "package": "paperflow",
       "area": "src",
       "disposition": "orphan",
-      "loc": 315
+      "loc": 243
     },
     {
       "file": "src/components/layout/MobileToolbar.tsx",
@@ -2228,6 +2228,13 @@
       "loc": 222
     },
     {
+      "file": "src/hooks/useEditorFileActions.ts",
+      "package": "paperflow",
+      "area": "src",
+      "disposition": "orphan",
+      "loc": 78
+    },
+    {
       "file": "src/hooks/useFileSystem.ts",
       "package": "paperflow",
       "area": "src",
@@ -2778,7 +2785,7 @@
       "package": "paperflow",
       "area": "src",
       "disposition": "orphan",
-      "loc": 175
+      "loc": 178
     },
     {
       "file": "src/lib/fileWatch/changeDetector.ts",
@@ -3261,7 +3268,7 @@
       "package": "paperflow",
       "area": "src",
       "disposition": "orphan",
-      "loc": 257
+      "loc": 258
     },
     {
       "file": "src/lib/pdf/saver.ts",
@@ -3688,7 +3695,7 @@
       "package": "paperflow",
       "area": "src",
       "disposition": "orphan",
-      "loc": 328
+      "loc": 283
     },
     {
       "file": "src/pages/Home.tsx",
@@ -4384,6 +4391,13 @@
       "loc": 329
     },
     {
+      "file": "tests/integration/export/editedPdf.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 26
+    },
+    {
       "file": "tests/integration/export/exportFlow.test.tsx",
       "package": "(root)",
       "area": "tests",
@@ -4892,7 +4906,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 28
+      "loc": 49
     },
     {
       "file": "tests/unit/hooks/useBeforeUnload.test.ts",
@@ -5333,7 +5347,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 404
+      "loc": 418
     },
     {
       "file": "tests/unit/lib/pdf/signatureEmbed.test.ts",
@@ -5474,6 +5488,13 @@
       "area": "tests",
       "disposition": "test",
       "loc": 143
+    },
+    {
+      "file": "tests/unit/pages/EditorSaveDownload.test.tsx",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 187
     },
     {
       "file": "tests/unit/pages/Privacy.test.tsx",
