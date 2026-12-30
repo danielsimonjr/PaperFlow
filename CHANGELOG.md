@@ -7,8 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- A [project website](https://danielsimonjr.com/PaperFlow/) with a searchable feature and API reference. Run `bun run docs:site` to generate the pages. The Site workflow publishes them with GitHub Pages.
+
 ### Changed
 
+- The README describes the core reader, optional modules and limits from the feature catalog. It includes a source installation, tested examples and the repository license.
 - The Enterprise and License optional modules are labelled in Settings: no setting reads the organization policy, and the license check gates no feature. Text only; no behaviour change.
 - The Scanner optional module is labelled in Settings and on its toolbar button: the dialog lists sample scanners and cannot scan yet. Text only; no behaviour change.
 - The README states the known limits of the unfinished features. The README no longer claims true redaction.
@@ -22,6 +27,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- Fit to width and Fit to page now use the viewer size and page dimensions. Manual zoom ends automatic fitting.
+- A signature now appears on the page where you place it. You can move and resize the signature. Opening another document clears page placements.
 - Correction: the Phase 2 entry of this changelog claimed "permanent redaction with content removal". The release did not ship redaction.
 - OCR: a page that fails no longer disappears silently. The dialog finishes the other pages and reports the failed page numbers through the OCR error (shown by OCRProgress).
 - Enterprise policy: the control inside `LockedSettingWrapper` is `inert` while its setting is locked, so keyboard focus and input cannot change a policy-managed setting (the overlay blocked pointer clicks only).
@@ -29,6 +36,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Security
 
+- Updated the locked `tar` dependency from 8.1.0 to 8.2.3 to clear two high-severity advisories in the CI audit.
 - **The Electron security defaults now run.** `applySecurityDefaults`, `preventNewWindows` and `preventUntrustedNavigation` had no caller, so the app set no permission handler and no guard for popups or navigation. The main process now guards every web contents, including a window created after startup (`app.on('web-contents-created')`).
   - **Links and popups:** `window.open` and `target="_blank"` never create an Electron window. An http, https or mailto link opens in the system browser or mail client. Every other scheme (file, javascript, data, blob, paperflow, tel), a URL with credentials and a malformed URL are blocked.
   - **Navigation:** navigation away from the app (will-navigate, will-frame-navigate, will-redirect) is blocked. The app may navigate only to its own page: the built index file, or the exact origin of the dev server in a dev run. An http, https or mailto target of a main-frame navigation opens outside the app instead. A `webview` cannot attach.

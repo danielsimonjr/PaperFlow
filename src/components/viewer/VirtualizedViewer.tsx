@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { PageCanvas } from './PageCanvas';
 import { PDFRenderer } from '@lib/pdf/renderer';
 import { useUIStore } from '@stores/uiStore';
+import { useDocumentStore } from '@stores/documentStore';
 import { cn } from '@utils/cn';
 import {
   spreadPlaceholderSize,
@@ -112,6 +113,8 @@ export function VirtualizedViewer({
   onWheel,
 }: VirtualizedViewerProps) {
   const activeTool = useUIStore((state) => state.activeTool);
+  const zoomMode = useDocumentStore((state) => state.zoomMode);
+  const setZoom = useDocumentStore((state) => state.setZoom);
   const scrollRef = useRef<HTMLDivElement>(null);
   const [scrollTop, setScrollTop] = useState(() => (currentPage - 1) * (DEFAULT_PAGE_HEIGHT * (zoom / 100) + PAGE_GAP));
   const [viewportHeight, setViewportHeight] = useState(0);
@@ -121,6 +124,42 @@ export function VirtualizedViewer({
   const fromScroll = useRef(false);
   const positioning = useRef(false);
   const pageHeights = measured?.renderer === renderer && measured.pageCount === pageCount ? measured : null;
+
+  useEffect(() => {
+    const container = scrollRef.current;
+    if (!container || zoomMode === 'manual') return;
+    let cancelled = false;
+    let observer: ResizeObserver | undefined;
+    const { left, right } = spreadSlots(currentPage, pageCount);
+    // A cover or trailing blank occupies the same space as its facing page.
+    const pages = layout === 'spread' ? [left ?? currentPage, right ?? currentPage] : [currentPage];
+    void Promise.all(pages.map((page) => renderer.getPageInfo(page))).then((sizes) => {
+      if (cancelled) return;
+      const width = sizes.reduce((sum, page) => sum + page.width, 0);
+      const height = Math.max(...sizes.map((page) => page.height));
+      if (width <= 0 || height <= 0) return;
+      const fit = () => {
+        const style = getComputedStyle(container);
+        const gap = layout === 'spread' ? parseFloat(style.columnGap) : 0;
+        const availableWidth = container.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight) - gap;
+        const availableHeight = container.clientHeight - parseFloat(style.paddingTop) - parseFloat(style.paddingBottom);
+        const scale = zoomMode === 'width'
+          ? availableWidth / width
+          : Math.min(availableWidth / width, availableHeight / height);
+        if (scale > 0) setZoom(scale * 100, zoomMode);
+      };
+      fit();
+      observer = new ResizeObserver(fit);
+      observer.observe(container);
+    }).catch(() => {
+      // PageCanvas reports rendering errors. Stop fitting if the page has no size.
+      if (!cancelled) useDocumentStore.getState().resetZoom();
+    });
+    return () => {
+      cancelled = true;
+      observer?.disconnect();
+    };
+  }, [renderer, layout, currentPage, pageCount, zoomMode, setZoom]);
 
   useEffect(() => {
     const container = scrollRef.current;
@@ -230,7 +269,7 @@ export function VirtualizedViewer({
         data-testid="view-mode"
         data-mode="single"
         className={cn(
-          'flex h-full items-center justify-center overflow-auto bg-gray-200 p-8 dark:bg-gray-800',
+          'flex h-full items-start justify-center overflow-auto bg-gray-200 p-8 dark:bg-gray-800 [&>*]:my-auto',
           panClass
         )}
         onWheel={onWheel}

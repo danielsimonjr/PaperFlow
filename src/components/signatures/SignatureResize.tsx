@@ -162,7 +162,8 @@ export function SignatureResize({ signature, scale }: SignatureResizeProps) {
 
   return (
     <div
-      className={`absolute ${isDragging ? 'cursor-grabbing' : 'cursor-grab'}`}
+      data-testid="signature-annotation"
+      className={`absolute z-20 ${isDragging ? 'cursor-grabbing' : 'cursor-grab'}`}
       style={{
         left: x,
         top: y,

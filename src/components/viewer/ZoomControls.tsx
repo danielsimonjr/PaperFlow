@@ -9,32 +9,16 @@ interface ZoomControlsProps {
 /**
  * Zoom controls: zoom out, the zoom level, zoom in, fit to width and fit to page.
  * The zoom level button resets the zoom to 100 percent. The component disables zoom out at 10 percent or less, and zoom
- * in at 400 percent or more. Fit to width and fit to page use fixed values, 100 and 75 percent, not the page size.
+ * in at 400 percent or more. The viewer measures the page and viewport for each fit mode.
  */
 export function ZoomControls({ className }: ZoomControlsProps) {
   const zoom = useDocumentStore((state) => state.zoom);
   const zoomIn = useDocumentStore((state) => state.zoomIn);
   const zoomOut = useDocumentStore((state) => state.zoomOut);
-  const setZoom = useDocumentStore((state) => state.setZoom);
-
-  // Reset zoom to 100%
-  const handleResetZoom = () => {
-    setZoom(100);
-  };
-
-  // Fit to width (approximately 100% for most documents)
-  const handleFitWidth = () => {
-    // This would ideally calculate based on container width
-    // For now, use a reasonable default
-    setZoom(100);
-  };
-
-  // Fit to page (show entire page)
-  const handleFitPage = () => {
-    // This would ideally calculate based on container dimensions
-    // For now, use a smaller zoom to fit page
-    setZoom(75);
-  };
+  const zoomMode = useDocumentStore((state) => state.zoomMode);
+  const resetZoom = useDocumentStore((state) => state.resetZoom);
+  const fitToWidth = useDocumentStore((state) => state.fitToWidth);
+  const fitToPage = useDocumentStore((state) => state.fitToPage);
 
   return (
     <div
@@ -54,13 +38,13 @@ export function ZoomControls({ className }: ZoomControlsProps) {
       </Button>
 
       <button
-        onClick={handleResetZoom}
+        onClick={resetZoom}
         className="min-w-[50px] text-center text-sm text-gray-600 hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-200"
         title="Reset to 100%"
-        aria-label={`Current zoom: ${zoom}%. Click to reset to 100%.`}
+        aria-label={`Current zoom: ${Math.round(zoom)}%. Click to reset to 100%.`}
         data-testid="zoom-level"
       >
-        {zoom}%
+        {Math.round(zoom)}%
       </button>
 
       <Button
@@ -80,7 +64,9 @@ export function ZoomControls({ className }: ZoomControlsProps) {
       <Button
         variant="ghost"
         size="sm"
-        onClick={handleFitWidth}
+        onClick={fitToWidth}
+        aria-pressed={zoomMode === 'width'}
+        className="aria-pressed:bg-primary-100 dark:aria-pressed:bg-primary-900"
         aria-label="Fit to width"
         title="Fit to width"
         data-testid="fit-width-btn"
@@ -91,12 +77,17 @@ export function ZoomControls({ className }: ZoomControlsProps) {
       <Button
         variant="ghost"
         size="sm"
-        onClick={handleFitPage}
+        onClick={fitToPage}
+        aria-pressed={zoomMode === 'page'}
+        className="aria-pressed:bg-primary-100 dark:aria-pressed:bg-primary-900"
         aria-label="Fit to page"
         title="Fit to page"
       >
         <Maximize className="h-4 w-4" />
       </Button>
+      <span role="status" className="sr-only" data-testid="zoom-mode">
+        {zoomMode === 'width' ? 'Fit to width' : zoomMode === 'page' ? 'Fit to page' : 'Manual zoom'}
+      </span>
     </div>
   );
 }

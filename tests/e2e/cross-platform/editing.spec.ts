@@ -225,6 +225,14 @@ test.describe('Cross-Platform Editing', () => {
       // Verify signature was placed
       const signatures = await page.locator('[data-testid="signature-annotation"]').count();
       expect(signatures).toBeGreaterThan(0);
+      const image = page.getByTestId('signature-annotation').getByRole('img', { name: 'Signature' });
+      await expect(image).toBeVisible();
+      await expect.poll(() => image.evaluate((node: HTMLImageElement) => node.naturalWidth)).toBeGreaterThan(0);
+      await page.keyboard.press('PageDown');
+      await expect(page.getByTestId('current-page')).toContainText('2');
+      await expect(image).toHaveCount(0);
+      await page.keyboard.press('PageUp');
+      await expect(image).toBeVisible();
     });
   });
 });

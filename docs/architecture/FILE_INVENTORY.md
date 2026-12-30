@@ -8,7 +8,7 @@ This report lists each source file that the map census finds, with a disposition
 
 **Language**: typescript
 
-**Total files**: 783
+**Total files**: 786
 
 ## Disposition counts
 
@@ -16,14 +16,14 @@ This report lists each source file that the map census finds, with a disposition
 | --- | --: | --- |
 | `reachable` | 40 | A `src`-area file that an entry root reaches. |
 | `build-entry` | 3 | A `src`-area file that is an entry root. |
-| `test-only` | 1 | A `src`-area file that only a test reaches. |
-| `orphan` | 506 | A `src`-area file that nothing reaches. Delete it, or wire it to a root. |
-| `test` | 217 | A file in a `test/` or `tests/` folder, or a `*.test.ts` or `*.spec.ts` file. |
-| `tool` | 8 | A file in a `tools/` or `scripts/` folder outside `src/`. |
+| `test-only` | 2 | A `src`-area file that only a test reaches. |
+| `orphan` | 505 | A `src`-area file that nothing reaches. Delete it, or wire it to a root. |
+| `test` | 218 | A file in a `test/` or `tests/` folder, or a `*.test.ts` or `*.spec.ts` file. |
+| `tool` | 10 | A file in a `tools/` or `scripts/` folder outside `src/`. |
 | `config` | 8 | A `*.config.*` file of TypeScript or JavaScript. |
 | `example` | 0 | A file in `examples/` or `docs/`. |
 | `bench` | 0 | A file in `bench/` or `benchmarks/`, or a `*.bench.*` file. |
-| **Total** | **783** | |
+| **Total** | **786** | |
 
 ## Per-area counts
 
@@ -31,14 +31,14 @@ This report lists each source file that the map census finds, with a disposition
 | --- | --: |
 | `config` | 8 |
 | `src` | 550 |
-| `tests` | 217 |
-| `tools` | 8 |
+| `tests` | 218 |
+| `tools` | 10 |
 
 ## Per-package counts
 
 | Package | Files |
 | --- | --: |
-| `(root)` | 307 |
+| `(root)` | 310 |
 | `paperflow` | 476 |
 
 ## All files
@@ -124,8 +124,10 @@ This report lists each source file that the map census finds, with a disposition
 | `scripts/build-electron.js` | (root) | tools | tool | 157 |
 | `scripts/dev-electron.js` | (root) | tools | tool | 170 |
 | `scripts/generate-sample-pdf.mjs` | (root) | tools | tool | 113 |
+| `scripts/generate-site.mjs` | (root) | tools | tool | 114 |
 | `scripts/notarize.js` | (root) | tools | tool | 104 |
 | `scripts/sign.js` | (root) | tools | tool | 183 |
+| `scripts/site.mjs` | (root) | tools | tool | 158 |
 | `server/update/types.ts` | (root) | src | orphan | 217 |
 | `src/App.tsx` | paperflow | src | reachable | 36 |
 | `src/components/accessibility/AccessibilityPanel.tsx` | paperflow | src | orphan | 65 |
@@ -298,8 +300,8 @@ This report lists each source file that the map census finds, with a disposition
 | `src/components/signatures/InitialsModal.tsx` | paperflow | src | orphan | 16 |
 | `src/components/signatures/SignatureList.tsx` | paperflow | src | orphan | 184 |
 | `src/components/signatures/SignatureModal.tsx` | paperflow | src | orphan | 185 |
-| `src/components/signatures/SignaturePlacer.tsx` | paperflow | src | orphan | 117 |
-| `src/components/signatures/SignatureResize.tsx` | paperflow | src | orphan | 213 |
+| `src/components/signatures/SignaturePlacer.tsx` | paperflow | src | orphan | 119 |
+| `src/components/signatures/SignatureResize.tsx` | paperflow | src | orphan | 214 |
 | `src/components/signatures/SignatureRotation.tsx` | paperflow | src | orphan | 129 |
 | `src/components/signatures/TypeSignature.tsx` | paperflow | src | orphan | 131 |
 | `src/components/signatures/index.ts` | paperflow | src | orphan | 17 |
@@ -326,12 +328,12 @@ This report lists each source file that the map census finds, with a disposition
 | `src/components/updates/UpdateNotification.tsx` | paperflow | src | orphan | 284 |
 | `src/components/viewer/DropZone.tsx` | paperflow | src | orphan | 114 |
 | `src/components/viewer/PDFViewer.tsx` | paperflow | src | orphan | 166 |
-| `src/components/viewer/PageCanvas.tsx` | paperflow | src | orphan | 280 |
+| `src/components/viewer/PageCanvas.tsx` | paperflow | src | orphan | 298 |
 | `src/components/viewer/PageNavigation.tsx` | paperflow | src | orphan | 129 |
 | `src/components/viewer/PageSkeleton.tsx` | paperflow | src | orphan | 76 |
 | `src/components/viewer/TextLayer.tsx` | paperflow | src | orphan | 207 |
-| `src/components/viewer/VirtualizedViewer.tsx` | paperflow | src | orphan | 367 |
-| `src/components/viewer/ZoomControls.tsx` | paperflow | src | orphan | 102 |
+| `src/components/viewer/VirtualizedViewer.tsx` | paperflow | src | orphan | 406 |
+| `src/components/viewer/ZoomControls.tsx` | paperflow | src | orphan | 93 |
 | `src/components/viewer/viewLayout.ts` | paperflow | src | orphan | 76 |
 | `src/constants/config.ts` | paperflow | src | orphan | 47 |
 | `src/constants/shortcuts.ts` | paperflow | src | orphan | 72 |
@@ -339,7 +341,7 @@ This report lists each source file that the map census finds, with a disposition
 | `src/constants/tools.ts` | paperflow | src | orphan | 56 |
 | `src/constants/version.ts` | paperflow | src | orphan | 130 |
 | `src/contexts/PlatformContext.tsx` | paperflow | src | orphan | 330 |
-| `src/core/features.ts` | paperflow | src | orphan | 244 |
+| `src/core/features.ts` | paperflow | src | test-only | 244 |
 | `src/hooks/index.ts` | paperflow | src | orphan | 52 |
 | `src/hooks/useAnnotationShortcuts.ts` | paperflow | src | orphan | 134 |
 | `src/hooks/useAnnounce.ts` | paperflow | src | orphan | 34 |
@@ -559,7 +561,7 @@ This report lists each source file that the map census finds, with a disposition
 | `src/stores/annotationStore.ts` | paperflow | src | orphan | 201 |
 | `src/stores/batchStore.ts` | paperflow | src | orphan | 243 |
 | `src/stores/comparisonStore.ts` | paperflow | src | orphan | 219 |
-| `src/stores/documentStore.ts` | paperflow | src | orphan | 188 |
+| `src/stores/documentStore.ts` | paperflow | src | orphan | 194 |
 | `src/stores/enterprisePolicyStore.ts` | paperflow | src | orphan | 311 |
 | `src/stores/fileWatchStore.ts` | paperflow | src | orphan | 404 |
 | `src/stores/formDesignerStore.ts` | paperflow | src | orphan | 444 |
@@ -610,8 +612,8 @@ This report lists each source file that the map census finds, with a disposition
 | `tests/e2e-electron/platformIntegration.spec.ts` | (root) | tests | test | 300 |
 | `tests/e2e-electron/updates.spec.ts` | (root) | tests | test | 246 |
 | `tests/e2e/browser-test.spec.ts` | (root) | tests | test | 196 |
-| `tests/e2e/cross-platform/core-features.spec.ts` | (root) | tests | test | 190 |
-| `tests/e2e/cross-platform/editing.spec.ts` | (root) | tests | test | 230 |
+| `tests/e2e/cross-platform/core-features.spec.ts` | (root) | tests | test | 204 |
+| `tests/e2e/cross-platform/editing.spec.ts` | (root) | tests | test | 238 |
 | `tests/e2e/full-feature-test.spec.ts` | (root) | tests | test | 605 |
 | `tests/e2e/helpers/openSampleDocument.ts` | (root) | tests | test | 21 |
 | `tests/e2e/helpers/withoutBrowserType.ts` | (root) | tests | test | 15 |
@@ -707,7 +709,7 @@ This report lists each source file that the map census finds, with a disposition
 | `tests/unit/components/scanner/EnhancementTools.test.tsx` | (root) | tests | test | 31 |
 | `tests/unit/components/signatures/CameraSignature.test.tsx` | (root) | tests | test | 102 |
 | `tests/unit/components/signatures/SignatureCanvas.test.tsx` | (root) | tests | test | 232 |
-| `tests/unit/components/signatures/SignaturePlacer.test.tsx` | (root) | tests | test | 235 |
+| `tests/unit/components/signatures/SignaturePlacer.test.tsx` | (root) | tests | test | 246 |
 | `tests/unit/components/toolbar/SearchBar.test.tsx` | (root) | tests | test | 111 |
 | `tests/unit/components/ui/AccessibleComponents.test.tsx` | (root) | tests | test | 86 |
 | `tests/unit/components/ui/Skeleton.test.tsx` | (root) | tests | test | 46 |
@@ -804,10 +806,11 @@ This report lists each source file that the map census finds, with a disposition
 | `tests/unit/modules/optionalModules.test.tsx` | (root) | tests | test | 295 |
 | `tests/unit/pages/Privacy.test.tsx` | (root) | tests | test | 88 |
 | `tests/unit/pages/Terms.test.tsx` | (root) | tests | test | 107 |
+| `tests/unit/scripts/site.test.ts` | (root) | tests | test | 58 |
 | `tests/unit/stores/annotationStore.test.ts` | (root) | tests | test | 308 |
 | `tests/unit/stores/batchStore.test.ts` | (root) | tests | test | 381 |
 | `tests/unit/stores/comparisonStore.test.ts` | (root) | tests | test | 434 |
-| `tests/unit/stores/documentStore.test.ts` | (root) | tests | test | 172 |
+| `tests/unit/stores/documentStore.test.ts` | (root) | tests | test | 199 |
 | `tests/unit/stores/formDesignerStore.test.ts` | (root) | tests | test | 475 |
 | `tests/unit/stores/formStore.test.ts` | (root) | tests | test | 292 |
 | `tests/unit/stores/historyStore.test.ts` | (root) | tests | test | 173 |
