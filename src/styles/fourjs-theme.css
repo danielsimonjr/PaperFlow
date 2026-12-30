@@ -1,0 +1,87 @@
+/* PaperFlow ↔ @fourjs/ui theme bridge
+ * Maps PaperFlow's warm-paper light mode and near-black dark mode CSS custom
+ * properties onto @fourjs/ui's [data-four="root"] tokens.
+ */
+
+:root [data-four="root"] {
+  --four-accent: var(--primary-900, #1E3A5F);
+  --four-surface: var(--paper-surface, #FBFAF7);
+  --four-ink: var(--paper-ink, #1C1917);
+  --four-border: var(--paper-border, #E6E0D6);
+  color-scheme: light;
+}
+
+.dark [data-four="root"] {
+  --four-accent: #60A5FA;
+  --four-surface: var(--paper-surface, #141414);
+  --four-ink: var(--paper-ink, #F4F1EA);
+  --four-border: var(--paper-border, #2A2A2A);
+  color-scheme: dark;
+}
+
+/* Compact inline host for segmented option groups inside PaperFlow sidebars and inspectors */
+.pf-four-inline [data-four="root"] {
+  background: transparent;
+  font-size: 0.75rem;
+  line-height: 1.25;
+}
+
+.pf-four-tabs [data-four="root"] [data-four="group"][role="tablist"] {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 2px;
+  padding: 2px;
+  border-radius: 8px;
+  width: 100%;
+}
+
+.pf-four-tabs [data-four="root"] [data-four="button"][role="tab"] {
+  flex: 1 1 0%;
+  min-height: 28px;
+  padding: 4px 8px;
+  font-size: 0.75rem;
+  border-radius: 6px;
+  white-space: nowrap;
+}
+
+/* Compact fourJS Slider inside Inspector */
+.pf-four-slider [data-four="root"] {
+  background: transparent;
+  gap: 0;
+}
+
+.pf-four-slider [data-four="root"] [data-four="input"][type="range"] {
+  width: 100%;
+  min-height: 24px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  cursor: pointer;
+}
+
+/* Tone accents for @fourjs/ui MessageBoard notifications */
+.pf-four-notifications [data-four="root"] {
+  background: transparent;
+  pointer-events: none;
+}
+
+.pf-four-notifications [data-four="root"] [data-four="messages"] {
+  z-index: 60;
+}
+
+.pf-four-notifications [data-four="root"] [data-four="message"][data-tone="success"] {
+  border-inline-start-color: #16a34a;
+}
+
+.pf-four-notifications [data-four="root"] [data-four="message"][data-tone="warning"] {
+  border-inline-start-color: #d97706;
+}
+
+.pf-four-notifications [data-four="root"] [data-four="message"][data-tone="error"] {
+  border-inline-start-color: #dc2626;
+}
+
+.pf-four-notifications [data-four="root"] [data-four="message"][data-tone="info"] {
+  border-inline-start-color: var(--four-accent);
+}

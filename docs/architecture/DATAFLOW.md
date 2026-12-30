@@ -82,7 +82,7 @@ Home page        useFileSystem       documentStore          PDFRenderer      PDF
 
 ### Open From URL
 
-The editor page reads the `url` query parameter. It calls `openFromUrl()` (`src/pages/Editor.tsx:50`). `openFromUrl()` (`src/hooks/useFileSystem.ts:76`) calls `fetchPdfFromUrl()` (`src/lib/storage/fileHandler.ts:98`). It then calls `loadDocumentFromArrayBuffer()`.
+The editor page reads the `url` query parameter. It calls `openFromUrl()` (`src/pages/Editor.tsx:87`). `openFromUrl()` (`src/hooks/useFileSystem.ts:76`) calls `fetchPdfFromUrl()` (`src/lib/storage/fileHandler.ts:98`). It then calls `loadDocumentFromArrayBuffer()`.
 
 ### Desktop Build
 
@@ -273,7 +273,7 @@ The application does not write annotations or form values into the PDF file. The
 
 | Path | Entry point | Output |
 |------|-------------|--------|
-| Autosave | `useAutoSave` hook, mounted in the editor (`src/pages/Editor.tsx:30`) | Loaded PDF bytes, unchanged. Stored in the `autoSave` object store. |
+| Autosave | `useAutoSave` hook, mounted in the editor (`src/pages/Editor.tsx:73`) | Loaded PDF bytes, unchanged. Stored in the `autoSave` object store. |
 | Save to file (web) | `useFileSystem().save()` (`src/hooks/useFileSystem.ts:108`) | Loaded PDF bytes, written to a file handle or downloaded. No component calls `save()`. |
 | Save to file (desktop) | `window.electron.saveFile()` (preload) | Loaded PDF bytes, written through the native save dialog. Only the wrapper `fileOperations.saveFile` calls it, and no module calls that wrapper. |
 
@@ -555,7 +555,7 @@ The file system hook action `open()` (`src/hooks/useFileSystem.ts:51-74`) sets i
 | File open (`useFileSystem.open()`) | Sets `error`. A cancelled file picker is ignored. |
 | Form field extraction (`useFormFields`) | Logs the error to the console. Clears the field list (`src/hooks/useFormFields.ts:57-59`). |
 | Desktop IPC (main process) | Returns `{ success: false, error }` (`electron/ipc/fileHandlers.ts`). The preload `saveFile()` discards this result. |
-| Autosave (editor) | Logs `Auto-save failed:` to the console (`src/pages/Editor.tsx:36`). |
+| Autosave (editor) | Logs `Auto-save failed:` to the console (`src/pages/Editor.tsx:79`). |
 | Offline queue | Skips items that are not ready for retry (`src/lib/offline/queueProcessor.ts:126-134`). |
 | Error reporting | `captureError()` (`src/lib/monitoring/sentry.ts:168`) has no caller. |
 

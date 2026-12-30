@@ -10,10 +10,10 @@ The optional modules start disabled. See the [core feature guide](../core-featur
 
 | Metric | Value |
 |--------|-------|
-| Codebase Size | 786 source files (whole repository: `src/`, `electron/`, `tests/`, tools and configuration; see Verification) |
-| Frontend Framework | React + TypeScript |
+| Codebase Size | 806 source files (whole repository: `src/`, `electron/`, `tests/`, tools and configuration; see Verification) |
+| Frontend Framework | React + TypeScript + fourJS (`@fourjs/core`, `@fourjs/ui`, `@fourjs/ui/editor`) |
 | Desktop Framework | Electron |
-| Cloud Dependencies | Zero (optional integrations available) |
+| Cloud Dependencies | Zero (all PDF.js, Tesseract OCR, and font assets bundled locally) |
 
 ---
 
@@ -40,14 +40,15 @@ The enterprise policy does not control settings. See the [enterprise notes](ente
 |                           UI LAYER (React)                              |
 |  +------------------------------------------------------------------+  |
 |  |  Pages: Home, Editor, Settings                                    |  |
-|  |  Components: 205 files                                            |  |
+|  |  Components: 212 files                                            |  |
+|  |    - fourjs/     fourJS inspector, command palette, code modal    |  |
 |  |    - viewer/     PDF rendering (PDFViewer, PageCanvas)            |  |
 |  |    - annotations/ Markup tools (StickyNote, DrawingCanvas)        |  |
 |  |    - forms/      Form fields (TextField, Checkbox, Dropdown)      |  |
 |  |    - signatures/ Place and draw (SignaturePlacer, DrawSignature)  |  |
 |  |    - batch/      Batch UI (BatchWizard, BatchDashboard)           |  |
 |  |    - offline/    Sync indicators (OfflineBanner, ConflictDialog)  |  |
-|  |  Hooks: 26 hook files (useSearch, useAutoSave, useOfflineSync)    |  |
+|  |  Hooks: 27 hook files (useSearch, useAutoSave, useOfflineSync)    |  |
 |  +------------------------------------------------------------------+  |
 +------------------------------------------------------------------------+
                                    |
@@ -341,19 +342,19 @@ Each directory includes its subdirectories and index modules.
 
 | Directory | Files | Where to start |
 | --- | ---: | --- |
-| `src/` | 476 | [Application entry](../../src/main.tsx) and [routes](../../src/App.tsx) |
+| `src/` | 489 | [Application entry](../../src/main.tsx) and [routes](../../src/App.tsx) |
 | `src/pages/` | 6 | [Editor](../../src/pages/Editor.tsx) |
-| `src/components/` | 205 | [Page canvas](../../src/components/viewer/PageCanvas.tsx) |
+| `src/components/` | 212 | [Page canvas](../../src/components/viewer/PageCanvas.tsx) |
 | `src/hooks/` | 27 | [File operations](../../src/hooks/useFileSystem.ts) |
 | `src/stores/` | 26 | [Document state](../../src/stores/documentStore.ts) |
-| `src/lib/` | 171 | [Browser storage](../../src/lib/storage/indexeddb.ts) |
+| `src/lib/` | 177 | [Browser storage](../../src/lib/storage/indexeddb.ts) |
 | `src/types/` | 12 | [PDF types](../../src/types/pdf.ts) |
 | `electron/` | 70 | [Desktop architecture](electron-architecture.md) |
 | `electron/main/` | 21 | [Window setup](../../electron/main/index.ts) |
 | `electron/preload/` | 2 | [Renderer bridge](../../electron/preload/index.ts) |
 | `electron/ipc/` | 14 | [Channel names](../../electron/ipc/channels.ts) |
 | `electron/workers/` | 3 | [PDF worker](../../electron/workers/pdfWorker.ts) |
-| `tests/` | 218 | [Document store tests](../../tests/unit/stores/documentStore.test.ts) |
+| `tests/` | 222 | [Document store tests](../../tests/unit/stores/documentStore.test.ts) |
 
 ---
 
@@ -483,6 +484,7 @@ The [desktop entry point](../../electron/main/index.ts) passes `VITE_DEV_SERVER_
 
 | Document | Description | Path |
 |----------|-------------|------|
+| [fourJS Integration & Vendoring Guide](../fourjs-integration/README.md) | Vendored `@fourjs/*` package graph, editor shell widgets, and `/paperflow/editor/` PWA deployment | `docs/fourjs-integration/README.md` |
 | [Electron Architecture](./electron-architecture.md) | Desktop application architecture, IPC design, security model | `docs/architecture/electron-architecture.md` |
 | [IPC Patterns](./ipc-patterns.md) | Inter-process communication patterns and best practices | `docs/architecture/ipc-patterns.md` |
 | [Offline-First Architecture](./offline-first.md) | Offline capabilities, sync engine, conflict resolution | `docs/architecture/offline-first.md` |
@@ -566,7 +568,7 @@ Check: `repo-tools check . --docs=docs/architecture`
 
 | Claim | Value | Source |
 |---|---|---|
-| totalFiles | 786 | repo-tools map (file-inventory.json, whole repository: TypeScript and JavaScript source files) |
+| totalFiles | 806 | repo-tools map (file-inventory.json, whole repository: TypeScript and JavaScript source files) |
 
 The per-folder file counts in the Directory Structure section come from the same `file-inventory.json`. They are not `repo-tools check` metrics.
 

@@ -757,5 +757,5 @@ The [repository graph](dependency-graph.json) includes application code, tools, 
 
 | Claim | Value | Source |
 | --- | ---: | --- |
-| totalFunctions | 1431 | dependency-graph.json |
-| totalClasses | 68 | dependency-graph.json |
+| totalFunctions | 1456 | dependency-graph.json |
+| totalClasses | 71 | dependency-graph.json |

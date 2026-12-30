@@ -1,12 +1,11 @@
 import * as pdfjsLib from 'pdfjs-dist';
+import type { Disposable } from '@fourjs/core';
+import { paperflowEvents } from '@lib/fourjs/events';
+import { getPdfJsAssetConfig } from '@lib/offline/offlineAssets';
 import type { PDFDocumentInfo, PDFPageInfo, PDFOutlineItem } from '@/types/pdf';
 
-// Configure worker - must be set before loading any documents
-// Use relative path for Electron (file:// protocol) since absolute paths resolve to drive root
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
-const isElectron = typeof (window as any).electron !== 'undefined' ||
-  (typeof window !== 'undefined' && window.location?.protocol === 'file:');
-pdfjsLib.GlobalWorkerOptions.workerSrc = isElectron ? './pdf.worker.min.js' : '/pdf.worker.min.js';
+// Configure local worker - must be set before loading any documents
+pdfjsLib.GlobalWorkerOptions.workerSrc = getPdfJsAssetConfig().workerSrc;
 
 /**
  * The size of a rendered page, in CSS pixels.
@@ -18,8 +17,9 @@ export interface RenderResult {
 
 /**
  * Loads a PDF with PDF.js, then renders its pages, reads their text and outline, and releases it.
+ * Implements `@fourjs/core`'s `Disposable` interface and emits document lifecycle events.
  */
-export class PDFRenderer {
+export class PDFRenderer implements Disposable {
   private document: pdfjsLib.PDFDocumentProxy | null = null;
   private renderTasks: Map<number, pdfjsLib.RenderTask> = new Map();
 
@@ -32,15 +32,21 @@ export class PDFRenderer {
       this.destroy();
     }
 
-    // Security-driven defaults:
-    //   isEvalSupported: false  — blocks PDF.js eval-based exploit paths
-    //                             (mitigates CVE-2024-4367 class issues).
-    //   disableAutoFetch: true   — no speculative network fetches that could
-    //                             leak document fragments before user intent.
+    // Security-driven & offline-first defaults:
+    //   cMapUrl / standardFontDataUrl — serve local CMaps and standard fonts
+    //                                   without any runtime CDN fetches.
+    //   isEvalSupported: false        — blocks PDF.js eval-based exploit paths
+    //                                   (mitigates CVE-2024-4367 class issues).
+    //   disableAutoFetch: true        — no speculative network fetches that could
+    //                                   leak document fragments before user intent.
+    const { cMapUrl, cMapPacked, standardFontDataUrl } = getPdfJsAssetConfig();
     const loadingTask = pdfjsLib.getDocument({
       data: source instanceof ArrayBuffer ? source : undefined,
       url: typeof source === 'string' ? source : undefined,
       password,
+      cMapUrl,
+      cMapPacked,
+      standardFontDataUrl,
       isEvalSupported: false,
       disableAutoFetch: true,
     });
@@ -50,7 +56,7 @@ export class PDFRenderer {
     const metadata = await this.document.getMetadata();
     const info = metadata.info as Record<string, unknown>;
 
-    return {
+    const documentInfo: PDFDocumentInfo = {
       numPages: this.document.numPages,
       title: info?.Title as string | undefined,
       author: info?.Author as string | undefined,
@@ -59,6 +65,15 @@ export class PDFRenderer {
       creator: info?.Creator as string | undefined,
       producer: info?.Producer as string | undefined,
     };
+
+    if (!paperflowEvents.isDisposed) {
+      paperflowEvents.emit('document:loaded', {
+        numPages: documentInfo.numPages,
+        title: documentInfo.title,
+      });
+    }
+
+    return documentInfo;
   }
 
   async renderPage(
@@ -227,6 +242,16 @@ export class PDFRenderer {
     if (this.document) {
       this.document.destroy();
       this.document = null;
+      if (!paperflowEvents.isDisposed) {
+        paperflowEvents.emit('document:closed', {});
+      }
     }
+  }
+
+  /**
+   * Disposes this renderer and releases its active PDF.js document (`@fourjs/core` `Disposable`).
+   */
+  dispose(): void {
+    this.destroy();
   }
 }

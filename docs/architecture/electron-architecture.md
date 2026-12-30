@@ -157,13 +157,14 @@ The default window options in `electron/main/windowManager.ts` use the same valu
 
 `electron/main/security.ts` defines two policies. `setupContentSecurityPolicy(window, isDev)` uses `DEVELOPMENT_CSP` when `isDev` is true. In all other cases, it uses `PRODUCTION_CSP`. The function adds the policy to the response headers of each request for the window.
 
-The production policy is this array, from lines 25 to 41:
+The production policy allows `'wasm-unsafe-eval'` in `script-src` for local WebAssembly compilation (Tesseract.js OCR and fourJS kernels) while keeping `'unsafe-inline'`, `'unsafe-eval'`, and all remote origins blocked (`connect-src 'self'`):
 
 ```typescript
 export const PRODUCTION_CSP = [
   "default-src 'self'",
-  // Script: no 'unsafe-inline' / 'unsafe-eval'. blob: needed for PDF.js worker.
-  "script-src 'self' blob:",
+  // Script: no 'unsafe-inline' / 'unsafe-eval'. 'wasm-unsafe-eval' enables local WASM;
+  // blob: needed for PDF.js worker.
+  "script-src 'self' 'wasm-unsafe-eval' blob:",
   "worker-src 'self' blob:",
   // Style: 'unsafe-inline' is retained because the renderer uses React inline
   // style={{...}} props (annotation positions, dynamic colors). Removing it
@@ -200,7 +201,7 @@ The entry point sets these headers for all sessions. Lines 169 to 179 of `electr
 ### Other Controls
 
 - The source does not import `@electron/remote`.
-- `openExternalUrl` in `electron/shell.ts` opens only URLs with the protocols `http:`, `https:`, `mailto:`, and `tel:`.
+- `openExternalUrl` in `electron/shell.ts` delegates to `parseExternalUrl`, opening only validated URLs with the protocols `http:`, `https:`, and `mailto:` (no credentials, max length 2048).
 - `electron/ipc/pathSandbox.ts` limits file access to approved paths. See [IPC Patterns](ipc-patterns.md).
 - `electron-builder.yml` enables the hardened runtime and notarization for macOS builds.
 
@@ -273,18 +274,20 @@ The tray listens for the `click`, `double-click`, and `right-click` events.
 
 `electron-builder.yml` at the repository root configures electron-builder. The scripts in `package.json` run the build:
 
+- `sync:assets` copies local PDF.js CMaps and standard fonts (`public/pdfjs/`) and Tesseract.js worker, six WASM cores, and `eng.traineddata.gz` (`public/tesseract/`) from `node_modules` so the packaged app runs completely offline with zero external CDN requests. Local `@fontsource/inter` and `@fontsource/caveat` fonts are bundled directly by Vite.
+- `electron:build-web` runs `sync:assets` and builds the renderer with `ELECTRON=true` (`base: './'`, `VitePWA` disabled, `HashRouter` in `src/main.tsx`), resolving local worker/OCR/CMap URLs via `src/lib/offline/offlineAssets.ts`.
 - `electron:compile` builds the main process code and the preload code with Vite.
-- `electron:build` runs the TypeScript build, the web build, the compile step, and `electron-builder`.
+- `electron:build` runs `sync:assets`, `tsc -b`, `electron:build-web`, `electron:compile`, and `electron-builder`.
 - `electron:dev` runs `scripts/dev-electron.js`.
 
 The configuration sets these values:
 
 - The application identifier is `com.paperflow.app`. The product name is `PaperFlow`.
-- The output folder is `release`. The build resources folder is `build`. The icons are in `build/icons/`.
-- The application files are `dist/`, `dist-electron/`, `package.json`, and `node_modules/`. The `node_modules/` entries exclude some test, documentation, and source map files. The application uses `asar`.
-- The extra resource `public/pdf.worker.min.js` is copied to the application.
+- The output folder is `release`. The build resources folder is `build`. The Windows icon is `build/icon.ico` and Linux icons live in `build/icons/`.
+- The application files are `dist/`, `dist-electron/`, `package.json`, and `node_modules/`. The `node_modules/` entries exclude test, documentation, TypeScript source, and source map files. The application uses `asar`.
+- The extra resource `public/pdf.worker.min.js` is copied to the application, while `dist/` carries the synced `pdfjs/` and `tesseract/` offline directories and local fonts/icons.
 - The publish targets are a GitHub provider and a generic provider.
-- The Windows target list contains only the portable target for x64. The NSIS target is commented out.
+- The Windows targets are both `nsis` (`PaperFlow-${version}-${os}-${arch}-Setup.exe`) and `portable` (`PaperFlow-${version}-${os}-${arch}-Portable.exe`) for `x64`, using `build/icon.ico`.
 - The macOS targets are DMG (x64, arm64, and universal), PKG (universal), and ZIP (x64 and arm64). The hardened runtime and notarization are enabled. The `afterSign` hook is commented out.
 - The Linux targets are AppImage, deb, and rpm (x64 and arm64), and snap and pacman (x64).
 - The configuration reads code signing and notarization credentials from environment variables. The variables are `CSC_LINK`, `CSC_KEY_PASSWORD`, `APPLE_ID`, `APPLE_APP_SPECIFIC_PASSWORD`, and `APPLE_TEAM_ID`. The comments in the file name these variables.

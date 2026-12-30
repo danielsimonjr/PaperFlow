@@ -18,6 +18,7 @@ import type {
 } from './types';
 import { PageSegmentationMode, OCREngineMode } from './types';
 import { getLanguageLoader } from './languageLoader';
+import { getTesseractAssetConfig } from '@lib/offline/offlineAssets';
 
 // Type for Tesseract worker
 type TesseractWorker = Tesseract.Worker;
@@ -68,8 +69,10 @@ export class OCREngine {
     this.reportProgress({ status: 'loading', progress: 0 });
 
     try {
-      // Create worker with progress logging
+      // Create worker with bundled offline assets by default (overridable via config)
+      const offlineAssets = getTesseractAssetConfig();
       this.worker = await Tesseract.createWorker(language, 1, {
+        ...offlineAssets,
         logger: (m: { status: string; progress: number; workerId?: string }) => {
           this.reportProgress({
             status: this.mapTesseractStatus(m.status),

@@ -5,6 +5,7 @@
 @import './styles/mobile.css';
 @import './styles/high-contrast.css';
 @import './styles/platform.css';
+@import './styles/fourjs-theme.css';
 
 :root {
   --primary-900: #1E3A5F;

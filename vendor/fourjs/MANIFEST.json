@@ -1,0 +1,72 @@
+{
+  "sourceRepo": "https://github.com/danielsimonjr/fourJS.git",
+  "commit": "c238ae90b092f970e09a0628b24a4a158812e1ee",
+  "shortCommit": "c238ae9",
+  "builtAt": "2026-12-30T03:07:42.584Z",
+  "packages": [
+    {
+      "name": "@fourjs/core",
+      "shortName": "core",
+      "version": "0.2.2",
+      "filename": "fourjs-core-0.2.2.tgz",
+      "sizeBytes": 59814,
+      "sha256": "e8e00f14624c067085f933c007aef2869a801178e05e77b0f65ae9c13170bdc0"
+    },
+    {
+      "name": "@fourjs/math",
+      "shortName": "math",
+      "version": "0.3.1",
+      "filename": "fourjs-math-0.3.1.tgz",
+      "sizeBytes": 114697,
+      "sha256": "ba0cde1de62763aedbcb9bd3faaeacb947470eef976b0610b1574e5c4345c106"
+    },
+    {
+      "name": "@fourjs/wasm-kernels",
+      "shortName": "wasm-kernels",
+      "version": "0.1.0",
+      "filename": "fourjs-wasm-kernels-0.1.0.tgz",
+      "sizeBytes": 20865,
+      "sha256": "0425ef33c3273926ed87b134991ac421a1050551bbe75904e57af20bda7b5e8a"
+    },
+    {
+      "name": "@fourjs/geometry",
+      "shortName": "geometry",
+      "version": "0.5.1",
+      "filename": "fourjs-geometry-0.5.1.tgz",
+      "sizeBytes": 416718,
+      "sha256": "f2e9bb7175d0d83c70d0a4d0ca464d91bd424d371c3fb9e372e2406c6ae09534"
+    },
+    {
+      "name": "@fourjs/scene",
+      "shortName": "scene",
+      "version": "0.3.1",
+      "filename": "fourjs-scene-0.3.1.tgz",
+      "sizeBytes": 155248,
+      "sha256": "03cf6e8aa1596c0723e767bb38d408f3c3c1bfb85e450370e7e524bd12d0f95a"
+    },
+    {
+      "name": "@fourjs/input",
+      "shortName": "input",
+      "version": "0.3.3",
+      "filename": "fourjs-input-0.3.3.tgz",
+      "sizeBytes": 90934,
+      "sha256": "fc952f13ad0136ab26e0fb9e6887904313c2125f687ff31ce730c9c61342ccfa"
+    },
+    {
+      "name": "@fourjs/text",
+      "shortName": "text",
+      "version": "1.0.1",
+      "filename": "fourjs-text-1.0.1.tgz",
+      "sizeBytes": 124472,
+      "sha256": "31a5a673e493cabe420724bd46a309cd45b3a790c91f7817ff2c88584cbd7185"
+    },
+    {
+      "name": "@fourjs/ui",
+      "shortName": "ui",
+      "version": "0.4.0",
+      "filename": "fourjs-ui-0.4.0.tgz",
+      "sizeBytes": 502522,
+      "sha256": "fdbf38a1f911877a60127f2a934111a42dc8ee17194d5032f4806c9f22268a54"
+    }
+  ]
+}

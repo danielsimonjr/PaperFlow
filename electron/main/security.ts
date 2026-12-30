@@ -17,15 +17,17 @@ import { fileURLToPath } from 'url';
  * keep 'unsafe-inline' for styles only because Tailwind/React inline a small
  * amount of style content; scripts and eval are blocked outright.
  *
- * - Allows scripts only from 'self' and blob: (PDF.js worker bootstrap)
+ * - Allows scripts only from 'self', 'wasm-unsafe-eval' (local WASM compilation
+ *   for Tesseract OCR and fourJS kernels), and blob: (PDF.js worker bootstrap)
  * - Allows blob: URLs for PDF.js worker
  * - Allows data: URLs for fonts and images
- * - Blocks remote code execution
+ * - Blocks remote code execution and all remote network connections
  */
 export const PRODUCTION_CSP = [
   "default-src 'self'",
-  // Script: no 'unsafe-inline' / 'unsafe-eval'. blob: needed for PDF.js worker.
-  "script-src 'self' blob:",
+  // Script: no 'unsafe-inline' / 'unsafe-eval'. 'wasm-unsafe-eval' enables local WASM;
+  // blob: needed for PDF.js worker.
+  "script-src 'self' 'wasm-unsafe-eval' blob:",
   "worker-src 'self' blob:",
   // Style: 'unsafe-inline' is retained because the renderer uses React inline
   // style={{...}} props (annotation positions, dynamic colors). Removing it

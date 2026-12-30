@@ -59,12 +59,12 @@ The codebase is organized into the following modules:
 - **public**: 1 file
 - **server/update**: 1 file
 - **root**: 4 files
-- **components**: 205 files
+- **components**: 212 files
 - **constants**: 5 files
 - **contexts**: 1 file
 - **core**: 1 file
 - **hooks**: 27 files
-- **lib**: 171 files
+- **lib**: 177 files
 - **modules**: 11 files
 - **pages**: 6 files
 - **stores**: 26 files
@@ -1687,6 +1687,12 @@ The codebase is organized into the following modules:
 | `react` | `StrictMode` |
 | `react-dom/client` | `createRoot` |
 | `react-router` | `BrowserRouter, HashRouter` |
+| `@fontsource/inter/400.css` | `` |
+| `@fontsource/inter/500.css` | `` |
+| `@fontsource/inter/600.css` | `` |
+| `@fontsource/inter/700.css` | `` |
+| `@fontsource/caveat/400.css` | `` |
+| `@fontsource/caveat/700.css` | `` |
 
 **Internal Dependencies:**
 | File | Imports | Type |
@@ -3079,6 +3085,160 @@ The codebase is organized into the following modules:
 
 ---
 
+### `src/components/fourjs/EditorInspector.tsx` - Props for the collapsible right-hand `EditorInspector` panel.
+
+**External Dependencies:**
+| Package | Import |
+|---------|--------|
+| `react` | `useCallback, useEffect, useMemo, useRef, useState` |
+| `lucide-react` | `Code2, FileText, History, Redo2, SlidersHorizontal, Trash2, Undo2, X` |
+| `@fourjs/ui` | `Slider, BrowserView` |
+| `@components/editor/TextProperties` | `TextProperties` |
+| `@components/annotations/SelectionPopup` | `HIGHLIGHT_COLORS` |
+| `@components/annotations/drawingColors` | `DRAWING_COLORS` |
+| `@stores/annotationStore` | `useAnnotationStore` |
+| `@stores/documentStore` | `useDocumentStore` |
+| `@stores/ocrStore` | `useOCRStore` |
+| `@stores/textStore` | `useTextStore` |
+| `@stores/uiStore` | `useUIStore` |
+| `@lib/fourjs/units` | `formatPdfLength, formatPdfPageDimensions, PdfDisplayUnit` |
+| `@lib/fourjs/editorSession` | `usePaperFlowEditorSession` |
+| `@lib/fourjs/events` | `notify, paperflowEvents, CodeEditorModalMode, InspectorTab` |
+| `@utils/cn` | `cn` |
+
+**Internal Dependencies:**
+| File | Imports | Type |
+|------|---------|------|
+| `./FourOptionGroup` | `FourOptionGroup, FourOptionItem` | Import |
+| `./FourUIHost` | `FourUIHost` | Import |
+
+**Exports:**
+- Interfaces: `EditorInspectorProps`
+- Functions: `EditorInspector`
+
+---
+
+### `src/components/fourjs/FourCodeEditorModal.tsx` - Props for `FourCodeEditorModal`.
+
+**External Dependencies:**
+| Package | Import |
+|---------|--------|
+| `react` | `useCallback, useEffect, useMemo, useRef, useState` |
+| `lucide-react` | `Check, Code2, Copy, X` |
+| `@fourjs/ui/editor` | `createEditor, getDefaultThemeService, CodeEditor` |
+| `@stores/annotationStore` | `useAnnotationStore` |
+| `@stores/documentStore` | `useDocumentStore` |
+| `@stores/ocrStore` | `useOCRStore` |
+| `@stores/uiStore` | `useUIStore` |
+| `@lib/fourjs/events` | `notify, paperflowEvents, CodeEditorModalMode` |
+
+**Internal Dependencies:**
+| File | Imports | Type |
+|------|---------|------|
+| `./FourOptionGroup` | `FourOptionGroup, FourOptionItem` | Import |
+
+**Exports:**
+- Interfaces: `FourCodeEditorModalProps`
+- Functions: `FourCodeEditorModal`
+
+---
+
+### `src/components/fourjs/FourCommandPalette.tsx` - Props for `FourCommandPalette`.
+
+**External Dependencies:**
+| Package | Import |
+|---------|--------|
+| `react` | `useCallback, useEffect, useMemo, useRef, useState` |
+| `lucide-react` | `Command, Search, X` |
+| `@fourjs/ui/editor` | `CommandPaletteItem` |
+| `@lib/fourjs/commands` | `PaperFlowCommandRegistry` |
+| `@utils/cn` | `cn` |
+
+**Exports:**
+- Interfaces: `FourCommandPaletteProps`
+- Functions: `FourCommandPalette`
+
+---
+
+### `src/components/fourjs/FourNotificationHost.tsx` - Props for `FourNotificationHost`.
+
+**External Dependencies:**
+| Package | Import |
+|---------|--------|
+| `react` | `useCallback, useEffect, useMemo, useRef` |
+| `@fourjs/ui` | `MessageBoard, BoardMessage, BrowserElement, BrowserView, UIWidget` |
+| `@lib/fourjs/events` | `paperflowEvents, NotificationTone` |
+
+**Internal Dependencies:**
+| File | Imports | Type |
+|------|---------|------|
+| `./FourUIHost` | `FourUIHost` | Import |
+
+**Exports:**
+- Interfaces: `FourNotificationHostProps`
+- Functions: `FourNotificationHost`
+
+---
+
+### `src/components/fourjs/FourOptionGroup.tsx` - Single option entry displayed inside `FourOptionGroup`.
+
+**External Dependencies:**
+| Package | Import |
+|---------|--------|
+| `react` | `useCallback, useEffect, useMemo, useRef, useState` |
+| `@fourjs/ui` | `OptionGroup, BrowserElement, BrowserView, UIWidget` |
+| `@utils/cn` | `cn` |
+
+**Internal Dependencies:**
+| File | Imports | Type |
+|------|---------|------|
+| `./FourUIHost` | `FourUIHost` | Import |
+
+**Exports:**
+- Interfaces: `FourOptionItem`, `FourOptionGroupProps`
+- Functions: `FourOptionGroup`
+
+---
+
+### `src/components/fourjs/FourUIHost.tsx` - Ensures the scoped `@fourjs/ui` default stylesheet (`uiTheme`) is injected once
+
+**External Dependencies:**
+| Package | Import |
+|---------|--------|
+| `react` | `useEffect, useRef` |
+| `@fourjs/ui` | `mountUI, uiTheme, BrowserOptions, BrowserView, UIWidget` |
+
+**Exports:**
+- Interfaces: `FourUIHostProps`
+- Functions: `ensureFourUIStyles`, `FourUIHost`
+
+---
+
+### `src/components/fourjs/index.ts` - Package entry point for fourjs (re-exports 14 symbols)
+
+**Internal Dependencies:**
+| File | Imports | Type |
+|------|---------|------|
+| `./FourUIHost` | `FourUIHost, ensureFourUIStyles, FourUIHostProps` | Re-export |
+| `./FourOptionGroup` | `FourOptionGroup, FourOptionGroupProps, FourOptionItem` | Re-export |
+| `./FourNotificationHost` | `FourNotificationHost, FourNotificationHostProps` | Re-export |
+| `./FourCommandPalette` | `FourCommandPalette, FourCommandPaletteProps` | Re-export |
+| `./EditorInspector` | `EditorInspector, EditorInspectorProps` | Re-export |
+| `./FourCodeEditorModal` | `FourCodeEditorModal, FourCodeEditorModalProps` | Re-export |
+
+**Exports:**
+- Re-exports:
+
+  ```text
+  FourUIHost, ensureFourUIStyles, FourUIHostProps, FourOptionGroup, FourOptionGroupProps,
+  FourOptionItem, FourNotificationHost, FourNotificationHostProps, FourCommandPalette,
+  FourCommandPaletteProps, EditorInspector, EditorInspectorProps, FourCodeEditorModal,
+  FourCodeEditorModalProps
+  ```
+
+
+---
+
 ### `src/components/help/KeyboardShortcutsDialog.tsx` - Keyboard Shortcuts Dialog
 
 **External Dependencies:**
@@ -3172,24 +3332,31 @@ The codebase is organized into the following modules:
 
 ---
 
-### `src/components/layout/Header.tsx` - The top bar has the PaperFlow home link and the open file name.
+### `src/components/layout/Header.tsx` - Optional shell callbacks for the top `Header` bar.
 
 **External Dependencies:**
 | Package | Import |
 |---------|--------|
-| `react` | `useState` |
-| `lucide-react` | `FileUp, Save, Download, Settings, Printer, Image, Minimize2, Mail, Link` |
+| `react` | `useCallback, useState` |
+| `lucide-react` | `Command, Download, FileUp, Image, Link, Mail, Minimize2, PanelRight, Printer, Save, Settings` |
 | `react-router` | `Link` |
 | `@components/ui/Button` | `Button` |
 | `@components/ui/ThemeToggle` | `ThemeToggle` |
 | `@stores/documentStore` | `useDocumentStore` |
+| `@stores/annotationStore` | `useAnnotationStore` |
+| `@stores/formStore` | `useFormStore` |
+| `@hooks/useFileSystem` | `useFileSystem` |
 | `@components/export/ImageExportDialog` | `ImageExportDialog` |
 | `@components/export/CompressDialog` | `CompressDialog` |
 | `@components/print/PrintDialog` | `PrintDialog` |
+| `@lib/export/pdfExport` | `exportPdf` |
 | `@lib/share/emailShare` | `openEmailWithDocument` |
 | `@lib/share/copyLink` | `copyLinkToClipboard, isDocumentFromUrl` |
+| `@lib/fourjs/events` | `notify, paperflowEvents` |
+| `@utils/cn` | `cn` |
 
 **Exports:**
+- Interfaces: `HeaderProps`
 - Functions: `Header`
 
 ---
@@ -3210,15 +3377,20 @@ The codebase is organized into the following modules:
 
 ---
 
-### `src/components/layout/Sidebar.tsx` - The collapsible side panel contains page thumbnails, an outline, and an annotations tab.
+### `src/components/layout/Sidebar.tsx` - Collapsible left sidebar with `@fourjs/ui` `OptionGroup` tabs for page thumbnails,
 
 **External Dependencies:**
 | Package | Import |
 |---------|--------|
-| `react` | `useState` |
-| `lucide-react` | `ChevronLeft, ChevronRight, Layers, Bookmark, FileText` |
+| `react` | `useCallback, useState` |
+| `lucide-react` | `ChevronLeft, ChevronRight` |
 | `@components/sidebar/ThumbnailSidebar` | `ThumbnailSidebar` |
 | `@components/sidebar/OutlinePanel` | `OutlinePanel` |
+| `@components/fourjs/FourOptionGroup` | `FourOptionGroup, FourOptionItem` |
+| `@stores/annotationStore` | `useAnnotationStore` |
+| `@stores/documentStore` | `useDocumentStore` |
+| `@stores/uiStore` | `useUIStore` |
+| `@lib/fourjs/events` | `paperflowEvents` |
 | `@utils/cn` | `cn` |
 
 **Exports:**
@@ -3241,13 +3413,13 @@ The codebase is organized into the following modules:
 
 ---
 
-### `src/components/layout/Toolbar.tsx` - The main editing toolbar has tool buttons, export and import, and view, page and zoom controls.
+### `src/components/layout/Toolbar.tsx` - The main editing toolbar has tool buttons, signature, OCR, code/JSON inspector,
 
 **External Dependencies:**
 | Package | Import |
 |---------|--------|
 | `react` | `useState` |
-| `lucide-react` | `Highlighter, StickyNote, Pencil, Type, Hand, MousePointer, Square, Circle, ArrowRight, Minus, Underline, Strikethrough, FileDown, PenLine` |
+| `lucide-react` | `ArrowRight, Circle, Code2, FileDown, Hand, Highlighter, Minus, MousePointer, Pencil, PenLine, ScanText, Square, StickyNote, Strikethrough, Type, Underline` |
 | `@components/toolbar/ViewModeToggle` | `ViewModeToggle` |
 | `@components/viewer/PageNavigation` | `PageNavigation` |
 | `@components/viewer/ZoomControls` | `ZoomControls` |
@@ -3257,6 +3429,7 @@ The codebase is organized into the following modules:
 | `@stores/signatureStore` | `useSignatureStore` |
 | `@components/signatures/SignatureModal` | `SignatureModal` |
 | `@hooks/useAnnotationShortcuts` | `useAnnotationShortcuts` |
+| `@lib/fourjs/events` | `paperflowEvents` |
 | `@utils/cn` | `cn` |
 
 **Exports:**
@@ -6707,6 +6880,102 @@ The codebase is organized into the following modules:
 
 ---
 
+### `src/lib/fourjs/commands.ts` - Callback handlers invoked by PaperFlow's fourJS command palette actions.
+
+**External Dependencies:**
+| Package | Import |
+|---------|--------|
+| `@fourjs/core` | `disposeAll, Disposable` |
+| `@fourjs/ui/editor` | `ActionRegistry, CommandPaletteModel, CommandRegistry, ContextKeyService, KeyCode, KeyMod, KeybindingService, CommandPaletteItem, IActionDescriptor` |
+
+**Internal Dependencies:**
+| File | Imports | Type |
+|------|---------|------|
+| `./events` | `paperflowEvents` | Import |
+
+**Exports:**
+- Classes: `PaperFlowCommandRegistry`
+- Interfaces: `PaperFlowCommandHandlers`
+- Functions: `createPaperFlowCommands`
+
+---
+
+### `src/lib/fourjs/editorSession.ts` - Immutable document and viewport settings tracked inside the fourJS editor session.
+
+**External Dependencies:**
+| Package | Import |
+|---------|--------|
+| `react` | `useCallback, useEffect, useSyncExternalStore` |
+| `@fourjs/core` | `disposeAll, Disposable` |
+| `@fourjs/ui/editor` | `SceneEditorSession, IEvent, SceneEditorProject, SceneEditorSnapshot` |
+| `@stores/annotationStore` | `useAnnotationStore` |
+| `@stores/documentStore` | `useDocumentStore` |
+| `@stores/uiStore` | `useUIStore` |
+
+**Exports:**
+- Classes: `PaperFlowEditorSession`
+- Interfaces: `PaperFlowDocumentSettings`, `PaperFlowAnnotationItem`, `PaperFlowEditorSessionOptions`, `PaperFlowEditorSessionView`, `UsePaperFlowEditorSessionResult`
+- Functions: `toPaperFlowAnnotationItem`, `createPaperFlowEditorSession`, `getSharedPaperFlowEditorSession`, `resetSharedPaperFlowEditorSession`, `usePaperFlowEditorSession`
+
+---
+
+### `src/lib/fourjs/events.ts` - Visual tone for user-facing notifications routed through the PaperFlow event bus.
+
+**External Dependencies:**
+| Package | Import |
+|---------|--------|
+| `@fourjs/core` | `EventEmitter, FourError, disposeAll, Disposable, EventListener, Unsubscribe` |
+
+**Exports:**
+- Classes: `PaperFlowEventBus`
+- Interfaces: `PaperFlowEventMap`
+- Types: `NotificationTone`, `CodeEditorModalMode`, `InspectorTab`
+- Functions: `notify`
+- Constants: `paperflowEvents`
+
+---
+
+### `src/lib/fourjs/index.ts` - Package entry point for fourjs (re-exports 28 symbols)
+
+**Internal Dependencies:**
+| File | Imports | Type |
+|------|---------|------|
+| `./events` | `PaperFlowEventBus, notify, paperflowEvents, CodeEditorModalMode, InspectorTab, NotificationTone, PaperFlowEventMap` | Re-export |
+| `./units` | `PDF_POINT_TO_METERS, convertPdfPoints, createPdfUnitSystem, formatPdfLength, formatPdfPageDimensions, toFourLengthUnit, PdfDisplayUnit` | Re-export |
+| `./editorSession` | `PaperFlowEditorSession, createPaperFlowEditorSession, getSharedPaperFlowEditorSession, resetSharedPaperFlowEditorSession, toPaperFlowAnnotationItem, usePaperFlowEditorSession, PaperFlowAnnotationItem, PaperFlowDocumentSettings, PaperFlowEditorSessionOptions, PaperFlowEditorSessionView, UsePaperFlowEditorSessionResult` | Re-export |
+| `./commands` | `PaperFlowCommandRegistry, createPaperFlowCommands, PaperFlowCommandHandlers` | Re-export |
+
+**Exports:**
+- Re-exports:
+
+  ```text
+  PaperFlowEventBus, notify, paperflowEvents, CodeEditorModalMode, InspectorTab, NotificationTone,
+  PaperFlowEventMap, PDF_POINT_TO_METERS, convertPdfPoints, createPdfUnitSystem, formatPdfLength,
+  formatPdfPageDimensions, toFourLengthUnit, PdfDisplayUnit, PaperFlowEditorSession,
+  createPaperFlowEditorSession, getSharedPaperFlowEditorSession, resetSharedPaperFlowEditorSession,
+  toPaperFlowAnnotationItem, usePaperFlowEditorSession, PaperFlowAnnotationItem,
+  PaperFlowDocumentSettings, PaperFlowEditorSessionOptions, PaperFlowEditorSessionView,
+  UsePaperFlowEditorSessionResult, PaperFlowCommandRegistry, createPaperFlowCommands,
+  PaperFlowCommandHandlers
+  ```
+
+
+---
+
+### `src/lib/fourjs/units.ts` - Exact SI length of one PDF typographic point (`1 pt = 1/72 in = 0.0254 / 72 m`).
+
+**External Dependencies:**
+| Package | Import |
+|---------|--------|
+| `@fourjs/core` | `formatLength, lengthToDisplay, resolveUnitSystem, worldLengthToMeters, LengthUnit, UnitSystem` |
+
+**Exports:**
+- Types: `PdfDisplayUnit`
+- Functions: `toFourLengthUnit`, `createPdfUnitSystem`, `convertPdfPoints`, `formatPdfLength`, `formatPdfPageDimensions`
+- Constants: `PDF_POINT_TO_METERS`
+
+---
+
 ### `src/lib/kiosk/kioskMode.ts` - Kiosk Mode Module (Sprint 24)
 
 **Exports:**
@@ -6999,6 +7268,7 @@ The codebase is organized into the following modules:
 | Package | Import |
 |---------|--------|
 | `tesseract.js` | `default` |
+| `@lib/offline/offlineAssets` | `getTesseractAssetConfig` |
 
 **Internal Dependencies:**
 | File | Imports | Type |
@@ -7085,6 +7355,14 @@ The codebase is organized into the following modules:
   isDeltaSyncEfficient, splitDeltaIntoChunks, applyDeltaChunks, calculateSavings
   ```
 
+
+---
+
+### `src/lib/offline/offlineAssets.ts` - Offline Runtime Asset URL Resolution
+
+**Exports:**
+- Interfaces: `AssetResolutionOptions`, `PdfJsAssetConfig`, `TesseractAssetConfig`
+- Functions: `resolveAssetBaseUrl`, `getPdfJsAssetConfig`, `getTesseractAssetConfig`
 
 ---
 
@@ -7278,6 +7556,9 @@ The codebase is organized into the following modules:
 | Package | Import |
 |---------|--------|
 | `pdfjs-dist` | `*` |
+| `@fourjs/core` | `Disposable` |
+| `@lib/fourjs/events` | `paperflowEvents` |
+| `@lib/offline/offlineAssets` | `getPdfJsAssetConfig` |
 
 **Exports:**
 - Classes: `PDFRenderer`
@@ -7564,6 +7845,7 @@ The codebase is organized into the following modules:
 | Package | Import |
 |---------|--------|
 | `tesseract.js` | `createWorker, Worker, OEM, PSM, Page` |
+| `@lib/offline/offlineAssets` | `getTesseractAssetConfig` |
 
 **Internal Dependencies:**
 | File | Imports | Type |
@@ -8026,12 +8308,12 @@ The codebase is organized into the following modules:
 
 ## Pages Dependencies
 
-### `src/pages/Editor.tsx` - Render the editor page for the open PDF, with the toolbar, sidebar and search of the page.
+### `src/pages/Editor.tsx` - Render the unified fourJS-backed editor shell for the open PDF: Header, Toolbar,
 
 **External Dependencies:**
 | Package | Import |
 |---------|--------|
-| `react` | `useEffect, useState, useCallback` |
+| `react` | `useCallback, useEffect, useMemo, useRef, useState` |
 | `react-router` | `useSearchParams` |
 | `@components/layout/Header` | `Header` |
 | `@components/layout/Sidebar` | `Sidebar` |
@@ -8039,11 +8321,21 @@ The codebase is organized into the following modules:
 | `@components/viewer/PDFViewer` | `PDFViewer` |
 | `@components/toolbar/SearchBar` | `SearchBar` |
 | `@components/ui/LoadingIndicator` | `LoadingOverlay` |
+| `@components/ocr/OCRDialog` | `OCRDialog` |
+| `@components/export/ImageExportDialog` | `ImageExportDialog` |
+| `@components/export/CompressDialog` | `CompressDialog` |
+| `@components/print/PrintDialog` | `PrintDialog` |
+| `@components/fourjs` | `EditorInspector, FourCodeEditorModal, FourCommandPalette, FourNotificationHost` |
 | `@hooks/useFileSystem` | `useFileSystem` |
 | `@hooks/useBeforeUnload` | `useBeforeUnload` |
 | `@hooks/useAutoSave` | `useAutoSave` |
 | `@hooks/useFormFields` | `useFormFields` |
+| `@stores/annotationStore` | `useAnnotationStore` |
 | `@stores/documentStore` | `useDocumentStore` |
+| `@stores/signatureStore` | `useSignatureStore` |
+| `@stores/uiStore` | `useUIStore, EditorTool` |
+| `@lib/export/pdfExport` | `exportPdf` |
+| `@lib/fourjs` | `createPaperFlowCommands, notify, paperflowEvents, usePaperFlowEditorSession, CodeEditorModalMode, InspectorTab` |
 
 **Exports:**
 - Default: `Editor`
@@ -8869,6 +9161,7 @@ The codebase is organized into the following modules:
 | `src/components/editor/RichTextToolbar` | 5 files | 1 file |
 | `src/components/forms/FormFieldRenderer` | 4 files | 2 files |
 | `src/components/forms/designer/index` | 6 files | 0 files |
+| `src/components/fourjs/index` | 6 files | 0 files |
 | `src/lib/batch/index` | 6 files | 0 files |
 | `src/lib/batch/types` | 0 files | 6 files |
 | `src/lib/electron/platform` | 0 files | 6 files |
@@ -8880,7 +9173,6 @@ The codebase is organized into the following modules:
 | `src/components/batch/index` | 5 files | 0 files |
 | `src/components/forms/designer/FormDesigner` | 4 files | 1 file |
 | `src/components/ocr/OCRDialog` | 4 files | 1 file |
-| `src/components/print/PrintDialog` | 4 files | 1 file |
 
 ---
 
@@ -8994,7 +9286,7 @@ graph TD
         N54[CustomStampDialog]
         N55[DrawingAnnotation]
         N56[DrawingCanvas]
-        N57[...195 more]
+        N57[...202 more]
     end
 
     subgraph Constants
@@ -9038,7 +9330,7 @@ graph TD
         N83[batesNumber]
         N84[errorHandler]
         N85[errorReporter]
-        N86[...161 more]
+        N86[...167 more]
     end
 
     subgraph Modules
@@ -9189,14 +9481,14 @@ graph TD
 
 | Category | Count |
 |----------|-------|
-| Total Source Files | 786 |
+| Total Source Files | 806 |
 | Subsystems | 23 |
-| Total Lines of Code | 178163 |
-| Total Exports | 3348 |
-| Total Re-exports | 759 |
-| Total Classes | 68 |
-| Total Interfaces | 680 |
-| Total Functions | 1431 |
+| Total Lines of Code | 183642 |
+| Total Exports | 3443 |
+| Total Re-exports | 801 |
+| Total Classes | 71 |
+| Total Interfaces | 698 |
+| Total Functions | 1456 |
 | Total Type Guards | 62 |
 | Total Enums | 3 |
 | Type-only Imports | 91 |

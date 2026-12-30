@@ -4,10 +4,11 @@ Active documents. Completed plans live in [archive/](archive/).
 
 ## Website
 
-The [project website](https://danielsimonjr.com/PaperFlow/) includes a
-[feature and API reference](https://danielsimonjr.com/PaperFlow/api/).
-The generator reads the README and the feature catalog in `src/core/features.ts`.
-It uses `repo-tools map` to extract the catalog and coordinate APIs from TypeScript.
+The PaperFlow web presence spans three case-sensitive GitHub Pages paths:
+
+- [Landing page](https://danielsimonjr.com/paperflow/) (`danielsimonjr/danielsimonjr.github.io` -> `paperflow/`)
+- [Web Editor (PWA)](https://danielsimonjr.com/paperflow/editor/) — built with `bun run build:web` and deployed via `bun run deploy:site-editor` or [Deploy Editor workflow](../.github/workflows/deploy-editor.yml)
+- [Project docs & API reference](https://danielsimonjr.com/PaperFlow/) and [feature/API reference](https://danielsimonjr.com/PaperFlow/api/) — generated from the README and `src/core/features.ts` using `repo-tools map`.
 
 Run these commands at the root of a Git checkout.
 
@@ -63,6 +64,7 @@ Run `npm run tools:deps` to regenerate the [architecture reports](architecture/)
 The alias `npm run tools:deps:full` includes the same tests.
 Run `repo-tools check . --docs=docs/architecture` to compare the verification tables with a fresh graph.
 
+- [fourJS integration](fourjs-integration/README.md) — vendoring strategy (`vendor/fourjs/*.tgz`), package graph, and `/paperflow/editor/` PWA deployment; see also [integration progress](fourjs-integration/PROGRESS.md) and [upstream fourJS changes needed](fourjs-integration/FOURJS_CHANGES_NEEDED.md)
 - [Dependency graph](architecture/DEPENDENCY_GRAPH.md), [file inventory](architecture/FILE_INVENTORY.md) and [direct test imports](architecture/TEST_COVERAGE.md)
 - [Duplicate symbols](architecture/duplicate-symbols.md) and [unused exports](architecture/unused-analysis.md)
 - [Electron architecture](architecture/electron-architecture.md), [IPC](architecture/ipc-patterns.md) and [offline storage](architecture/offline-first.md)

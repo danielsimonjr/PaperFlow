@@ -52,6 +52,7 @@ describe('src/index.css stylesheet imports', () => {
       './styles/mobile.css',
       './styles/high-contrast.css',
       './styles/platform.css',
+      './styles/fourjs-theme.css',
     ]);
   });
 

@@ -7,9 +7,9 @@
 [![Linux](https://img.shields.io/badge/Linux-Ubuntu%2FDebian%2FFedora-orange?logo=linux)](https://github.com/danielsimonjr/PaperFlow/releases)
 [![PWA](https://img.shields.io/badge/PWA-Installable-purple?logo=pwa)](vite.config.ts)
 
-**Website** [PaperFlow](https://danielsimonjr.com/PaperFlow/) | [Feature and API reference](https://danielsimonjr.com/PaperFlow/api/) | [Buy me a coffee](https://buymeacoffee.com/danielsimonjr)
+**Website** [Landing page](https://danielsimonjr.com/paperflow/) | [Web Editor (PWA)](https://danielsimonjr.com/paperflow/editor/) | [Docs & API reference](https://danielsimonjr.com/PaperFlow/) | [Buy me a coffee](https://buymeacoffee.com/danielsimonjr)
 
-PaperFlow is a PDF reader for the browser and the desktop. Open a local PDF, mark up a page and place a signature. The web app uses React and PDF.js. The desktop build adds an Electron shell. Optional modules stay off until you enable them in Settings.
+PaperFlow is an offline-first PDF reader and editor for the browser and the desktop. Open a local PDF, mark up a page, run local OCR, inspect annotations, and place a signature with zero external CDN dependencies. The app combines React, PDF.js, and the [fourJS](docs/fourjs-integration/README.md) UI/editor runtime (`@fourjs/core`, `@fourjs/ui`, `@fourjs/ui/editor`). The desktop build adds an Electron shell with Windows NSIS and portable installers. Optional modules stay off until you enable them in Settings.
 
 ## Features
 
@@ -72,7 +72,7 @@ Each module starts disabled. [The catalog](src/core/features.ts) lists the assoc
 
 ### Known limits
 
-- The header's Save and Download buttons have no handlers. Placed signatures appear on the page during the session. They do not change the PDF file.
+- Placed signatures appear on the page during the session. They do not change the PDF file.
 - The Scanner dialog lists sample devices and cannot scan.
 - Batch shows the dashboard and cannot create or run jobs.
 - The license check validates the key format only. No feature depends on a license.
@@ -88,38 +88,47 @@ See [TODO.md](TODO.md) for work in progress.
 | --- | --- |
 | [src/core](src/core/) | Reader features and optional module defaults |
 | [src/components](src/components/) | React viewer, sidebar, annotations and tools |
+| [src/components/fourjs](src/components/fourjs/) | `@fourjs/ui` and `@fourjs/ui/editor` shell components (inspector, command palette, code/JSON inspector, notifications, option groups) |
+| [src/lib/fourjs](src/lib/fourjs/) | `@fourjs/core` lifecycle events, unit formatting, `SceneEditorSession` history, and `CommandPaletteModel` registry |
 | [src/stores](src/stores/) | Zustand state for documents, annotations, history and settings |
 | [src/lib/pdf](src/lib/pdf/) | PDF.js rendering and pdf-lib save operations |
+| [src/lib/offline](src/lib/offline/) | Offline storage, sync queue, and local runtime asset URL resolution |
 | [src/utils/coordinates.ts](src/utils/coordinates.ts) | Conversion between PDF points and screen coordinates |
 | [src/modules/optional](src/modules/optional/) | Optional module entry points |
+| [vendor/fourjs](vendor/fourjs/) | Pinned `@fourjs/*` packages vendored from `fourJS@c238ae9` (`MANIFEST.json`) |
 | [electron](electron/) | Main process, preload scripts and IPC |
 | [tests](tests/) | Vitest suites and Playwright browser and desktop tests |
-| [scripts](scripts/) | Development commands and project site generation |
+| [scripts](scripts/) | Offline asset sync, fourJS vendoring, PWA deployment, and project site generation |
 
-The browser build uses Vite and the PWA plugin. The Electron renderer uses relative asset paths.
-The preload scripts connect the renderer to the main process. See the [Electron architecture](docs/architecture/electron-architecture.md).
+PaperFlow integrates `@fourjs/core`, `@fourjs/ui`, and `@fourjs/ui/editor` as pinned offline tarballs under `vendor/fourjs/`. See the [fourJS integration & vendoring guide](docs/fourjs-integration/README.md) for the package graph, shell integration, and `/paperflow/editor/` PWA deployment.
+
+The web build uses Vite and `vite-plugin-pwa` targeting `/paperflow/editor/` with precached offline PDF.js and Tesseract OCR assets. The Electron renderer uses relative asset paths (`./`) with the PWA plugin disabled. The preload scripts connect the renderer to the main process. See the [Offline architecture](docs/architecture/offline-first.md) and [Electron architecture](docs/architecture/electron-architecture.md).
 
 ## Development
 
 Run the project checks from the repository root.
 
 ```sh
-npm run lint
-npm run typecheck
-npm run build
-npm run test -- --run
+bun run sync:assets
+bun run lint
+bun run typecheck
+bun run build:web
+bun run test -- --run
 bun run docs:site
 ```
 
-The web app builds to `dist/`. The [website build](docs/README.md#website) writes a separate `site/` directory.
-Run `npm run preview` to serve the production web build.
+The web PWA builds to `dist/` (default base `/paperflow/editor/`). The [website build](docs/README.md#website) writes a separate `site/` directory.
+Run `npm run preview` to serve the production web build, or `bun run electron:build` to package the desktop app.
 
 ### Available Scripts
 
 | Command | Description |
 |---------|-------------|
 | `npm run dev` | Start web development server |
-| `npm run build` | Build web app for production |
+| `bun run sync:assets` | Copy local PDF.js CMaps/standard fonts and Tesseract worker/WASM/`eng.traineddata.gz` into `public/` |
+| `bun run build` | Sync offline assets, typecheck, and build production bundle |
+| `bun run build:web` | Sync offline assets and build `/paperflow/editor/` web PWA bundle |
+| `bun run deploy:site-editor` | Build and mirror the `/paperflow/editor/` PWA into `../site/paperflow/editor` |
 | `npm run preview` | Preview production web build |
 | `npm run lint` | Run oxlint (`oxlint src`) |
 | `npm run typecheck` | Run TypeScript type checking |
@@ -132,13 +141,14 @@ Run `npm run preview` to serve the production web build.
 | `npm run test:e2e-electron` | Run end-to-end tests (desktop) |
 | `npm run test:coverage` | Run tests with coverage report |
 | `npm run electron:dev` | Start Electron development mode |
-| `npm run electron:build` | Build desktop app for distribution |
+| `bun run electron:build` | Sync offline assets, compile renderer/main/preload, and build desktop installers |
 | `npm run electron:preview` | Preview desktop app build |
 
 ## Documentation
 
 - [Documentation index](docs/README.md)
 - [Architecture overview](docs/architecture/OVERVIEW.md) and [data flow](docs/architecture/DATAFLOW.md)
+- [fourJS Integration & Vendoring Guide](docs/fourjs-integration/README.md)
 - [Product Roadmap](docs/roadmap/FUTURE_FEATURES.md)
 - [Phase 1 Development Plan (archived)](docs/archive/PHASE_1_DEVELOPMENT_PLAN.md)
 - [Phase 2 Development Plan](docs/planning/PHASE_2_DEVELOPMENT_PLAN.md)
@@ -159,6 +169,7 @@ Use a commit subject such as `feat(viewer): add continuous scroll mode`.
 
 ## Acknowledgments
 
+- [fourJS](https://github.com/danielsimonjr/fourJS) - Core runtime, UI widgets, and editor session primitives
 - [PDF.js](https://mozilla.github.io/pdf.js/) - Mozilla's PDF rendering library
 - [pdf-lib](https://pdf-lib.js.org/) - PDF manipulation library
 - [Electron](https://www.electronjs.org/) - Cross-platform desktop framework

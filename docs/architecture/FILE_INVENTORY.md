@@ -8,7 +8,7 @@ This report lists each source file that the map census finds, with a disposition
 
 **Language**: typescript
 
-**Total files**: 786
+**Total files**: 806
 
 ## Disposition counts
 
@@ -17,29 +17,29 @@ This report lists each source file that the map census finds, with a disposition
 | `reachable` | 40 | A `src`-area file that an entry root reaches. |
 | `build-entry` | 3 | A `src`-area file that is an entry root. |
 | `test-only` | 2 | A `src`-area file that only a test reaches. |
-| `orphan` | 505 | A `src`-area file that nothing reaches. Delete it, or wire it to a root. |
-| `test` | 218 | A file in a `test/` or `tests/` folder, or a `*.test.ts` or `*.spec.ts` file. |
-| `tool` | 10 | A file in a `tools/` or `scripts/` folder outside `src/`. |
+| `orphan` | 518 | A `src`-area file that nothing reaches. Delete it, or wire it to a root. |
+| `test` | 222 | A file in a `test/` or `tests/` folder, or a `*.test.ts` or `*.spec.ts` file. |
+| `tool` | 13 | A file in a `tools/` or `scripts/` folder outside `src/`. |
 | `config` | 8 | A `*.config.*` file of TypeScript or JavaScript. |
 | `example` | 0 | A file in `examples/` or `docs/`. |
 | `bench` | 0 | A file in `bench/` or `benchmarks/`, or a `*.bench.*` file. |
-| **Total** | **786** | |
+| **Total** | **806** | |
 
 ## Per-area counts
 
 | Area | Files |
 | --- | --: |
 | `config` | 8 |
-| `src` | 550 |
-| `tests` | 218 |
-| `tools` | 10 |
+| `src` | 563 |
+| `tests` | 222 |
+| `tools` | 13 |
 
 ## Per-package counts
 
 | Package | Files |
 | --- | --: |
-| `(root)` | 310 |
-| `paperflow` | 476 |
+| `(root)` | 317 |
+| `paperflow` | 489 |
 
 ## All files
 
@@ -87,8 +87,8 @@ This report lists each source file that the map census finds, with a disposition
 | `electron/main/print/spoolerIntegration.ts` | (root) | src | orphan | 249 |
 | `electron/main/print/types.ts` | (root) | src | orphan | 311 |
 | `electron/main/scanner/scannerBridge.ts` | (root) | src | orphan | 282 |
-| `electron/main/security.ts` | (root) | src | reachable | 458 |
-| `electron/main/updater.ts` | (root) | src | reachable | 429 |
+| `electron/main/security.ts` | (root) | src | reachable | 460 |
+| `electron/main/updater.ts` | (root) | src | reachable | 442 |
 | `electron/main/updates/differential.ts` | (root) | src | orphan | 186 |
 | `electron/main/watcherOptimizations.ts` | (root) | src | orphan | 304 |
 | `electron/main/watcherService.ts` | (root) | src | orphan | 473 |
@@ -122,12 +122,15 @@ This report lists each source file that the map census finds, with a disposition
 | `postcss.config.js` | (root) | config | config | 6 |
 | `public/pdf.worker.min.js` | (root) | src | orphan | 21 |
 | `scripts/build-electron.js` | (root) | tools | tool | 157 |
+| `scripts/deploy-site-editor.mjs` | (root) | tools | tool | 170 |
 | `scripts/dev-electron.js` | (root) | tools | tool | 170 |
 | `scripts/generate-sample-pdf.mjs` | (root) | tools | tool | 113 |
 | `scripts/generate-site.mjs` | (root) | tools | tool | 114 |
 | `scripts/notarize.js` | (root) | tools | tool | 104 |
 | `scripts/sign.js` | (root) | tools | tool | 183 |
 | `scripts/site.mjs` | (root) | tools | tool | 158 |
+| `scripts/sync-offline-assets.mjs` | (root) | tools | tool | 110 |
+| `scripts/vendor-fourjs.mjs` | (root) | tools | tool | 455 |
 | `server/update/types.ts` | (root) | src | orphan | 217 |
 | `src/App.tsx` | paperflow | src | reachable | 36 |
 | `src/components/accessibility/AccessibilityPanel.tsx` | paperflow | src | orphan | 65 |
@@ -221,17 +224,24 @@ This report lists each source file that the map census finds, with a disposition
 | `src/components/forms/designer/FormDesigner.tsx` | paperflow | src | orphan | 134 |
 | `src/components/forms/designer/index.ts` | paperflow | src | orphan | 10 |
 | `src/components/forms/index.ts` | paperflow | src | orphan | 8 |
+| `src/components/fourjs/EditorInspector.tsx` | paperflow | src | orphan | 648 |
+| `src/components/fourjs/FourCodeEditorModal.tsx` | paperflow | src | orphan | 396 |
+| `src/components/fourjs/FourCommandPalette.tsx` | paperflow | src | orphan | 219 |
+| `src/components/fourjs/FourNotificationHost.tsx` | paperflow | src | orphan | 146 |
+| `src/components/fourjs/FourOptionGroup.tsx` | paperflow | src | orphan | 173 |
+| `src/components/fourjs/FourUIHost.tsx` | paperflow | src | orphan | 108 |
+| `src/components/fourjs/index.ts` | paperflow | src | orphan | 31 |
 | `src/components/help/KeyboardShortcutsDialog.tsx` | paperflow | src | orphan | 257 |
 | `src/components/home/RecentFiles.tsx` | paperflow | src | orphan | 188 |
 | `src/components/kiosk/KioskHeader.tsx` | paperflow | src | orphan | 53 |
 | `src/components/kiosk/KioskShell.tsx` | paperflow | src | orphan | 236 |
 | `src/components/kiosk/KioskToolbar.tsx` | paperflow | src | orphan | 188 |
 | `src/components/layout/AppLayout.tsx` | paperflow | src | orphan | 59 |
-| `src/components/layout/Header.tsx` | paperflow | src | orphan | 145 |
+| `src/components/layout/Header.tsx` | paperflow | src | orphan | 315 |
 | `src/components/layout/MobileToolbar.tsx` | paperflow | src | orphan | 178 |
-| `src/components/layout/Sidebar.tsx` | paperflow | src | orphan | 93 |
+| `src/components/layout/Sidebar.tsx` | paperflow | src | orphan | 163 |
 | `src/components/layout/TitleBar.tsx` | paperflow | src | orphan | 188 |
-| `src/components/layout/Toolbar.tsx` | paperflow | src | orphan | 201 |
+| `src/components/layout/Toolbar.tsx` | paperflow | src | orphan | 268 |
 | `src/components/lazy/index.ts` | paperflow | src | orphan | 46 |
 | `src/components/ocr/BatchOCRProgress.tsx` | paperflow | src | orphan | 250 |
 | `src/components/ocr/LanguageSelector.tsx` | paperflow | src | orphan | 125 |
@@ -452,6 +462,11 @@ This report lists each source file that the map census finds, with a disposition
 | `src/lib/forms/index.ts` | paperflow | src | orphan | 172 |
 | `src/lib/forms/validation.ts` | paperflow | src | orphan | 184 |
 | `src/lib/forms/xfdfExport.ts` | paperflow | src | orphan | 169 |
+| `src/lib/fourjs/commands.ts` | paperflow | src | orphan | 356 |
+| `src/lib/fourjs/editorSession.ts` | paperflow | src | orphan | 617 |
+| `src/lib/fourjs/events.ts` | paperflow | src | orphan | 200 |
+| `src/lib/fourjs/index.ts` | paperflow | src | orphan | 39 |
+| `src/lib/fourjs/units.ts` | paperflow | src | orphan | 100 |
 | `src/lib/kiosk/kioskMode.ts` | paperflow | src | orphan | 479 |
 | `src/lib/lan/serviceDiscovery.ts` | paperflow | src | orphan | 331 |
 | `src/lib/license/expiryHandler.ts` | paperflow | src | orphan | 315 |
@@ -472,12 +487,13 @@ This report lists each source file that the map census finds, with a disposition
 | `src/lib/ocr/index.ts` | paperflow | src | orphan | 87 |
 | `src/lib/ocr/languageLoader.ts` | paperflow | src | orphan | 252 |
 | `src/lib/ocr/layoutAnalyzer.ts` | paperflow | src | orphan | 676 |
-| `src/lib/ocr/ocrEngine.ts` | paperflow | src | orphan | 465 |
+| `src/lib/ocr/ocrEngine.ts` | paperflow | src | orphan | 468 |
 | `src/lib/ocr/textLayerEmbed.ts` | paperflow | src | orphan | 201 |
 | `src/lib/ocr/types.ts` | paperflow | src | orphan | 294 |
 | `src/lib/offline/backgroundSync.ts` | paperflow | src | orphan | 348 |
 | `src/lib/offline/conflictResolver.ts` | paperflow | src | orphan | 347 |
 | `src/lib/offline/deltaSync.ts` | paperflow | src | orphan | 415 |
+| `src/lib/offline/offlineAssets.ts` | paperflow | src | orphan | 175 |
 | `src/lib/offline/offlineAvailability.ts` | paperflow | src | orphan | 353 |
 | `src/lib/offline/offlineQueue.ts` | paperflow | src | orphan | 433 |
 | `src/lib/offline/offlineStorage.ts` | paperflow | src | orphan | 604 |
@@ -491,7 +507,7 @@ This report lists each source file that the map census finds, with a disposition
 | `src/lib/pages/pageOperations.ts` | paperflow | src | orphan | 386 |
 | `src/lib/pages/splitPdf.ts` | paperflow | src | orphan | 303 |
 | `src/lib/pdf/contentDarkMode.ts` | paperflow | src | orphan | 13 |
-| `src/lib/pdf/renderer.ts` | paperflow | src | orphan | 232 |
+| `src/lib/pdf/renderer.ts` | paperflow | src | orphan | 257 |
 | `src/lib/pdf/saver.ts` | paperflow | src | orphan | 59 |
 | `src/lib/pdf/signatureEmbed.ts` | paperflow | src | orphan | 190 |
 | `src/lib/pdf/textSaver.ts` | paperflow | src | orphan | 199 |
@@ -513,7 +529,7 @@ This report lists each source file that the map census finds, with a disposition
 | `src/lib/scanner/documentDetection.ts` | paperflow | src | orphan | 549 |
 | `src/lib/scanner/imageCompression.ts` | paperflow | src | orphan | 409 |
 | `src/lib/scanner/perspectiveCorrection.ts` | paperflow | src | orphan | 419 |
-| `src/lib/scanner/scanOcr.ts` | paperflow | src | orphan | 324 |
+| `src/lib/scanner/scanOcr.ts` | paperflow | src | orphan | 326 |
 | `src/lib/scanner/scanProfiles.ts` | paperflow | src | orphan | 371 |
 | `src/lib/scanner/scanToPdf.ts` | paperflow | src | orphan | 206 |
 | `src/lib/scanner/scannerProvider.ts` | paperflow | src | orphan | 368 |
@@ -540,7 +556,7 @@ This report lists each source file that the map census finds, with a disposition
 | `src/lib/thumbnails/cache.ts` | paperflow | src | orphan | 74 |
 | `src/lib/thumbnails/index.ts` | paperflow | src | orphan | 1 |
 | `src/lib/update/updateClient.ts` | paperflow | src | orphan | 388 |
-| `src/main.tsx` | paperflow | src | build-entry | 20 |
+| `src/main.tsx` | paperflow | src | build-entry | 32 |
 | `src/modules/optional/OptionalModuleCommands.tsx` | paperflow | src | orphan | 117 |
 | `src/modules/optional/OptionalModuleHost.tsx` | paperflow | src | orphan | 60 |
 | `src/modules/optional/entries/batch.tsx` | paperflow | src | orphan | 35 |
@@ -552,7 +568,7 @@ This report lists each source file that the map census finds, with a disposition
 | `src/modules/optional/entries/license.tsx` | paperflow | src | orphan | 13 |
 | `src/modules/optional/entries/scanner.tsx` | paperflow | src | orphan | 25 |
 | `src/modules/optional/loadOptionalModule.ts` | paperflow | src | orphan | 42 |
-| `src/pages/Editor.tsx` | paperflow | src | orphan | 112 |
+| `src/pages/Editor.tsx` | paperflow | src | orphan | 328 |
 | `src/pages/Home.tsx` | paperflow | src | orphan | 141 |
 | `src/pages/NotFound.tsx` | paperflow | src | orphan | 23 |
 | `src/pages/Privacy.tsx` | paperflow | src | orphan | 235 |
@@ -624,7 +640,7 @@ This report lists each source file that the map census finds, with a disposition
 | `tests/e2e/workflows/form-fill.spec.ts` | (root) | tests | test | 129 |
 | `tests/e2e/workflows/open-edit-save.spec.ts` | (root) | tests | test | 119 |
 | `tests/electron/contextMenu.test.ts` | (root) | tests | test | 271 |
-| `tests/electron/csp.test.ts` | (root) | tests | test | 56 |
+| `tests/electron/csp.test.ts` | (root) | tests | test | 57 |
 | `tests/electron/fileHandlers.test.ts` | (root) | tests | test | 210 |
 | `tests/electron/fileWatcher.test.ts` | (root) | tests | test | 197 |
 | `tests/electron/folderListRecursive.test.ts` | (root) | tests | test | 131 |
@@ -635,7 +651,7 @@ This report lists each source file that the map census finds, with a disposition
 | `tests/electron/platform.test.ts` | (root) | tests | test | 200 |
 | `tests/electron/recentFiles.test.ts` | (root) | tests | test | 241 |
 | `tests/electron/safeStorageBridge.test.ts` | (root) | tests | test | 189 |
-| `tests/electron/security.test.ts` | (root) | tests | test | 70 |
+| `tests/electron/security.test.ts` | (root) | tests | test | 77 |
 | `tests/electron/securityGuards.test.ts` | (root) | tests | test | 561 |
 | `tests/electron/setup.ts` | (root) | tests | test | 207 |
 | `tests/electron/shortcuts.test.ts` | (root) | tests | test | 312 |
@@ -721,6 +737,8 @@ This report lists each source file that the map census finds, with a disposition
 | `tests/unit/components/viewer/pdfContentDark.test.tsx` | (root) | tests | test | 40 |
 | `tests/unit/components/viewer/viewLayout.test.ts` | (root) | tests | test | 51 |
 | `tests/unit/core/features.test.ts` | (root) | tests | test | 79 |
+| `tests/unit/fourjs/fourjsComponents.test.tsx` | (root) | tests | test | 346 |
+| `tests/unit/fourjs/fourjsIntegration.test.ts` | (root) | tests | test | 260 |
 | `tests/unit/hooks/useAnnotationShortcuts.test.ts` | (root) | tests | test | 106 |
 | `tests/unit/hooks/useAutoSave.test.ts` | (root) | tests | test | 28 |
 | `tests/unit/hooks/useBeforeUnload.test.ts` | (root) | tests | test | 143 |
@@ -804,6 +822,8 @@ This report lists each source file that the map census finds, with a disposition
 | `tests/unit/lib/storage/stampStorage.test.ts` | (root) | tests | test | 145 |
 | `tests/unit/lib/thumbnails/cache.test.ts` | (root) | tests | test | 93 |
 | `tests/unit/modules/optionalModules.test.tsx` | (root) | tests | test | 295 |
+| `tests/unit/offline/offlineAssets.test.ts` | (root) | tests | test | 143 |
+| `tests/unit/offline/pwaConfig.test.ts` | (root) | tests | test | 143 |
 | `tests/unit/pages/Privacy.test.tsx` | (root) | tests | test | 88 |
 | `tests/unit/pages/Terms.test.tsx` | (root) | tests | test | 107 |
 | `tests/unit/scripts/site.test.ts` | (root) | tests | test | 58 |
@@ -820,14 +840,14 @@ This report lists each source file that the map census finds, with a disposition
 | `tests/unit/stores/signatureStore.test.ts` | (root) | tests | test | 314 |
 | `tests/unit/stores/textStore.test.ts` | (root) | tests | test | 506 |
 | `tests/unit/stores/uiStore.test.ts` | (root) | tests | test | 87 |
-| `tests/unit/styles/indexCss.test.ts` | (root) | tests | test | 67 |
+| `tests/unit/styles/indexCss.test.ts` | (root) | tests | test | 68 |
 | `tests/unit/styles/theme.test.tsx` | (root) | tests | test | 42 |
 | `tests/unit/utils/cn.test.ts` | (root) | tests | test | 38 |
 | `tests/unit/utils/coordinates.test.ts` | (root) | tests | test | 241 |
 | `tools/chunking-for-files/chunking-for-files.ts` | (root) | tools | tool | 1254 |
 | `tools/compress-for-context/compress-for-context.ts` | (root) | tools | tool | 1460 |
 | `tools/create-dependency-graph/create-dependency-graph.ts` | (root) | tools | tool | 1727 |
-| `vite.config.ts` | (root) | config | config | 154 |
+| `vite.config.ts` | (root) | config | config | 209 |
 | `vite.electron.config.ts` | (root) | config | config | 70 |
 | `vite.preload.config.ts` | (root) | config | config | 64 |
 | `vitest.config.ts` | (root) | config | config | 50 |

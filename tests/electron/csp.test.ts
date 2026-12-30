@@ -16,8 +16,9 @@ describe('Content Security Policy', () => {
       expect(PRODUCTION_CSP).toMatch(/default-src 'self'/);
     });
 
-    it('locks script-src to self + blob: (no unsafe-inline, no unsafe-eval)', () => {
-      expect(PRODUCTION_CSP).toMatch(/script-src 'self' blob:/);
+    it('locks script-src to self + wasm-unsafe-eval + blob: (no unsafe-inline, no unsafe-eval)', () => {
+      expect(PRODUCTION_CSP).toMatch(/script-src 'self' 'wasm-unsafe-eval' blob:/);
+      expect(PRODUCTION_CSP).toMatch(/script-src[^;]*'wasm-unsafe-eval'/);
       expect(PRODUCTION_CSP).not.toMatch(/script-src[^;]*'unsafe-inline'/);
       expect(PRODUCTION_CSP).not.toMatch(/script-src[^;]*'unsafe-eval'/);
     });

@@ -5,9 +5,20 @@
     "": {
       "name": "paperflow",
       "dependencies": {
+        "@fontsource/caveat": "^6.0.1",
+        "@fontsource/inter": "^6.0.1",
+        "@fourjs/core": "file:./vendor/fourjs/fourjs-core-0.2.2.tgz",
+        "@fourjs/geometry": "file:./vendor/fourjs/fourjs-geometry-0.5.1.tgz",
+        "@fourjs/input": "file:./vendor/fourjs/fourjs-input-0.3.3.tgz",
+        "@fourjs/math": "file:./vendor/fourjs/fourjs-math-0.3.1.tgz",
+        "@fourjs/scene": "file:./vendor/fourjs/fourjs-scene-0.3.1.tgz",
+        "@fourjs/text": "file:./vendor/fourjs/fourjs-text-1.0.1.tgz",
+        "@fourjs/ui": "file:./vendor/fourjs/fourjs-ui-0.4.0.tgz",
+        "@fourjs/wasm-kernels": "file:./vendor/fourjs/fourjs-wasm-kernels-0.1.0.tgz",
         "@radix-ui/react-dialog": "^1.1.0",
         "@radix-ui/react-dropdown-menu": "^2.1.0",
         "@radix-ui/react-tabs": "^1.1.0",
+        "@tesseract.js-data/eng": "^1.0.0",
         "browser-fs-access": "^0.35.0",
         "chokidar": "^4.0.0",
         "clsx": "^2.1.0",
@@ -56,6 +67,14 @@
     },
   },
   "overrides": {
+    "@fourjs/core": "file:./vendor/fourjs/fourjs-core-0.2.2.tgz",
+    "@fourjs/geometry": "file:./vendor/fourjs/fourjs-geometry-0.5.1.tgz",
+    "@fourjs/input": "file:./vendor/fourjs/fourjs-input-0.3.3.tgz",
+    "@fourjs/math": "file:./vendor/fourjs/fourjs-math-0.3.1.tgz",
+    "@fourjs/scene": "file:./vendor/fourjs/fourjs-scene-0.3.1.tgz",
+    "@fourjs/text": "file:./vendor/fourjs/fourjs-text-1.0.1.tgz",
+    "@fourjs/ui": "file:./vendor/fourjs/fourjs-ui-0.4.0.tgz",
+    "@fourjs/wasm-kernels": "file:./vendor/fourjs/fourjs-wasm-kernels-0.1.0.tgz",
     "@rollup/plugin-terser": "^1.0.0",
     "serialize-javascript": "^7.0.5",
     "tar": "^8.0.0",
@@ -360,6 +379,26 @@
 
     "@floating-ui/utils": ["@floating-ui/utils@0.2.11", "", {}, "sha512-RiB/yIh78pcIxl6lLMG0CgBXAZ2Y0eVHqMPYugu+9U0AeT6YBeiJpf7lbdJNIugFP5SIjwNRgo4DhR1Qxi26Gg=="],
 
+    "@fontsource/caveat": ["@fontsource/caveat@6.0.1", "", {}, "sha512-0PrZRH4CLrUEo4xCzqQK8xIRxY+zl7ZrJiN4y117TvqEDR2ft2VmHoFgqaw0BoFvw/P8K0MeXi3gCcx9i2ubeA=="],
+
+    "@fontsource/inter": ["@fontsource/inter@6.0.1", "", {}, "sha512-OEfXjNhEHDwkhyLHPWjk3ru0vV65JPP8eL5ga9n28bENQk7YPkkSOzcHwOkuFECruvrKhT1j0a7ezGOVhdIGwg=="],
+
+    "@fourjs/core": ["@fourjs/core@./vendor/fourjs/fourjs-core-0.2.2.tgz", {}, "sha512-AP/b7tXRXPRxbH8/XDJz5+RMLiWfUQ7mcjYrlPmHHGAVRJbWvAy3vhtKtSvke6O3HmvNtA+7XCO8g2MilpsI9A=="],
+
+    "@fourjs/geometry": ["@fourjs/geometry@./vendor/fourjs/fourjs-geometry-0.5.1.tgz", { "dependencies": { "@fourjs/core": "0.2.2", "@fourjs/math": "0.3.1", "@fourjs/wasm-kernels": "0.1.0" } }, "sha512-lUT7mY2eRJV64Konxcj3y8v8QtChvE4Fk8mhg4Ba7ZwdnSdsPgwZ02U5Q+DXmC8V4wPA07IY5LOxA8HyCTdSJA=="],
+
+    "@fourjs/input": ["@fourjs/input@./vendor/fourjs/fourjs-input-0.3.3.tgz", { "dependencies": { "@fourjs/core": "0.2.2", "@fourjs/geometry": "0.5.1", "@fourjs/math": "0.3.1", "@fourjs/scene": "0.3.1" } }, "sha512-9SPbj5mNkCLnnKb83eRMVfh2kK0kDBP7bawfYP2EZOWYmfRw1CHSp4RROIdcsZ+Vrp9k0USW1XLwswYkiq0jlw=="],
+
+    "@fourjs/math": ["@fourjs/math@./vendor/fourjs/fourjs-math-0.3.1.tgz", {}, "sha512-S+YzY1P0Y8CvvdIaE7TRezMCFZHvXPrmldfUbfqMhxCAHNSnIOycJHBSHA7zlcDeoB8zAKN2C/5+D730UDNEhQ=="],
+
+    "@fourjs/scene": ["@fourjs/scene@./vendor/fourjs/fourjs-scene-0.3.1.tgz", { "dependencies": { "@fourjs/core": "0.2.2", "@fourjs/math": "0.3.1" } }, "sha512-H/ZLVZhG2RV7WMu4w1JMQW7lr4uwcLGoTwpg7OzA+EzpK8TDal8rYG8nUNa5LvU3aV4JzpDg974WwuW1dBgFTg=="],
+
+    "@fourjs/text": ["@fourjs/text@./vendor/fourjs/fourjs-text-1.0.1.tgz", { "dependencies": { "@fourjs/core": "0.2.2", "@fourjs/geometry": "0.5.1", "@fourjs/math": "0.3.1" } }, "sha512-fE8+Jx17PlnHYrF56BLCXhRJ4HN4TAFJ4TXdIJkYDJca4yaHoGAwrNXQGRaEVvjgYJjfqZTp4izUsV8MPP3GBQ=="],
+
+    "@fourjs/ui": ["@fourjs/ui@./vendor/fourjs/fourjs-ui-0.4.0.tgz", { "dependencies": { "@fourjs/core": "0.2.2", "@fourjs/input": "0.3.3", "@fourjs/math": "0.3.1", "@fourjs/scene": "0.3.1", "@fourjs/text": "1.0.1" } }, "sha512-B/1lb117BTiVCwr4ObuQ0dWvLBlfCk8en5+Ct3dCtMpAG56jf4lymh40PoXrQhFDgMF/FTZ9oM9CRIX/Ko0RPQ=="],
+
+    "@fourjs/wasm-kernels": ["@fourjs/wasm-kernels@./vendor/fourjs/fourjs-wasm-kernels-0.1.0.tgz", {}, "sha512-MUKcsV0RosqBcxixEUlb4wAJ9qWpNimbv9rvX84xulzLc9ZILSMHfeVcogLQIRWX3NRHV85yni3qlr1WOXaxPA=="],
+
     "@isaacs/cliui": ["@isaacs/cliui@9.0.0", "", {}, "sha512-AokJm4tuBHillT+FpMtxQ60n8ObyXBatq7jD2/JA9dxbDDokKQm8KMht5ibGzLVU9IJDIKK4TPKgMHEYMn3lMg=="],
 
     "@jridgewell/gen-mapping": ["@jridgewell/gen-mapping@0.3.13", "", { "dependencies": { "@jridgewell/sourcemap-codec": "^1.5.0", "@jridgewell/trace-mapping": "^0.3.24" } }, "sha512-2kkt/7niJ6MgEPxF0bYdQ6etZaA+fQvDcLKckhy1yIQOzaoKjBBjSj63/aLVjYE3qhRt5dvM+uUyfCg6UKCBbA=="],
@@ -587,6 +626,8 @@
     "@standard-schema/spec": ["@standard-schema/spec@1.1.0", "", {}, "sha512-l2aFy5jALhniG5HgqrD6jXLi/rUWrKvqN/qJx6yoJsgKhblVd+iqqU4RCXavm/jPityDo5TCvKMnpjKnOriy0w=="],
 
     "@szmarczak/http-timer": ["@szmarczak/http-timer@4.0.6", "", { "dependencies": { "defer-to-connect": "^2.0.0" } }, "sha512-4BAffykYOgO+5nzBWYwE3W90sBgLJoUPRWWcL8wlyiM8IB8ipJz3UMJ9KXQd1RKQXpKp8Tutn80HZtWsu2u76w=="],
+
+    "@tesseract.js-data/eng": ["@tesseract.js-data/eng@1.0.0", "", {}, "sha512-mbTumm6KQPUHyzTPQaF3ObXYnx0SqqfV2nabqFVQBwD6Kl7PhGSLSzOlfFTWy0P3BjghaSKA2W9GB19Jk+ZcTg=="],
 
     "@testing-library/dom": ["@testing-library/dom@10.4.1", "", { "dependencies": { "@babel/code-frame": "^7.10.4", "@babel/runtime": "^7.12.5", "@types/aria-query": "^5.0.1", "aria-query": "5.3.0", "dom-accessibility-api": "^0.5.9", "lz-string": "^1.5.0", "picocolors": "1.1.1", "pretty-format": "^27.0.2" } }, "sha512-o4PXJQidqJl82ckFaXUeoAW+XysPLauYI43Abki5hABd853iMhitooc6znOnczgbTYmEP6U6/y1ZyKAIsvMKGg=="],
 

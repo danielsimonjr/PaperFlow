@@ -58,6 +58,13 @@ describe('Production CSP', () => {
     expect(scriptDirective).not.toMatch(/'unsafe-eval'/);
   });
 
+  it('production script-src allows wasm-unsafe-eval for local WASM without allowing unsafe-eval', () => {
+    const scriptDirective = capturedHeaders!.split(';').find((d) => d.trim().startsWith('script-src'));
+    expect(scriptDirective).toBeDefined();
+    expect(scriptDirective).toMatch(/'wasm-unsafe-eval'/);
+    expect(scriptDirective).not.toMatch(/'unsafe-eval'/);
+  });
+
   it('production CSP still includes object-src none and frame-src none', () => {
     expect(capturedHeaders).toMatch(/object-src 'none'/);
     expect(capturedHeaders).toMatch(/frame-src 'none'/);
