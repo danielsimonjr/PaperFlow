@@ -1,4 +1,4 @@
-import { useCallback, useState } from 'react';
+import { useState } from 'react';
 import {
   Command,
   Download,
@@ -16,17 +16,13 @@ import { Link } from 'react-router';
 import { Button } from '@components/ui/Button';
 import { ThemeToggle } from '@components/ui/ThemeToggle';
 import { useDocumentStore } from '@stores/documentStore';
-import { useAnnotationStore } from '@stores/annotationStore';
-import { useFormStore } from '@stores/formStore';
-import { useFileSystem } from '@hooks/useFileSystem';
+import { useEditorFileActions } from '@hooks/useEditorFileActions';
 import { ImageExportDialog } from '@components/export/ImageExportDialog';
 import { CompressDialog } from '@components/export/CompressDialog';
 import { PrintDialog } from '@components/print/PrintDialog';
-import { exportPdf } from '@lib/export/pdfExport';
 import { openEmailWithDocument } from '@lib/share/emailShare';
 import { copyLinkToClipboard, isDocumentFromUrl } from '@lib/share/copyLink';
 import { notify, paperflowEvents } from '@lib/fourjs/events';
-import type { FormField as ExportFormField } from '@/types';
 import { cn } from '@utils/cn';
 
 /**
@@ -41,25 +37,9 @@ export interface HeaderProps {
   isInspectorOpen?: boolean;
 }
 
-function buildExportFormFields(): ExportFormField[] {
-  return useFormStore.getState().fields.map((field) => ({
-    id: field.id,
-    pageIndex: field.pageIndex,
-    type: field.type === 'number' ? 'text' : field.type,
-    name: field.name,
-    bounds: field.bounds,
-    value:
-      typeof field.value === 'boolean'
-        ? field.value
-        : String(field.value ?? ''),
-    required: field.required,
-    readonly: field.readonly,
-  }));
-}
-
 /**
  * Top application bar with PaperFlow home link, open file indicator, wired Save and Download
- * actions via `exportPdf` and `useFileSystem`, Command Palette and Inspector toggles,
+ * actions via `useEditorFileActions`, Command Palette and Inspector toggles,
  * export/print/share dialogs, and theme/settings controls.
  */
 export function Header({
@@ -68,9 +48,8 @@ export function Header({
   isInspectorOpen = false,
 }: HeaderProps = {}) {
   const fileName = useDocumentStore((state) => state.fileName);
-  const fileData = useDocumentStore((state) => state.fileData);
   const isModified = useDocumentStore((state) => state.isModified);
-  const { save, download, isSaving } = useFileSystem();
+  const { handleSaveOrDownload, isSaving } = useEditorFileActions();
 
   const [showImageExport, setShowImageExport] = useState(false);
   const [showCompress, setShowCompress] = useState(false);
@@ -80,57 +59,6 @@ export function Header({
   const documentUrl =
     typeof window !== 'undefined' ? window.location.href : null;
   const hasUrlSource = isDocumentFromUrl(documentUrl);
-
-  const buildPdfBytes = useCallback(async (): Promise<Uint8Array | null> => {
-    if (!fileData) {
-      notify('No document open to save', 'warning');
-      return null;
-    }
-    const annotations = useAnnotationStore.getState().annotations;
-    const formFields = buildExportFormFields();
-    try {
-      return await exportPdf(
-        fileData,
-        { includeAnnotations: true, includeFormData: true },
-        annotations,
-        formFields
-      );
-    } catch {
-      return new Uint8Array(fileData.slice(0));
-    }
-  }, [fileData]);
-
-  const handleSave = useCallback(async () => {
-    const bytes = await buildPdfBytes();
-    if (!bytes) {
-      return;
-    }
-    const targetName = fileName ?? 'document.pdf';
-    const saved = await save(bytes);
-    if (saved) {
-      paperflowEvents.emit('document:saved', {
-        fileName: targetName,
-        byteLength: bytes.byteLength,
-        mode: 'save',
-      });
-      notify(`Saved ${targetName}`, 'success');
-    }
-  }, [buildPdfBytes, fileName, save]);
-
-  const handleDownload = useCallback(async () => {
-    const bytes = await buildPdfBytes();
-    if (!bytes) {
-      return;
-    }
-    const targetName = fileName ?? 'document.pdf';
-    download(bytes, targetName);
-    paperflowEvents.emit('document:saved', {
-      fileName: targetName,
-      byteLength: bytes.byteLength,
-      mode: 'download',
-    });
-    notify(`Downloaded ${targetName}`, 'success');
-  }, [buildPdfBytes, download, fileName]);
 
   const handleEmail = () => {
     openEmailWithDocument(
@@ -222,7 +150,7 @@ export function Header({
             size="sm"
             title="Save"
             disabled={isSaving}
-            onClick={() => void handleSave()}
+            onClick={() => void handleSaveOrDownload('save')}
             data-testid="save-button"
           >
             <Save className="h-4 w-4" />
@@ -232,7 +160,7 @@ export function Header({
             size="sm"
             title="Download"
             disabled={isSaving}
-            onClick={() => void handleDownload()}
+            onClick={() => void handleSaveOrDownload('download')}
             data-testid="download-button"
           >
             <Download className="h-4 w-4" />

@@ -57,7 +57,7 @@ The web build and the desktop build open a PDF through the same Open action. The
 2. `open()` calls `openPdfFile()` (`src/lib/storage/fileHandler.ts:20`). The function opens the file picker with `browser-fs-access`.
 3. `open()` calls `loadDocument(file)` on the document store.
 4. `loadDocument()` reads the bytes with `file.arrayBuffer()`. It then calls `loadDocumentFromArrayBuffer()` (`src/stores/documentStore.ts:67`).
-5. `loadDocumentFromArrayBuffer()` destroys the previous renderer. `loadDocumentFromArrayBuffer()` creates a `PDFRenderer` and loads the bytes with PDF.js.
+5. `loadDocumentFromArrayBuffer()` destroys the previous renderer and creates a `PDFRenderer`. PDF.js transfers a copy to its worker. The document store keeps the original bytes for export.
 6. `open()` navigates to `/editor`.
 
 ```
@@ -267,14 +267,19 @@ The FDF file uses the `application/vnd.fdf` blob type.
 
 ## Save/Export Flow
 
-The application does not write annotations or form values into the PDF file. The save functions write the loaded PDF bytes. The export functions write separate files.
+The header and command palette use `useEditorFileActions` in `src/hooks/useEditorFileActions.ts`.
+The hook passes the source PDF, annotations and form values to `exportPdf`.
+The exporter draws supported annotations, text values and checked boxes. The hook converts number fields to text.
+If export fails, the hook shows an error and stops. The hook leaves the edits in memory.
+Only a successful save or a download of the exported bytes emits `document:saved`.
 
 ### Save Paths
 
 | Path | Entry point | Output |
 |------|-------------|--------|
-| Autosave | `useAutoSave` hook, mounted in the editor (`src/pages/Editor.tsx:73`) | Loaded PDF bytes, unchanged. Stored in the `autoSave` object store. |
-| Save to file (web) | `useFileSystem().save()` (`src/hooks/useFileSystem.ts:108`) | Loaded PDF bytes, written to a file handle or downloaded. No component calls `save()`. |
+| Autosave | `useAutoSave` in `src/pages/Editor.tsx` | The local `autoSave` store receives a new serialization of the loaded PDF. |
+| Save to file (web) | `useFileSystem().save()` in `src/hooks/useFileSystem.ts` | Save writes the exported PDF to a file handle or starts a download. |
+| Download (web) | `useFileSystem().download()` in `src/hooks/useFileSystem.ts` | Download starts a browser download of the exported PDF. |
 | Save to file (desktop) | `window.electron.saveFile()` (preload) | Loaded PDF bytes, written through the native save dialog. Only the wrapper `fileOperations.saveFile` calls it, and no module calls that wrapper. |
 
 The autosave path works in two steps.
@@ -282,10 +287,7 @@ The autosave path works in two steps.
 1. `useAutoSave` calls `savePdf(fileData)` (`src/hooks/useAutoSave.ts:61`). `savePdf()` (`src/lib/pdf/saver.ts:8`) loads the original document with pdf-lib and serializes it without embedding edits.
 2. The hook calls `saveAutoSave()` (`src/lib/storage/indexeddb.ts:183`). It also calls `cleanupOldAutoSaves(5)`, which is defined at `src/lib/storage/indexeddb.ts:244`.
 
-Two save controls have no effect:
-
-- The Save button in the header (`src/components/layout/Header.tsx:71-77`) has no click handler.
-- `KEYBOARD_SHORTCUTS` (`src/constants/shortcuts.ts:11`) lists Ctrl+S as `file.save`. No module imports that constant, so the binding has no effect.
+If serialization fails, autosave calls `onAutoSaveError` without writing a snapshot or deleting previous snapshots.
 
 The desktop File > Save menu item sends `menu-file-save` to the renderer (`electron/menuTemplate.ts:164`). The renderer does not subscribe to that event. The only subscriber, `useElectronMenuEvents()` (`src/hooks/usePlatform.ts:177`), has no caller.
 
@@ -553,6 +555,7 @@ The file system hook action `open()` (`src/hooks/useFileSystem.ts:51-74`) sets i
 |--------|----------|
 | PDF load (`documentStore`) | Sets `error`. |
 | File open (`useFileSystem.open()`) | Sets `error`. A cancelled file picker is ignored. |
+| PDF export (`useEditorFileActions`) | Shows an error. Skips the write, download and `document:saved` event. |
 | Form field extraction (`useFormFields`) | Logs the error to the console. Clears the field list (`src/hooks/useFormFields.ts:57-59`). |
 | Desktop IPC (main process) | Returns `{ success: false, error }` (`electron/ipc/fileHandlers.ts`). The preload `saveFile()` discards this result. |
 | Autosave (editor) | Logs `Auto-save failed:` to the console (`src/pages/Editor.tsx:79`). |
@@ -586,7 +589,8 @@ PaperFlow's data flow follows these principles:
 | PDF load | Home page Open button (`useFileSystem.open()`) | documentStore | PDF.js | Recent files (IndexedDB on web) |
 | Annotation | AnnotationLayer | annotationStore | - | None (memory) |
 | Form | TextField, Checkbox, RadioButton, Dropdown | formStore | formParser | IndexedDB (`formData`) |
-| Save | useAutoSave (editor) | documentStore | saver.ts | IndexedDB (`autoSave`) |
+| Save or download | useEditorFileActions | documentStore, annotationStore, formStore | pdfExport.ts | File or browser download |
+| Autosave | useAutoSave (editor) | documentStore | saver.ts | IndexedDB (`autoSave`) |
 | Offline | Browser online and offline events | offlineStore | queueProcessor, syncEngine | IndexedDB (`paperflow-queue`, `paperflow-offline`) |
 | IPC | window.electron (preload) | Various | - | Node.js fs (main process) |
 

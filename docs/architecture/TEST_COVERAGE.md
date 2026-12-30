@@ -8,16 +8,16 @@
 
 | Metric | Count |
 |--------|-------|
-| Total Source Files | 562 |
-| Total Test Files | 216 |
+| Total Source Files | 563 |
+| Total Test Files | 218 |
 | Source Files with Tests | 16 |
-| Source Files without Tests | 546 |
+| Source Files without Tests | 547 |
 | Coverage (raw, direct-import) | **2.8%** |
 ---
 
 ## Source Files Not Imported By A Test
 
-The following 546 source files are not directly imported by any test file:
+The following 547 source files are not directly imported by any test file:
 
 ### root/
 
@@ -342,6 +342,7 @@ The following 546 source files are not directly imported by any test file:
 - `src/hooks/useClipboard.ts` → Expected test: `tests/unit/hooks/useClipboard.test.ts`
 - `src/hooks/useConnectionStatus.ts` → Expected test: `tests/unit/hooks/useConnectionStatus.test.ts`
 - `src/hooks/useDropZone.ts` → Expected test: `tests/unit/hooks/useDropZone.test.ts`
+- `src/hooks/useEditorFileActions.ts` → Expected test: `tests/unit/hooks/useEditorFileActions.test.ts`
 - `src/hooks/useFileSystem.ts` → Expected test: `tests/unit/hooks/useFileSystem.test.ts`
 - `src/hooks/useFormFields.ts` → Expected test: `tests/unit/hooks/useFormFields.test.ts`
 - `src/hooks/useFormNavigation.ts` → Expected test: `tests/unit/hooks/useFormNavigation.test.ts`
@@ -691,6 +692,7 @@ The following 546 source files are not directly imported by any test file:
 | `annotations/highlights.test.tsx` | 0 files |
 | `annotations/notes.test.tsx` | 0 files |
 | `annotations/shapes.test.tsx` | 0 files |
+| `export/editedPdf.test.ts` | 0 files |
 | `export/exportFlow.test.tsx` | 0 files |
 | `integration/fileOpening.test.tsx` | 0 files |
 | `fileWatch/externalChanges.test.ts` | 0 files |
@@ -844,6 +846,7 @@ The following 546 source files are not directly imported by any test file:
 | `modules/optionalModules.test.tsx` | 0 files |
 | `offline/offlineAssets.test.ts` | 0 files |
 | `offline/pwaConfig.test.ts` | 0 files |
+| `pages/EditorSaveDownload.test.tsx` | 0 files |
 | `pages/Privacy.test.tsx` | 0 files |
 | `pages/Terms.test.tsx` | 0 files |
 | `scripts/site.test.ts` | 1 files |

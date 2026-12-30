@@ -23,9 +23,9 @@ PaperFlow is a PDF reader with markup and editing tools. It runs as a Progressiv
 
 | Item | Count |
 |------|-------|
-| Source files (file inventory) | 806 |
-| Exports (dependency graph) | 3443 |
-| Functions (dependency graph) | 1456 |
+| Source files (file inventory) | 809 |
+| Exports (dependency graph) | 3444 |
+| Functions (dependency graph) | 1457 |
 | Classes (dependency graph) | 71 |
 | Interfaces (dependency graph) | 698 |
 | Zustand store modules, excluding index.ts | 25 |
@@ -42,7 +42,7 @@ src/
 ├── core/           # Core feature catalog, the product boundary
 ├── stores/         # 25 Zustand store modules
 ├── lib/            # 177 files in 29 folders (includes fourjs/ runtime & offline asset resolver)
-├── hooks/          # 26 hook modules
+├── hooks/          # 27 hook modules
 ├── types/          # 12 files
 ├── utils/          # Utility functions
 ├── pages/          # Route components
@@ -1108,8 +1108,8 @@ The table gives the number of test files in each test folder.
 
 | Folder | Files | Runner | Contents |
 |--------|-------|--------|----------|
-| `tests/unit` | 116 | Vitest | Components, hooks, lib, pages, stores, styles and utils |
-| `tests/integration` | 23 | Vitest | Workflows that use several modules |
+| `tests/unit` | 154 | Vitest | Components, hooks, lib, pages, stores, styles and utils |
+| `tests/integration` | 24 | Vitest | Workflows that use several modules |
 | `tests/e2e` | 12 | Playwright | Test directory `./tests/e2e` |
 | `tests/e2e-electron` | 5 | Playwright | Desktop application tests (test directory `./tests/e2e-electron`) |
 | `tests/electron` | 18 | Vitest | Main process and IPC modules |
@@ -1320,8 +1320,8 @@ Check: `repo-tools check . --docs=docs/architecture`
 
 | Claim | Value | Source |
 |-------|-------|--------|
-| totalFiles | 806 | file-inventory.json |
-| totalExports | 3443 | dependency-graph.json |
-| totalFunctions | 1456 | dependency-graph.json |
+| totalFiles | 809 | file-inventory.json |
+| totalExports | 3444 | dependency-graph.json |
+| totalFunctions | 1457 | dependency-graph.json |
 | totalClasses | 71 | dependency-graph.json |
 | totalInterfaces | 698 | dependency-graph.json |

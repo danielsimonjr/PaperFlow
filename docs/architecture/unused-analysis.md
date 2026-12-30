@@ -6,12 +6,12 @@
 
 ## Summary
 
-- **Files with no in-repo importer**: 244
-- **Dormant files**: 520
-  - **Orphaned (reachable from nothing)**: 518
+- **Files with no in-repo importer**: 245
+- **Dormant files**: 521
+  - **Orphaned (reachable from nothing)**: 519
   - **Test-only (only a test reaches them)**: 2
-- **Potentially unused exports**: 1302
-  - **Unreferenced anywhere**: 546
+- **Potentially unused exports**: 1303
+  - **Unreferenced anywhere**: 547
   - **Referenced in their own module**: 756
   - **Not classified**: 0
 
@@ -286,6 +286,7 @@ Source files that no root and no test reaches. Verify each one before you delete
 - `src/hooks/useClipboard.ts`
 - `src/hooks/useConnectionStatus.ts`
 - `src/hooks/useDropZone.ts`
+- `src/hooks/useEditorFileActions.ts`
 - `src/hooks/useFileSystem.ts`
 - `src/hooks/useFormFields.ts`
 - `src/hooks/useFormNavigation.ts`
@@ -684,6 +685,7 @@ No file of this repository imports these files. Do not use the list as a deletio
 - `src/constants/version.ts`
 - `src/contexts/PlatformContext.tsx`
 - `src/hooks/index.ts`
+- `src/hooks/useEditorFileActions.ts`
 - `src/lib/accessibility/index.ts`
 - `src/lib/annotations/drawingGeometry.ts`
 - `src/lib/annotations/drawingSerializer.ts`
@@ -907,6 +909,7 @@ No other file imports these names, and their own module does not use them.
 - `src/constants/version.ts`: `VERSION_INFO`, `compareVersions`, `getDisplayVersion`, `isPrerelease`
 - `src/contexts/PlatformContext.tsx`: `usePlatformCondition`, `usePlatformValue`
 - `src/core/features.ts`: `defaultOptionalModuleFlags`, `getOptionalModule`, `isCoreFeatureId`, `isOptionalModuleId`
+- `src/hooks/useEditorFileActions.ts`: `useEditorFileActions`
 - `src/hooks/useKeyboardNavigation.ts`: `useFocusTrap`
 - `src/hooks/useOfflineData.ts`: `useOfflineDocument`, `useOfflineDocuments`
 - `src/hooks/usePlatform.ts`: `useElectronMenuEvents`
@@ -1229,6 +1232,7 @@ No other file imports these names, and their own module does not use them.
 - `src/core/features.ts` `getOptionalModule`: Checked for a dynamic import() call with a LITERAL string specifier resolving to 'src/core/features.ts' across the whole repo and found none. This scan can only see import() calls with a literal string specifier -- a dynamic import built from a variable or template literal (e.g. import(`./cmds/${name}.js`)) is invisible to it, so 'found none' means no LITERAL match was found, NOT that nothing imports this. 'getOptionalModule' may still be consumed via such a call. Also verify against consumption this scan cannot see at all (docs examples, published API surface, a runtime-built path/`new Worker(...)`) before deleting.
 - `src/core/features.ts` `isCoreFeatureId`: Checked for a dynamic import() call with a LITERAL string specifier resolving to 'src/core/features.ts' across the whole repo and found none. This scan can only see import() calls with a literal string specifier -- a dynamic import built from a variable or template literal (e.g. import(`./cmds/${name}.js`)) is invisible to it, so 'found none' means no LITERAL match was found, NOT that nothing imports this. 'isCoreFeatureId' may still be consumed via such a call. Also verify against consumption this scan cannot see at all (docs examples, published API surface, a runtime-built path/`new Worker(...)`) before deleting.
 - `src/core/features.ts` `isOptionalModuleId`: Checked for a dynamic import() call with a LITERAL string specifier resolving to 'src/core/features.ts' across the whole repo and found none. This scan can only see import() calls with a literal string specifier -- a dynamic import built from a variable or template literal (e.g. import(`./cmds/${name}.js`)) is invisible to it, so 'found none' means no LITERAL match was found, NOT that nothing imports this. 'isOptionalModuleId' may still be consumed via such a call. Also verify against consumption this scan cannot see at all (docs examples, published API surface, a runtime-built path/`new Worker(...)`) before deleting.
+- `src/hooks/useEditorFileActions.ts` `useEditorFileActions`: Checked for a dynamic import() call with a LITERAL string specifier resolving to 'src/hooks/useEditorFileActions.ts' across the whole repo and found none. This scan can only see import() calls with a literal string specifier -- a dynamic import built from a variable or template literal (e.g. import(`./cmds/${name}.js`)) is invisible to it, so 'found none' means no LITERAL match was found, NOT that nothing imports this. 'useEditorFileActions' may still be consumed via such a call. Also verify against consumption this scan cannot see at all (docs examples, published API surface, a runtime-built path/`new Worker(...)`) before deleting.
 - `src/hooks/useKeyboardNavigation.ts` `useFocusTrap`: Checked for a dynamic import() call with a LITERAL string specifier resolving to 'src/hooks/useKeyboardNavigation.ts' across the whole repo and found none. This scan can only see import() calls with a literal string specifier -- a dynamic import built from a variable or template literal (e.g. import(`./cmds/${name}.js`)) is invisible to it, so 'found none' means no LITERAL match was found, NOT that nothing imports this. 'useFocusTrap' may still be consumed via such a call. Also verify against consumption this scan cannot see at all (docs examples, published API surface, a runtime-built path/`new Worker(...)`) before deleting.
 - `src/hooks/useOfflineData.ts` `useOfflineDocument`: Checked for a dynamic import() call with a LITERAL string specifier resolving to 'src/hooks/useOfflineData.ts' across the whole repo and found none. This scan can only see import() calls with a literal string specifier -- a dynamic import built from a variable or template literal (e.g. import(`./cmds/${name}.js`)) is invisible to it, so 'found none' means no LITERAL match was found, NOT that nothing imports this. 'useOfflineDocument' may still be consumed via such a call. Also verify against consumption this scan cannot see at all (docs examples, published API surface, a runtime-built path/`new Worker(...)`) before deleting.
 - `src/hooks/useOfflineData.ts` `useOfflineDocuments`: Checked for a dynamic import() call with a LITERAL string specifier resolving to 'src/hooks/useOfflineData.ts' across the whole repo and found none. This scan can only see import() calls with a literal string specifier -- a dynamic import built from a variable or template literal (e.g. import(`./cmds/${name}.js`)) is invisible to it, so 'found none' means no LITERAL match was found, NOT that nothing imports this. 'useOfflineDocuments' may still be consumed via such a call. Also verify against consumption this scan cannot see at all (docs examples, published API surface, a runtime-built path/`new Worker(...)`) before deleting.

@@ -1,19 +1,19 @@
 {
   "metadata": {
-    "totalSourceFiles": 562,
-    "totalTestFiles": 216,
+    "totalSourceFiles": 563,
+    "totalTestFiles": 218,
     "testedCount": 16,
-    "untestedCount": 546,
+    "untestedCount": 547,
     "coveragePercent": "2.8",
     "effectiveCoverage": {
       "policyLoaded": false,
-      "activeFiles": 562,
+      "activeFiles": 563,
       "testedActive": 16,
-      "activeUntested": 546,
+      "activeUntested": 547,
       "excludedTotal": 0,
       "percent": "2.8",
       "breakdown": {
-        "active_untested": 546
+        "active_untested": 547
       }
     }
   },
@@ -305,6 +305,7 @@
     "src/hooks/useClipboard.ts",
     "src/hooks/useConnectionStatus.ts",
     "src/hooks/useDropZone.ts",
+    "src/hooks/useEditorFileActions.ts",
     "src/hooks/useFileSystem.ts",
     "src/hooks/useFormFields.ts",
     "src/hooks/useFormNavigation.ts",
@@ -919,6 +920,7 @@
     "src/hooks/useClipboard.ts": [],
     "src/hooks/useConnectionStatus.ts": [],
     "src/hooks/useDropZone.ts": [],
+    "src/hooks/useEditorFileActions.ts": [],
     "src/hooks/useFileSystem.ts": [],
     "src/hooks/useFormFields.ts": [],
     "src/hooks/useFormNavigation.ts": [],
@@ -1259,6 +1261,7 @@
     "tests/integration/annotations/highlights.test.tsx": [],
     "tests/integration/annotations/notes.test.tsx": [],
     "tests/integration/annotations/shapes.test.tsx": [],
+    "tests/integration/export/editedPdf.test.ts": [],
     "tests/integration/export/exportFlow.test.tsx": [],
     "tests/integration/fileOpening.test.tsx": [],
     "tests/integration/fileWatch/externalChanges.test.ts": [],
@@ -1412,6 +1415,7 @@
     "tests/unit/modules/optionalModules.test.tsx": [],
     "tests/unit/offline/offlineAssets.test.ts": [],
     "tests/unit/offline/pwaConfig.test.ts": [],
+    "tests/unit/pages/EditorSaveDownload.test.tsx": [],
     "tests/unit/pages/Privacy.test.tsx": [],
     "tests/unit/pages/Terms.test.tsx": [],
     "tests/unit/scripts/site.test.ts": [
@@ -2582,6 +2586,10 @@
     },
     {
       "file": "src/hooks/useDropZone.ts",
+      "category": null
+    },
+    {
+      "file": "src/hooks/useEditorFileActions.ts",
       "category": null
     },
     {

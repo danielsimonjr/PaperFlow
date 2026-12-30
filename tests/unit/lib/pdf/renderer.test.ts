@@ -74,6 +74,20 @@ describe('PDFRenderer', () => {
       expect(info.author).toBe('Test Author');
     });
 
+    it('keeps the source PDF available for export after the worker takes its data', async () => {
+      const bytes = new Uint8Array([37, 80, 68, 70]);
+      await renderer.loadDocument(bytes.buffer);
+      const [request] = vi.mocked(pdfjsLib.getDocument).mock.calls[0]!;
+      const { data } = request as { data: ArrayBuffer };
+
+      // PDF.js transfers this buffer to its worker when it opens the document.
+      const transferred = structuredClone(data, { transfer: [data] });
+      expect(data.byteLength).toBe(0);
+      expect([...new Uint8Array(transferred)]).toEqual([37, 80, 68, 70]);
+      expect(bytes.byteLength).toBe(4);
+      expect([...bytes]).toEqual([37, 80, 68, 70]);
+    });
+
     it('should load a password-protected document', async () => {
       const buffer = new ArrayBuffer(100);
       await renderer.loadDocument(buffer, 'password123');

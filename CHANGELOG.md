@@ -32,6 +32,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- Save and Download now stop and show an error if PDF export fails. The header and command palette keep unsaved edits and never write the original PDF on failure.
+- The PDF viewer gives its worker a copy so the editor can still export the document. Both controls include supported form values. Checked boxes now use a font that supports the check mark.
 - Fit to width and Fit to page now use the viewer size and page dimensions. Manual zoom ends automatic fitting.
 - A signature now appears on the page where you place it. You can move and resize the signature. Opening another document clears page placements.
 - Correction: the Phase 2 entry of this changelog claimed "permanent redaction with content removal". The release did not ship redaction.
