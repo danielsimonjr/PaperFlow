@@ -111,8 +111,8 @@ nsis:
   deleteAppDataOnUninstall: false
   runAfterFinish: true
 
-  # Custom NSIS script (disabled for testing - contains advanced features)
-  # include: build/installer.nsh
+  # Custom NSIS script (registers paperflow:// protocol handler & Open With .pdf entries)
+  include: build/installer.nsh
 
   # Differential updates
   differentialPackage: true

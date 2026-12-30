@@ -58,14 +58,21 @@ jobs:
           if-no-files-found: error
           retention-days: 7
 
-      - name: Notice when SITE_DEPLOY_TOKEN is not configured
-        if: ${{ secrets.SITE_DEPLOY_TOKEN == '' }}
+      - name: Check SITE_DEPLOY_TOKEN configuration
+        id: deploy_token
+        env:
+          SITE_DEPLOY_TOKEN: ${{ secrets.SITE_DEPLOY_TOKEN }}
         shell: bash
         run: |
-          echo "::notice::SITE_DEPLOY_TOKEN secret is not configured; skipping cross-repo deploy to danielsimonjr/danielsimonjr.github.io (paperflow/editor/). The built dist/ bundle is available as the paperflow-editor-dist workflow artifact."
+          if [ -n "${SITE_DEPLOY_TOKEN}" ]; then
+            echo "configured=true" >> "${GITHUB_OUTPUT}"
+          else
+            echo "configured=false" >> "${GITHUB_OUTPUT}"
+            echo "::notice::SITE_DEPLOY_TOKEN secret is not configured; skipping cross-repo deploy to danielsimonjr/danielsimonjr.github.io (paperflow/editor/). The built dist/ bundle is available as the paperflow-editor-dist workflow artifact."
+          fi
 
       - name: Checkout danielsimonjr/danielsimonjr.github.io
-        if: ${{ secrets.SITE_DEPLOY_TOKEN != '' }}
+        if: steps.deploy_token.outputs.configured == 'true'
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: danielsimonjr/danielsimonjr.github.io
@@ -73,11 +80,11 @@ jobs:
           token: ${{ secrets.SITE_DEPLOY_TOKEN }}
 
       - name: Mirror built editor into site-repo/paperflow/editor
-        if: ${{ secrets.SITE_DEPLOY_TOKEN != '' }}
+        if: steps.deploy_token.outputs.configured == 'true'
         run: bun scripts/deploy-site-editor.mjs --skip-build --target site-repo/paperflow/editor
 
       - name: Commit and push updated editor bundle
-        if: ${{ secrets.SITE_DEPLOY_TOKEN != '' }}
+        if: steps.deploy_token.outputs.configured == 'true'
         working-directory: site-repo
         shell: bash
         run: |
