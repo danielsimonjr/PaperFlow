@@ -10,6 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Security
 
 - The lockfile holds `ws` 8.23.4 and `js-yaml` 4.3.3 in place of the versions that `bun audit` reports as high.
+- The lockfile of `tools/chunking-for-files` holds `tar` 8.2.3.
 
 ### Added
 
