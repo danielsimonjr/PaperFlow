@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Security
+
+- The lockfile holds `ws` 8.23.4 and `js-yaml` 4.3.3 in place of the versions that `bun audit` reports as high.
+
 ### Added
 
 - Run `npm run tools:deps` to refresh the architecture reports with the project version of repo-tools.
