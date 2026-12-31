@@ -110,7 +110,7 @@
     "@fourjs/wasm-kernels": "file:./vendor/fourjs/fourjs-wasm-kernels-0.1.0.tgz",
     "serialize-javascript": "^7.0.5",
     "tar": "^8.0.0",
-    "ws": "^8.23.0",
+    "ws": "^8.23.4",
     "@rollup/plugin-terser": "^1.0.0"
   },
   "packageManager": "bun@1.4.2",
